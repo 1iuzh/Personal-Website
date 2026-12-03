@@ -433,6 +433,36 @@ a:focus-visible,
     border-color: #c7cedb;
 }
 
+.checksum-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.checksum-row .checksum-chip {
+    margin-top: 0;
+}
+
+/* 校验方法提示：压缩包与 exe 的哈希不是同一个，写清楚免得对不上 */
+.checksum-note {
+    margin-top: 14px;
+    color: #8a93a6;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.checksum-note code {
+    padding: 2px 6px;
+    color: #2a44c4;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: #eef2ff;
+    border-radius: 4px;
+    word-break: break-all;
+}
+
 .checksum-chip .k {
     color: #8a5a00;
     font-weight: 700;

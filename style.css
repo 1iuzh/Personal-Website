@@ -294,6 +294,8 @@ img { display: block; max-width: 100%; }
   box-shadow: 0 18px 45px rgba(47, 74, 58, 0.14);
 }
 
+.avatar-ring picture { display: block; }
+
 .avatar {
   width: 170px;
   height: 170px;
@@ -451,6 +453,14 @@ footer {
   opacity: 0.8;
 }
 
+/* 版本徽章外层：tooltip 挂在这一层，避免被徽章的 overflow: hidden 裁掉 */
+.version-wrap {
+  position: relative;
+  display: inline-flex;
+  border-radius: 4px;
+  cursor: help;
+}
+
 .version-badge {
   position: relative;
   display: inline-flex;
@@ -460,13 +470,18 @@ footer {
   text-decoration: none;
   border-radius: 4px;
   box-shadow: 0 1px 2px rgba(37, 55, 44, 0.18);
-  cursor: help;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.version-badge:hover {
+.version-wrap:hover .version-badge,
+.version-wrap:focus-visible .version-badge {
   transform: translateY(-1px);
   box-shadow: 0 3px 8px rgba(37, 55, 44, 0.24);
+}
+
+.version-wrap:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 4px;
 }
 
 .version-badge .vb-label,
@@ -495,6 +510,7 @@ footer {
   position: absolute;
   right: 0;
   bottom: 30px;
+  display: block;
   width: 220px;
   padding: 14px 16px;
   opacity: 0;
@@ -511,8 +527,8 @@ footer {
   pointer-events: none;
 }
 
-.version-badge:hover .version-history,
-.version-badge:focus-visible .version-history {
+.version-wrap:hover .version-history,
+.version-wrap:focus-within .version-history {
   visibility: visible;
   opacity: 1;
   transform: translateY(0);
@@ -644,8 +660,8 @@ footer {
     transform: translate(50%, 6px);
   }
 
-  .version-badge:hover .version-history,
-  .version-badge:focus-visible .version-history {
+  .version-wrap:hover .version-history,
+  .version-wrap:focus-within .version-history {
     transform: translate(50%, 0);
   }
 }

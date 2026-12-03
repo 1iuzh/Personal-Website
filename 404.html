@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="页面走丢了。可以回到首页，或者去网址导航、创意工坊看看。" />
+  <meta name="theme-color" content="#dfeee4" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/soon.css" />
+  <title>404 · 页面走丢了 - Liuzhangbin</title>
+
+  <style>
+    .code {
+      margin: 0 0 6px;
+      color: rgba(102, 143, 114, 0.28);
+      font-family: var(--font-mono, monospace);
+      font-size: clamp(72px, 16vw, 112px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -4px;
+    }
+
+    .hint-list {
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background" aria-hidden="true"></div>
+
+  <header class="soon-nav">
+    <a href="/" class="soon-brand">LIUZHANGBIN</a>
+  </header>
+
+  <main class="wrap">
+    <div class="panel">
+      <div class="code" aria-hidden="true">404</div>
+
+      <span class="eyebrow">NOT FOUND</span>
+
+      <h1>这个页面走丢了</h1>
+
+      <p>
+        链接可能已经过期，或者地址打错了一个字符。
+        <br />
+        不妨从下面这些地方重新开始。
+      </p>
+
+      <a href="/" class="back">← 返回首页</a>
+
+      <nav aria-label="常用入口">
+        <ul class="hint-list">
+          <li><a class="link-pill" href="/123/">网址导航</a></li>
+          <li><a class="link-pill" href="/creative/">创意工坊</a></li>
+          <li><a class="link-pill" href="/contact/">与我联系</a></li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+</body>
+
+</html>
