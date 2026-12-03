@@ -3,7 +3,7 @@
    依赖 tokens.css，务必在页面自己的样式表之后引入。
    ========================================================================== */
 
-html { font-size: 20px; }
+html { font-size: 18px; }
 
 *,
 *::before,
@@ -15,13 +15,13 @@ body {
   min-height: 100vh;
   margin: 0;
   font-family: var(--sans);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1.7;
   color: var(--body);
   background-color: var(--bg);
   background-image:
-    radial-gradient(900px 475px at 20% -10%, var(--glow-a), transparent 65%),
-    radial-gradient(800px 450px at 95% 5%, var(--glow-b), transparent 65%);
+    radial-gradient(810px 427.5px at 20% -10%, var(--glow-a), transparent 65%),
+    radial-gradient(720px 405px at 95% 5%, var(--glow-b), transparent 65%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -31,37 +31,37 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 
 code {
-  padding: 1px 7.5px;
+  padding: 1px 6.75px;
   font-family: var(--mono);
   font-size: 0.86em;
   color: var(--accent-ink);
   background: var(--accent-soft);
-  border-radius: 7.5px;
+  border-radius: 6.75px;
 }
 
 /* ---------- 页面容器：全站 980 ---------- */
 .page {
   flex: 1 0 auto;
-  width: min(var(--w), calc(100% - 60px));
+  width: min(var(--w), calc(100% - 54px));
   max-width: var(--w);
   margin: 0 auto;
-  padding: 70px 0 80px;
+  padding: 63px 0 72px;
 }
 
 /* ---------- 页头 ---------- */
-.hero { margin: 0 0 32.5px; }
+.hero { margin: 0 0 29.25px; }
 
 .eyebrow,
 .hero .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7.5px 17.5px;
+  gap: 9px;
+  padding: 6.75px 15.75px;
   border-radius: var(--radius-pill);
   background: #fff;
-  box-shadow: 0 10px 25px -16px rgba(30, 40, 90, 0.8);
+  box-shadow: 0 9px 22.5px -16px rgba(30, 40, 90, 0.8);
   font-family: var(--mono);
-  font-size: 13.75px;
+  font-size: 12.38px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -71,8 +71,8 @@ code {
 .eyebrow::before,
 .hero .eyebrow::before {
   content: "";
-  width: 7.5px;
-  height: 7.5px;
+  width: 6.75px;
+  height: 6.75px;
   border-radius: 50%;
   background: var(--accent);
 }
@@ -80,11 +80,11 @@ code {
 h1,
 .hero h1,
 .page > h1 {
-  margin: 20px 0 12.5px;
+  margin: 18px 0 11.25px;
   font-size: clamp(2rem, 3.4vw, 2.75rem);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 400;
   color: var(--ink);
 }
 
@@ -92,15 +92,15 @@ h1,
 .hero .subtitle {
   max-width: 54ch;
   margin: 0;
-  font-size: 18.75px;
+  font-size: 16.88px;
   color: var(--muted);
 }
 
 /* ---------- 卡片 ---------- */
 .card {
   position: relative;
-  margin: 0 0 25px;
-  padding: 32.5px 35px;
+  margin: 0 0 22.5px;
+  padding: 29.25px 31.5px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -113,9 +113,9 @@ h1,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  margin: 0 0 25px;
-  font-size: 20px;
+  gap: 13.5px;
+  margin: 0 0 22.5px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -123,7 +123,7 @@ h1,
 .card h2 .tag {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 11.25px;
   font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -166,14 +166,14 @@ h1,
 
 
 /* ---------- 表单 ---------- */
-.input-group { margin-bottom: 27.5px; }
+.input-group { margin-bottom: 24.75px; }
 
 .input-group > label,
 .field > label,
 .f label {
   display: block;
-  margin-bottom: 11.25px;
-  font-size: 16.25px;
+  margin-bottom: 10.12px;
+  font-size: 14.62px;
   font-weight: 600;
   color: var(--body);
 }
@@ -185,9 +185,9 @@ select,
 textarea {
   width: 100%;
   min-height: var(--h-control);
-  padding: 10px 17.5px;
+  padding: 9px 15.75px;
   font-family: var(--sans);
-  font-size: 17.5px;
+  font-size: 15.75px;
   color: var(--ink);
   background: var(--panel-soft);
   border: 1px solid var(--line);
@@ -196,14 +196,14 @@ textarea {
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
-textarea { min-height: 175px; padding: 17.5px; line-height: 1.7; resize: vertical; }
+textarea { min-height: 157.5px; padding: 15.75px; line-height: 1.7; resize: vertical; }
 
 input:focus,
 select:focus,
 textarea:focus {
   background: #fff;
   border-color: var(--accent);
-  box-shadow: 0 0 0 5px rgba(67, 97, 238, 0.12);
+  box-shadow: 0 0 0 4.5px rgba(67, 97, 238, 0.12);
 }
 
 .number-input-container {
@@ -222,7 +222,7 @@ textarea:focus {
   padding: 0;
   text-align: center;
   font-family: var(--mono);
-  font-size: 20px;
+  font-size: 18px;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -230,7 +230,7 @@ textarea:focus {
 }
 
 .number-btn {
-  width: 52.5px;
+  width: 47.25px;
   height: 100%;
   border: 0;
   background: none;
@@ -244,16 +244,16 @@ textarea:focus {
 .options {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
 }
 
 .options label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-height: var(--h-control);
-  padding: 10px 17.5px;
-  font-size: 16.25px;
+  padding: 9px 15.75px;
+  font-size: 14.62px;
   color: var(--body);
   background: #fff;
   border: 1px solid var(--line);
@@ -274,8 +274,8 @@ textarea:focus {
 .options input[type="checkbox"],
 .options input[type="radio"] {
   flex-shrink: 0;
-  width: 17.5px;
-  height: 17.5px;
+  width: 15.75px;
+  height: 15.75px;
   margin: 0;
   accent-color: var(--accent);
 }
@@ -285,16 +285,16 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 17.5px;
-  padding: 10px 0;
-  font-size: 16.25px;
+  gap: 15.75px;
+  padding: 9px 0;
+  font-size: 14.62px;
   color: var(--body);
 }
 
 .sw i {
   position: relative;
-  width: 47.5px;
-  height: 26.25px;
+  width: 42.75px;
+  height: 23.62px;
   flex-shrink: 0;
   border-radius: var(--radius-pill);
   background: #e6eaf4;
@@ -304,29 +304,29 @@ textarea:focus {
 .sw i::after {
   content: "";
   position: absolute;
-  top: 2.5px;
-  left: 2.5px;
-  width: 21.25px;
-  height: 21.25px;
+  top: 2.25px;
+  left: 2.25px;
+  width: 19.12px;
+  height: 19.12px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 3.75px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 3.38px rgba(0, 0, 0, 0.18);
   transition: left 0.2s ease;
 }
 
 .sw i.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-.sw i.on::after { left: 23.75px; }
+.sw i.on::after { left: 21.38px; }
 
 /* ---------- 按钮 ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   height: var(--h-control);
-  padding: 0 25px;
+  padding: 0 22.5px;
   font-family: var(--sans);
-  font-size: 16.25px;
+  font-size: 14.62px;
   font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, var(--accent), #6c8bf5);
@@ -338,7 +338,7 @@ textarea:focus {
 }
 
 .btn:hover { transform: translateY(-1px); }
-.btn svg { width: 18.75px; height: 18.75px; }
+.btn svg { width: 16.88px; height: 16.88px; }
 
 .btn-primary,
 .btn-generate {
@@ -378,14 +378,14 @@ textarea:focus {
   cursor: not-allowed;
 }
 
-.buttons { display: flex; gap: 12.5px; }
+.buttons { display: flex; gap: 11.25px; }
 
 /* ---------- 结果 ---------- */
 #password {
   display: block;
-  margin: 0 0 25px;
-  padding: 22.5px 0;
-  min-height: 175px;
+  margin: 0 0 22.5px;
+  padding: 20.25px 0;
+  min-height: 157.5px;
   font-family: var(--mono);
   font-size: 4rem;
   font-weight: 700;
@@ -404,10 +404,10 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 9px;
   margin: 0;
-  padding: 22.5px 30px;
-  font-size: 17.5px;
+  padding: 20.25px 27px;
+  font-size: 15.75px;
   font-weight: 700;
   color: var(--ink);
   border-bottom: 1px solid var(--line-soft);
@@ -417,11 +417,11 @@ textarea:focus {
 
 .instructions-header.collapsed { border-bottom: 0; }
 
-.instructions-content { padding: 20px 30px 25px; }
-.instructions-content ul { margin: 0; padding-left: 22.5px; }
+.instructions-content { padding: 18px 27px 22.5px; }
+.instructions-content ul { margin: 0; padding-left: 20.25px; }
 .instructions-content li {
-  margin-bottom: 7.5px;
-  font-size: 16.25px;
+  margin-bottom: 6.75px;
+  font-size: 14.62px;
   line-height: 1.75;
   color: var(--muted);
 }
@@ -432,26 +432,26 @@ textarea:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7.5px;
-  padding: 55px 30px;
+  gap: 6.75px;
+  padding: 49.5px 27px;
   text-align: center;
-  font-size: 17.5px;
+  font-size: 15.75px;
   color: var(--muted);
   background: var(--panel-soft);
   border: 1px dashed var(--line);
-  border-radius: 22.5px;
+  border-radius: 20.25px;
 }
 
 .empty-state .icon,
-.message .icon { color: var(--faint); width: 35px; height: 35px; }
+.message .icon { color: var(--faint); width: 31.5px; height: 31.5px; }
 
-.empty-state h3 { margin: 0; font-size: 18.75px; font-weight: 700; color: var(--body); }
-.empty-state p { margin: 0; font-size: 16.25px; }
+.empty-state h3 { margin: 0; font-size: 16.88px; font-weight: 700; color: var(--body); }
+.empty-state p { margin: 0; font-size: 14.62px; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 760px) {
-  .page { width: calc(100% - 40px); padding: 45px 0 55px; }
-  .card { padding: 25px 22.5px; }
+  .page { width: calc(100% - 36px); padding: 40.5px 0 49.5px; }
+  .card { padding: 22.5px 20.25px; }
   .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .buttons { flex-direction: column; }
 }

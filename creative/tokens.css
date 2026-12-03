@@ -31,17 +31,17 @@
   --success: #0d7a64;
 
   /* 圆角 */
-  --radius-card: 27.5px;
-  --radius-control: 17.5px;
-  --radius-pill: 1248.75px;
+  --radius-card: 24.75px;
+  --radius-control: 15.75px;
+  --radius-pill: 1123.88px;
 
   /* 阴影 */
-  --shadow-card: 0 30px 62.5px -42px rgba(30, 44, 110, 0.55);
-  --shadow-button: 0 15px 30px -16px rgba(67, 97, 238, 0.9);
+  --shadow-card: 0 27px 56.25px -42px rgba(30, 44, 110, 0.55);
+  --shadow-button: 0 13.5px 27px -16px rgba(67, 97, 238, 0.9);
 
   /* 尺寸 */
   --w: 980px;
-  --h-control: 52.5px;
+  --h-control: 47.25px;
 
   /* 字体 */
   --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
