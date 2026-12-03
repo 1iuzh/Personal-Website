@@ -1,58 +1,49 @@
 /* ==========================================================================
-   Creative · 设计变量
-   所有创意工坊页面共用这一份 token，不再各自定义颜色与圆角。
+   Creative · 设计变量（03 版：柔和卡片）
    ========================================================================== */
 
 :root {
-  /* 背景与面板 */
-  --bg: #f7f8fc;
+  /* 背景 */
+  --bg: #f4f6ff;
+  --glow-a: rgba(124, 92, 252, 0.14);
+  --glow-b: rgba(67, 97, 238, 0.12);
   --panel: #ffffff;
-  --panel-soft: #fbfcff;
+  --panel-soft: #fafbff;
 
   /* 描边 */
-  --border: #e6e9f2;
-  --border-soft: #eef1f7;
+  --line: #e7eaf3;
+  --line-soft: #f0f2f8;
 
-  /* 文字 */
-  --ink: #0d1017;
-  --text-body: #3f4859;
-  --text-dim: #7b8496;
-  --text-muted: #a8b0c0;
+  /* 文本 */
+  --ink: #141824;
+  --body: #454b5c;
+  --muted: #767e8f;
+  --faint: #a9b0bf;
 
-  /* 强调色：全站唯一 */
+  /* 强调 */
   --accent: #4361ee;
-  --accent-strong: #3350dc;
-  --accent-soft: #eef2ff;
-  --accent-line: #c3cffb;
+  --accent-2: #7c5cfc;
+  --accent-soft: #eef1ff;
+  --accent-ink: #2a44c4;
 
-  /* 状态色 */
+  /* 状态 */
   --danger: #b42318;
-  --danger-soft: #fff5f4;
   --success: #0d7a64;
-  --success-soft: #e6fbf5;
-
-  /* 小面积点缀 */
-  --glow: #ffb020;
 
   /* 圆角 */
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --radius-box: 10px;
+  --radius-card: 22px;
+  --radius-control: 14px;
   --radius-pill: 999px;
 
-  /* 阴影：默认几乎不可见，只做层次提示 */
-  --shadow-card: 0 1px 2px rgba(20, 32, 60, 0.04);
-  --shadow-hover: 0 10px 24px -20px rgba(20, 40, 100, 0.45);
+  /* 阴影 */
+  --shadow-card: 0 24px 50px -42px rgba(30, 44, 110, 0.55);
+  --shadow-button: 0 12px 24px -16px rgba(67, 97, 238, 0.9);
 
-  /* 间距节奏 */
-  --gap-page: 14px;
-  --pad-card: 24px;
-  --pad-card-left: 28px;
-
-  /* 控件高度 */
-  --h-control: 38px;
+  /* 尺寸 */
+  --w: 980px;
+  --h-control: 42px;
 
   /* 字体 */
   --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-  --mono: ui-monospace, "JetBrains Mono", "SF Mono", Consolas, "Cascadia Mono", monospace;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
 }
