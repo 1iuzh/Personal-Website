@@ -3,6 +3,8 @@
    依赖 tokens.css，务必在页面自己的样式表之后引入。
    ========================================================================== */
 
+html { font-size: 20px; }
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -13,13 +15,13 @@ body {
   min-height: 100vh;
   margin: 0;
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1.7;
   color: var(--body);
   background-color: var(--bg);
   background-image:
-    radial-gradient(720px 380px at 20% -10%, var(--glow-a), transparent 65%),
-    radial-gradient(640px 360px at 95% 5%, var(--glow-b), transparent 65%);
+    radial-gradient(900px 475px at 20% -10%, var(--glow-a), transparent 65%),
+    radial-gradient(800px 450px at 95% 5%, var(--glow-b), transparent 65%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -29,37 +31,37 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 
 code {
-  padding: 1px 6px;
+  padding: 1px 7.5px;
   font-family: var(--mono);
   font-size: 0.86em;
   color: var(--accent-ink);
   background: var(--accent-soft);
-  border-radius: 6px;
+  border-radius: 7.5px;
 }
 
 /* ---------- 页面容器：全站 980 ---------- */
 .page {
   flex: 1 0 auto;
-  width: min(var(--w), calc(100% - 48px));
+  width: min(var(--w), calc(100% - 60px));
   max-width: var(--w);
   margin: 0 auto;
-  padding: 56px 0 64px;
+  padding: 70px 0 80px;
 }
 
 /* ---------- 页头 ---------- */
-.hero { margin: 0 0 26px; }
+.hero { margin: 0 0 32.5px; }
 
 .eyebrow,
 .hero .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
+  gap: 10px;
+  padding: 7.5px 17.5px;
   border-radius: var(--radius-pill);
   background: #fff;
-  box-shadow: 0 8px 20px -16px rgba(30, 40, 90, 0.8);
+  box-shadow: 0 10px 25px -16px rgba(30, 40, 90, 0.8);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13.75px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -69,8 +71,8 @@ code {
 .eyebrow::before,
 .hero .eyebrow::before {
   content: "";
-  width: 6px;
-  height: 6px;
+  width: 7.5px;
+  height: 7.5px;
   border-radius: 50%;
   background: var(--accent);
 }
@@ -78,7 +80,7 @@ code {
 h1,
 .hero h1,
 .page > h1 {
-  margin: 16px 0 10px;
+  margin: 20px 0 12.5px;
   font-size: clamp(2rem, 3.4vw, 2.75rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -90,15 +92,15 @@ h1,
 .hero .subtitle {
   max-width: 54ch;
   margin: 0;
-  font-size: 15px;
+  font-size: 18.75px;
   color: var(--muted);
 }
 
 /* ---------- 卡片 ---------- */
 .card {
   position: relative;
-  margin: 0 0 20px;
-  padding: 26px 28px;
+  margin: 0 0 25px;
+  padding: 32.5px 35px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
@@ -111,9 +113,9 @@ h1,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin: 0 0 20px;
-  font-size: 16px;
+  gap: 15px;
+  margin: 0 0 25px;
+  font-size: 20px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -121,22 +123,57 @@ h1,
 .card h2 .tag {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12.5px;
   font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--faint);
 }
 
+
+/* 行内输入组（容量换算等）：给输入框更多空间，避免占位文案被截断 */
+.input-group { max-width: none; }
+.input-group input[type="number"] { flex: 2 1 0; min-width: 0; }
+.input-group select {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 7.5rem;
+  height: var(--h-control);
+  padding: 0 2.2rem 0 0.875rem;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+/* 行内数字输入：页面样式里被去掉了边框，这里补回统一的输入框外观 */
+.input-group input[type="number"] {
+  height: var(--h-control);
+  padding: 0 0.875rem;
+  background: var(--panel-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+.input-group input[type="number"]:focus {
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.12);
+}
+
+
 /* ---------- 表单 ---------- */
-.input-group { margin-bottom: 22px; }
+.input-group { margin-bottom: 27.5px; }
 
 .input-group > label,
 .field > label,
 .f label {
   display: block;
-  margin-bottom: 9px;
-  font-size: 13px;
+  margin-bottom: 11.25px;
+  font-size: 16.25px;
   font-weight: 600;
   color: var(--body);
 }
@@ -148,9 +185,9 @@ select,
 textarea {
   width: 100%;
   min-height: var(--h-control);
-  padding: 8px 14px;
+  padding: 10px 17.5px;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 17.5px;
   color: var(--ink);
   background: var(--panel-soft);
   border: 1px solid var(--line);
@@ -159,14 +196,14 @@ textarea {
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
-textarea { min-height: 140px; padding: 14px; line-height: 1.7; resize: vertical; }
+textarea { min-height: 175px; padding: 17.5px; line-height: 1.7; resize: vertical; }
 
 input:focus,
 select:focus,
 textarea:focus {
   background: #fff;
   border-color: var(--accent);
-  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.12);
+  box-shadow: 0 0 0 5px rgba(67, 97, 238, 0.12);
 }
 
 .number-input-container {
@@ -185,7 +222,7 @@ textarea:focus {
   padding: 0;
   text-align: center;
   font-family: var(--mono);
-  font-size: 16px;
+  font-size: 20px;
   background: transparent;
   border: 0;
   border-radius: 0;
@@ -193,7 +230,7 @@ textarea:focus {
 }
 
 .number-btn {
-  width: 42px;
+  width: 52.5px;
   height: 100%;
   border: 0;
   background: none;
@@ -207,16 +244,16 @@ textarea:focus {
 .options {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
 }
 
 .options label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: var(--h-control);
-  padding: 8px 14px;
-  font-size: 13px;
+  padding: 10px 17.5px;
+  font-size: 16.25px;
   color: var(--body);
   background: #fff;
   border: 1px solid var(--line);
@@ -237,8 +274,8 @@ textarea:focus {
 .options input[type="checkbox"],
 .options input[type="radio"] {
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
+  width: 17.5px;
+  height: 17.5px;
   margin: 0;
   accent-color: var(--accent);
 }
@@ -248,16 +285,16 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 8px 0;
-  font-size: 13px;
+  gap: 17.5px;
+  padding: 10px 0;
+  font-size: 16.25px;
   color: var(--body);
 }
 
 .sw i {
   position: relative;
-  width: 38px;
-  height: 21px;
+  width: 47.5px;
+  height: 26.25px;
   flex-shrink: 0;
   border-radius: var(--radius-pill);
   background: #e6eaf4;
@@ -267,29 +304,29 @@ textarea:focus {
 .sw i::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 17px;
-  height: 17px;
+  top: 2.5px;
+  left: 2.5px;
+  width: 21.25px;
+  height: 21.25px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 3.75px rgba(0, 0, 0, 0.18);
   transition: left 0.2s ease;
 }
 
 .sw i.on { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
-.sw i.on::after { left: 19px; }
+.sw i.on::after { left: 23.75px; }
 
 /* ---------- 按钮 ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   height: var(--h-control);
-  padding: 0 20px;
+  padding: 0 25px;
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 16.25px;
   font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, var(--accent), #6c8bf5);
@@ -301,7 +338,7 @@ textarea:focus {
 }
 
 .btn:hover { transform: translateY(-1px); }
-.btn svg { width: 15px; height: 15px; }
+.btn svg { width: 18.75px; height: 18.75px; }
 
 .btn-primary,
 .btn-generate {
@@ -341,19 +378,19 @@ textarea:focus {
   cursor: not-allowed;
 }
 
-.buttons { display: flex; gap: 10px; }
+.buttons { display: flex; gap: 12.5px; }
 
 /* ---------- 结果 ---------- */
 #password {
   display: block;
-  margin: 0 0 20px;
-  padding: 18px 0;
-  min-height: 112px;
+  margin: 0 0 25px;
+  padding: 22.5px 0;
+  min-height: 175px;
   font-family: var(--mono);
-  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-  font-weight: 500;
+  font-size: 4rem;
+  font-weight: 700;
   letter-spacing: 0.01em;
-  text-align: left;
+  text-align: center;
   word-break: break-all;
   background: transparent;
   border: 0;
@@ -367,10 +404,10 @@ textarea:focus {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 18px 24px;
-  font-size: 14px;
+  padding: 22.5px 30px;
+  font-size: 17.5px;
   font-weight: 700;
   color: var(--ink);
   border-bottom: 1px solid var(--line-soft);
@@ -380,11 +417,11 @@ textarea:focus {
 
 .instructions-header.collapsed { border-bottom: 0; }
 
-.instructions-content { padding: 16px 24px 20px; }
-.instructions-content ul { margin: 0; padding-left: 18px; }
+.instructions-content { padding: 20px 30px 25px; }
+.instructions-content ul { margin: 0; padding-left: 22.5px; }
 .instructions-content li {
-  margin-bottom: 6px;
-  font-size: 13px;
+  margin-bottom: 7.5px;
+  font-size: 16.25px;
   line-height: 1.75;
   color: var(--muted);
 }
@@ -395,26 +432,26 @@ textarea:focus {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 44px 24px;
+  gap: 7.5px;
+  padding: 55px 30px;
   text-align: center;
-  font-size: 14px;
+  font-size: 17.5px;
   color: var(--muted);
   background: var(--panel-soft);
   border: 1px dashed var(--line);
-  border-radius: 18px;
+  border-radius: 22.5px;
 }
 
 .empty-state .icon,
-.message .icon { color: var(--faint); width: 28px; height: 28px; }
+.message .icon { color: var(--faint); width: 35px; height: 35px; }
 
-.empty-state h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--body); }
-.empty-state p { margin: 0; font-size: 13px; }
+.empty-state h3 { margin: 0; font-size: 18.75px; font-weight: 700; color: var(--body); }
+.empty-state p { margin: 0; font-size: 16.25px; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 760px) {
-  .page { width: calc(100% - 32px); padding: 36px 0 44px; }
-  .card { padding: 20px 18px; }
+  .page { width: calc(100% - 40px); padding: 45px 0 55px; }
+  .card { padding: 25px 22.5px; }
   .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .buttons { flex-direction: column; }
 }
