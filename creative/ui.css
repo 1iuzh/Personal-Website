@@ -9,6 +9,8 @@
 *::after { box-sizing: border-box; }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100vh;
   font-family: var(--sans);
@@ -34,6 +36,8 @@ code {
 
 /* ---------- 页面容器 ---------- */
 .page {
+  flex: 1 0 auto;            /* 内容不足一屏时把页脚推到底部，避免下方出现空白 */
+  width: 100%;
   max-width: 960px;
   margin: 0 auto;
   padding: 56px 28px 36px;
@@ -287,9 +291,9 @@ textarea:focus {
 #password {
   margin: 0 0 16px;
   padding: 20px 18px;
-  min-height: 96px;
+  min-height: 112px;
   font-family: var(--mono);
-  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
   font-weight: 500;
   letter-spacing: 0.01em;
   text-align: center;
@@ -340,6 +344,7 @@ textarea:focus {
 
 /* ---------- 页脚 ---------- */
 .site-footer {
+  flex-shrink: 0;
   margin-top: 28px;
   background: #fff;
   border-top: 1px solid var(--border-soft);
