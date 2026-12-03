@@ -20,7 +20,8 @@ python -m http.server 8000
 ├─ style.css / script.js      首页样式与交互
 ├─ 123/                       网址导航（data.js 驱动，24 分类 / 189 条链接）
 │  └─ about1/                 导航项目说明
-├─ creative/                  创意工坊（工具列表 + 6 个子工具）
+├─ creative/                  创意工坊（工具列表 + 7 个子工具）
+│  ├─ markora/                Markora：Markdown 编辑与浏览工具（外链下载）
 │  ├─ password-generator/     密码生成器
 │  ├─ nslookup/               DNS 查询
 │  ├─ hdcalc/                 硬盘容量换算
@@ -47,6 +48,7 @@ python -m http.server 8000
 - **占位页**：`more / now / posts / projects / wiki / To-Do` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
 - **工具页外框**：导航与页脚样式在 `assets/css/creative-chrome.css`；新增工具页优先引它，避免再复制一份。
 - **绝对路径**：站内链接统一以 `/` 开头（自定义域名部署在根目录）。
+- **Markora 页面**：安装包约 113 MB，超过 GitHub Pages 单文件 100 MB 的上限，所以下载走 Markora 仓库的 Releases（`/releases/latest/download/` 直链）。升级版本时要同步改 `creative/markora/index.html` 里的版本号、安装包文件名、体积与 SHA-256——文件顶部有注释列出要改的几处。
 - **图片**：头像等位图同时提供 WebP 与 PNG（`<picture>` 兜底）；favicon 用 PNG 压缩的多尺寸 ICO，控制在 100 KB 以内。
 
 ## 自检

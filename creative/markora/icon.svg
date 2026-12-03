@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Markora 应用图标：原版形状（M + 深色箭头块）+ 加强暖橙渐变。
+       M 与箭头块整体平移 (+2, +3)：左右边距 82，上边距 253、下边距 221。 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#FFBE78" />
+      <stop offset="0.45" stop-color="#FF7C33" />
+      <stop offset="1" stop-color="#E2430C" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)" />
+  <g transform="translate(2 3)">
+    <rect x="580" y="250" width="360" height="550" rx="76" fill="#2C2C2C" />
+    <path
+      d="M664.746667 873.13066631V585.21600031L517.12 769.70666631 369.664 585.21600031v288l-148.053333-67.157334V371.11466631h147.626666l147.626667 184.576 147.541333-184.576h147.626667v565.76z"
+      fill="#FFFFFF"
+      transform="translate(-92,-28) scale(0.777)"
+    />
+    <path d="M712 345h96v178h96L760 705 616 523h96z" fill="#FFFFFF" />
+  </g>
+</svg>
