@@ -453,13 +453,27 @@ textarea:focus {
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 760px) {
-  .page { width: calc(100% - 36px); padding: 40.5px 0 49.5px; }
-  .card { padding: 22.5px 20.25px; }
+  .page { width: calc(100% - 2rem); padding: 2.25rem 0 2.75rem; }
+  .card { padding: 1.25rem 1.125rem; }
+
+  /* 选项保持两列，避免 8 行堆叠 */
   .options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .buttons { flex-direction: column; }
+
+  /* 密码：桌面 5rem，手机按视口缩放，保证 12 位单行 */
+  #password {
+    font-size: clamp(1.75rem, 8.5vw, 5rem);
+    letter-spacing: 0.06em;
+    min-height: 7rem;
+  }
+
+  /* 行内输入组：窄屏改成「输入框一行，单位与按钮一行」 */
+  .input-group { flex-wrap: wrap; }
+  .input-group input[type="number"] { flex: 1 1 100%; }
+  .input-group select { flex: 1 1 auto; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 360px) {
   .options { grid-template-columns: 1fr; }
 }
 
