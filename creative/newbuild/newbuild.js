@@ -273,9 +273,11 @@ const categoryIcons = {
 };
 
 /* ---------------- Create Category ---------------- */
-function createCategory(category, visibleItems = category.items) {
+function createCategory(category, visibleItems = category.items, index = 0) {
     const section = document.createElement("section");
     section.className = "category";
+    section.id = `cat-${index}`;
+    section.dataset.category = category.name;
 
     const header = document.createElement("div");
     header.className = "category-header";
@@ -332,6 +334,7 @@ function renderCategories(keyword = "") {
 
     let total = 0;
     let visibleCategories = 0;
+    const navItems = [];
 
     softwareCategories.forEach((category) => {
         const items = category.items.filter(([name]) => {
@@ -344,8 +347,12 @@ function renderCategories(keyword = "") {
         visibleCategories++;
         total += items.length;
 
-        categoryContainer.appendChild(createCategory(category, items));
+        const index = navItems.length;
+        navItems.push({ name: category.name, id: `cat-${index}` });
+        categoryContainer.appendChild(createCategory(category, items, index));
     });
+
+    renderCategoryNav(navItems);
 
     if (query) {
         softwareCount.textContent = `找到 ${total} 个软件`;
@@ -355,6 +362,35 @@ function renderCategories(keyword = "") {
     }
 
     emptyState.classList.toggle("show", visibleCategories === 0);
+}
+
+/* ---------------- Category Nav ---------------- */
+function renderCategoryNav(items) {
+    let nav = document.getElementById("categoryNav");
+
+    if (!nav) {
+        nav = document.createElement("nav");
+        nav.id = "categoryNav";
+        nav.className = "cat-nav";
+        nav.setAttribute("aria-label", "分类跳转");
+        categoryContainer.parentNode.insertBefore(nav, categoryContainer);
+    }
+
+    nav.hidden = items.length === 0;
+
+    nav.replaceChildren(
+        ...items.map(({ name, id }) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "cat-chip";
+            chip.textContent = name;
+            chip.addEventListener("click", () => {
+                const target = document.getElementById(id);
+                if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+            return chip;
+        })
+    );
 }
 
 /* ---------------- Search ---------------- */
