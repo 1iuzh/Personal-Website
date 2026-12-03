@@ -52,14 +52,26 @@
     },
   };
 
-  /** 从路径推出当前页面的 key：/To-Do/ → todo */
+  /**
+   * 从路径推出当前页面的 key：/To-Do/ → todo
+   * 只在能精确匹配已知目录时返回，其余情况返回 null（保留页面原有静态内容，
+   * 避免 /now/index.html 或任意未知路径被改写成「更多想法」）。
+   */
   function currentKey() {
-    var seg = window.location.pathname.split('/').filter(Boolean).pop() || 'more';
+    var parts = window.location.pathname.split('/').filter(Boolean);
+    if (!parts.length) return null;
+
+    // 目录形态：/now/ → now；文件形态：/now/index.html → now
+    var seg = parts[parts.length - 1];
+    if (/^index\.html?$/i.test(seg)) seg = parts[parts.length - 2] || '';
+
     var key = seg.toLowerCase().replace(/-/g, '');
-    return PAGES[key] ? key : 'more';
+    return Object.prototype.hasOwnProperty.call(PAGES, key) ? key : null;
   }
 
   var key = currentKey();
+  if (!key) return;                       // 不是已知的占位页，什么都不改
+
   var page = PAGES[key];
 
   document.title = page.title + ' · 建设中 - Liuzhangbin';

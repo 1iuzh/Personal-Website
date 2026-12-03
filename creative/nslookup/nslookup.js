@@ -1,3 +1,7 @@
+        // 调试日志开关：生产环境关闭，避免把查询域名打到控制台
+        const DEBUG = false;
+        const debugLog = DEBUG ? console.log.bind(console) : function () {};
+
         // --- DOM 元素 ---
         const resultDiv = document.getElementById('result');                    // 获取显示结果的 div 元素
         const queryBtn = document.getElementById('query-btn');                  // 获取查询按钮元素
@@ -9,7 +13,8 @@
         const typeSelect = document.getElementById('type');                     // 获取记录类型选择框元素
         const providerSelect = document.getElementById('provider');             // 获取 DNS 服务商选择框元素
         const inputHint = document.getElementById('inputHint');                 // 获取输入提示元素
-        const initialMessageDiv = document.getElementById('initial-message');   // 获取初始消息提示框元素
+        const initialMessageDiv = document.getElementById('initial-message');
+        const initialTemplate = initialMessageDiv ? initialMessageDiv.cloneNode(true) : null;   // 获取初始消息提示框元素
         
         // --- 全局变量 & 常量 ---
         const cache = new Map();                                        // 前端缓存，存储查询结果
@@ -87,21 +92,21 @@
                 showLoaderMessage(`正在查询 ${type} 记录 for "${inputValue}"...`);    // 在结果区域显示加载提示
         
                 // --- 检查缓存 ---
-                if (!forceRefresh && cache.has(cacheKey)) {                             // 如果不强制刷新且缓存中有数据
-                    const cachedData = cache.get(cacheKey);                             // 从缓存获取数据
-                    console.log(`使用缓存数据: ${cacheKey}`);                             // 打印日志
+                const cachedData = forceRefresh ? null : readCache(cacheKey);           // 取缓存（带 TTL 校验）
+                if (cachedData) {
+                    debugLog(`使用缓存数据: ${cacheKey}`);                             // 打印日志
                     handleApiResponse(cachedData, provider, inputValue, type, true);    // 处理缓存数据（标记 fromCache=true）
                     saveSettings();                                                     // 即使是缓存命中，也保存当前选项
                     return;                                                             // 中断执行，不再发起网络请求
                 }
         
                 // --- 发起网络请求 ---
-                console.log(`正在获取数据: ${cacheKey} (查询 ${queryName})`);                   // 打印日志
+                debugLog(`正在获取数据: ${cacheKey} (查询 ${queryName})`);                   // 打印日志
                 const data = await lookupWithRetry(queryName, type, provider, forceRefresh); // 调用带重试逻辑的查询函数
         
                 // --- 处理响应 ---
                 if (data) {                                                     // 如果成功获取到数据
-                    cache.set(cacheKey, data);                                  // 将数据存入缓存
+                    writeCache(cacheKey, data);                                 // 写入缓存（仅成功结果）
                     handleApiResponse(data, provider, inputValue, type, false); // 处理 API 响应（标记 fromCache=false）
                 } else {                                                        // 如果 lookupWithRetry 返回 null/undefined (理论上应该抛出错误)
                     showMessage('查询失败，无法从服务器获取数据。', 'error');        // 显示通用错误消息
@@ -111,10 +116,9 @@
             } catch (error) {
                 // --- 错误处理 ---
                 if (error.name === 'AbortError') {                            // 如果是用户手动中止查询
-                    console.log('查询已被用户中止。');                           // 打印中止日志
-                    if (resultDiv.querySelector('.message-info')) {           // 如果结果区显示的是加载信息
-                        clearResults(true);                                   // 清空结果（silent=true，不显示初始信息）
-                        if (initialMessageDiv) initialMessageDiv.style.display = 'flex'; // 重新显示初始提示信息
+                    debugLog('查询已被用户中止。');                           // 打印中止日志
+                    if (resultDiv.querySelector('.message-info')) {          // 如果结果区显示的是加载信息
+                        clearResults(false);                                  // 恢复初始提示（用模板重建，避免空白）
                     }
                 // 如果不是加载信息（即已经显示了结果），则中止时不清除已有结果
                 } else {                                                      // 其他类型的错误
@@ -149,6 +153,20 @@
          * @param {number} [delay=1000] - 重试延迟时间 (毫秒)
          * @returns {Promise<object|null>} 返回解析后的 JSON 数据或在最终失败时抛出错误
          */
+        /** 合并「用户点停止」与「8 秒超时」两个信号 */
+        function buildRequestSignal() {
+            const signal = currentController ? currentController.signal : undefined;
+            if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+                try {
+                    return signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)])
+                                  : AbortSignal.timeout(8000);
+                } catch (_) {
+                    return signal;
+                }
+            }
+            return signal;
+        }
+
         async function lookupWithRetry(queryName, type, provider, forceRefresh = false, retries = 2, delay = 1000) {
             const { url, headers } = API_ENDPOINTS[provider];                 // 获取服务商的 URL 和请求头
             // 构建 DoH API URL，包含查询名称、类型，以及强制刷新时的缓存破坏参数
@@ -158,7 +176,7 @@
                 const response = await fetch(apiUrl, {                        // 发起 fetch 请求
                     method: 'GET',                                            // 使用 GET 方法
                     headers: headers,                                         // 设置请求头 (主要是 Accept)
-                    signal: currentController?.signal,                        // 关联 AbortController 的 signal 以便中止
+                    signal: buildRequestSignal(),                             // 用户中止 + 8s 超时
                     mode: 'cors',                                             // 启用 CORS
                     cache: 'no-cache',                                        // 禁用浏览器 HTTP 缓存
                 });
@@ -167,7 +185,9 @@
                 if (!response.ok) {                                           // 如果 HTTP 状态码不是 2xx
                     let errorBody = '';
                     try { errorBody = await response.text(); } catch (_) { }  // 尝试读取响应体以获取更多错误信息
-                    throw new Error(`HTTP ${response.status} ${response.statusText}. ${errorBody}`); // 抛出 HTTP 错误
+                    const httpError = new Error(`HTTP ${response.status} ${response.statusText}. ${errorBody}`);
+                    httpError.status = response.status;                          // 供重试策略判断
+                    throw httpError;                                             // 抛出 HTTP 错误
                 }
         
                 // --- 检查响应类型 ---
@@ -176,7 +196,9 @@
                 if (!contentType || (!contentType.includes("application/dns-json") && !contentType.includes("application/json"))) {
                     let responseText = '';
                     try { responseText = await response.text(); } catch (_) { } // 尝试读取响应体
-                    throw new Error(`服务器返回了非预期的格式: ${contentType || '未知'}. 内容: ${responseText.substring(0, 100)}`); // 抛出内容类型错误
+                    const formatError = new Error(`服务器返回了非预期的格式: ${contentType || '未知'}. 内容: ${responseText.substring(0, 100)}`);
+                    formatError.noRetry = true;                                  // 格式问题重试也没用
+                    throw formatError;                                           // 抛出内容类型错误
                 }
         
                 // --- 检查空响应体 ---
@@ -190,10 +212,15 @@
                 return await response.json();                               // 解析原始响应的 JSON 数据并返回
         
             } catch (error) {
-                if (error.name === 'AbortError') throw error;               // 如果是中止错误，直接向上抛出
+                if (error.name === 'AbortError' || error.name === 'TimeoutError') throw error; // 中止/超时不重试
         
                 // --- 重试逻辑 ---
-                console.warn(`尝试失败: ${queryName} (${type}) via ${provider}: ${error.message}. 剩余重试次数: ${retries}`); // 打印重试警告
+                debugLog(`尝试失败: ${queryName} (${type}) via ${provider}: ${error.message}. 剩余重试次数: ${retries}`); // 打印重试警告
+                const retryable = error.noRetry !== true &&
+                    (error.status === undefined || error.status === 429 || error.status >= 500);
+
+                if (!retryable) throw error;                                    // 400/403/格式错误不重试
+
                 if (retries > 0) {                                              // 如果还有剩余重试次数
                     await new Promise(resolve => setTimeout(resolve, delay));   // 等待指定的延迟时间
                     // 在等待期间检查是否已被中止
@@ -218,7 +245,7 @@
         function handleApiResponse(data, provider, originalInput, recordType, fromCache) {
             const status = data?.Status ?? -1;                                // 获取 DNS 响应状态码，默认为 -1 (错误)
             const statusString = DNS_STATUS[status] || `Status ${status}`;    // 将状态码映射为字符串
-            console.log(`响应状态: ${status} (${statusString})`);              // 打印响应状态日志
+            debugLog(`响应状态: ${status} (${statusString})`);              // 打印响应状态日志
         
             if (status === 0) { // NOERROR - 查询成功
                 const records = parseRecords(data);                           // 解析 Answer 部分的记录
@@ -259,6 +286,17 @@
             return records;                                                 // 返回解析后的记录数组
         }
         
+        // --- 安全工具 ---
+        /** 把任意文本转义成可安全放进 innerHTML 的形式 */
+        function escapeHtml(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         // --- 显示函数 ---
         /**
          * 在结果区域显示查询到的记录列表
@@ -273,23 +311,23 @@
             const providerInfo = API_ENDPOINTS[provider];                 // 获取服务商信息 (名称, 图标等)
             resultDiv.innerHTML = `
                         <div class="result-header fade-in">
-                            <span>查询 "${originalInput}" 的 ${recordType} 记录</span> <small>${fromCache ? '缓存' : '实时'} | ${statusString}</small> </div>
+                            <span>查询 "${escapeHtml(originalInput)}" 的 ${escapeHtml(recordType)} 记录</span> <small>${fromCache ? '缓存' : '实时'} | ${escapeHtml(statusString)}</small> </div>
                         <div class="result-body fade-in">
                             <div class="record-grid">                             ${records.map((record, index) => `
-                                    <div class="record-card">                     <span class="record-type">${record.type}</span> <div class="record-detail">
-                                            <strong>名称:</strong> <span data-type="NAME">${record.name}</span> </div>
+                                    <div class="record-card">                     <span class="record-type">${escapeHtml(record.type)}</span> <div class="record-detail">
+                                            <strong>名称:</strong> <span data-type="NAME">${escapeHtml(record.name)}</span> </div>
                                         <div class="record-detail">
-                                            <strong>类型:</strong> <span data-type="TYPE">${record.type}</span> </div>
+                                            <strong>类型:</strong> <span data-type="TYPE">${escapeHtml(record.type)}</span> </div>
                                         <div class="record-detail">
                                             <strong>值:</strong>
-                                            <span id="record-value-${index}" data-type="${record.type}">${formatRecordData(record.data, record.type)}</span>
+                                            <span id="record-value-${index}" data-type="${escapeHtml(record.type)}">${escapeHtml(formatRecordData(record.data, record.type))}</span>
                                             <button class="copy-btn" title="复制值" onclick="copyToClipboard('record-value-${index}')">
                                                 ${copyIconSvg()}
                                             </button>
                                         </div>
                                         <div class="record-detail">
-                                            <strong>TTL:</strong> <span data-type="TTL">${formatTTL(record.TTL)}</span> </div>
-                                        <div class="provider-info">                 ${providerInfo.icon || ''} 数据来源: ${providerInfo.name}
+                                            <strong>TTL:</strong> <span data-type="TTL">${escapeHtml(formatTTL(record.TTL))}</span> </div>
+                                        <div class="provider-info">                 ${providerInfo.icon || ''} 数据来源: ${escapeHtml(providerInfo.name)}
                                         </div>
                                     </div>
                                 `).join('')}
@@ -316,7 +354,7 @@
                                 <path d="M9.5 9.3a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 1.9-2.4 3.5"/>
                                 <circle cx="12" cy="16.6" r="0.6" fill="currentColor" stroke="none"/>
                              </svg>
-                             <h3>未找到记录</h3>                                   <p>在 ${providerInfo.name} 上查询 "${originalInput}" 的 ${typeName} 记录时，${message}</p> <p class="empty-note">请检查输入或尝试其他选项。</p> </div>
+                             <h3>未找到记录</h3>                                   <p>在 ${escapeHtml(providerInfo.name)} 上查询 "${escapeHtml(originalInput)}" 的 ${escapeHtml(typeName)} 记录时，${escapeHtml(message)}</p> <p class="empty-note">请检查输入或尝试其他选项。</p> </div>
                     `;
         }
         
@@ -336,7 +374,7 @@
             }
         
             resultDiv.innerHTML = `
-                        <div class="message message-${type} fade-in">          ${iconSvg}                                         <div>${message}</div>                             </div>
+                        <div class="message message-${type} fade-in">          ${iconSvg}                                         <div>${escapeHtml(message)}</div>                             </div>
                     `;
         }
         /**
@@ -345,6 +383,30 @@
          */
         function showLoaderMessage(message = '正在查询...') { showMessage(message, 'info'); }
         
+        // --- 缓存 ---
+        const CACHE_TTL_MS = 5 * 60 * 1000;   // 5 分钟过期
+        const CACHE_LIMIT = 50;               // 最多 50 条
+
+        function readCache(key) {
+            const entry = cache.get(key);
+            if (!entry) return null;
+            if (Date.now() - entry.ts > CACHE_TTL_MS) {
+                cache.delete(key);
+                return null;
+            }
+            return entry.data;
+        }
+
+        function writeCache(key, data) {
+            // 只有 NOERROR 的结果才值得缓存，失败/空结果不缓存
+            if (!data || (typeof data.Status === 'number' && data.Status !== 0)) return;
+            if (cache.size >= CACHE_LIMIT) {
+                const oldest = cache.keys().next().value;
+                if (oldest !== undefined) cache.delete(oldest);
+            }
+            cache.set(key, { data, ts: Date.now() });
+        }
+
         // --- 工具函数 ---
         /**
          * 清空结果区域
@@ -352,8 +414,8 @@
          */
         function clearResults(silent = false) {
             resultDiv.innerHTML = '';                                       // 清空结果 div 的内容
-            if (!silent && initialMessageDiv) {                             // 如果不是静默清除且初始消息元素存在
-                const clonedInitial = initialMessageDiv.cloneNode(true);    // 克隆初始消息元素
+            if (!silent && initialTemplate) {                               // 如果不是静默清除且模板存在
+                const clonedInitial = initialTemplate.cloneNode(true);      // 用模板克隆，避免原节点已被移除
                 clonedInitial.style.display = 'flex';                       // 确保克隆的元素是可见的
                 resultDiv.appendChild(clonedInitial);                       // 将克隆的初始消息添加到结果区域
             }
@@ -367,7 +429,7 @@
         function clearCache() {
             const cacheSize = cache.size;                                 // 获取当前缓存大小
             cache.clear();                                                // 清空 Map 缓存
-            console.log('前端缓存已清除。');                                 // 打印日志
+            debugLog('前端缓存已清除。');                                 // 打印日志
             showMessage(`已清除 ${cacheSize} 条前端缓存记录。`, 'success');   // 显示成功清除的消息
         }
         
@@ -382,14 +444,14 @@
             const button = element?.nextElementSibling;                   // 获取紧跟在文本元素后的兄弟元素（假定是复制按钮）
         
             if (!textToCopy) {                                             // 如果没有文本可复制
-                console.warn("无法复制，元素内容为空:", elementId);            // 打印警告
+                debugLog("无法复制，元素内容为空:", elementId);            // 打印警告
                 return;                                                    // 中断执行
             }
         
             // --- 优先使用现代 Clipboard API ---
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(textToCopy).then(() => {      // 尝试写入剪贴板
-                    console.log('已复制:', textToCopy);                      // 打印成功日志
+                    debugLog('已复制:', textToCopy);                      // 打印成功日志
                     if (button) {                                           // 如果找到了按钮
                         const originalContent = button.innerHTML;           // 保存按钮原始图标
                         button.innerHTML = checkIconSvg();                  // 显示“已复制”的勾号图标
@@ -425,7 +487,7 @@
             try {
                 const successful = document.execCommand('copy');        // 执行复制命令
                 if (successful) {                                       // 如果复制成功
-                    console.log('使用回退方法复制成功:', text);            // 打印成功日志
+                    debugLog('使用回退方法复制成功:', text);            // 打印成功日志
                     if (button) {                                       // 更新按钮状态（同上）
                         const originalContent = button.innerHTML;
                         button.innerHTML = checkIconSvg();
@@ -633,7 +695,7 @@
                 localStorage.setItem(LS_KEYS.TYPE, typeSelect.value);         // 保存记录类型
                 localStorage.setItem(LS_KEYS.PROVIDER, providerSelect.value); // 保存服务商
             } catch (e) {
-                console.warn("LocalStorage 错误:", e);                         // 处理 localStorage 异常
+                debugLog("LocalStorage 错误:", e);                         // 处理 localStorage 异常
             }
         }
         
@@ -645,14 +707,14 @@
                 const lastType = localStorage.getItem(LS_KEYS.TYPE);            // 读取上次的类型
                 const lastProvider = localStorage.getItem(LS_KEYS.PROVIDER);    // 读取上次的服务商
                 // 如果读取到了值，并且下拉框中存在该选项，则设置下拉框的值
-                if (lastType && typeSelect.querySelector(`option[value="${lastType}"]`)) {
+                if (lastType && Array.from(typeSelect.options).some((o) => o.value === lastType)) {
                     typeSelect.value = lastType;
                 }
-                if (lastProvider && providerSelect.querySelector(`option[value="${lastProvider}"]`)) {
+                if (lastProvider && Array.from(providerSelect.options).some((o) => o.value === lastProvider)) {
                     providerSelect.value = lastProvider;
                 }
             } catch (e) {
-                console.warn("LocalStorage 错误:", e);                       // 处理 localStorage 异常
+                debugLog("LocalStorage 错误:", e);                       // 处理 localStorage 异常
             }
         }
         
@@ -690,6 +752,7 @@
         // --- 初始化 ---
         typeSelect.value = 'A';
         providerSelect.value = 'alidns';
+        loadSettings();                                                     // 覆盖为上次保存的选择
         
         updateButtonStates();                                               // 根据初始状态设置按钮状态
         

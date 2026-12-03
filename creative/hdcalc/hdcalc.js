@@ -1,63 +1,139 @@
-        // 获取计算按钮
-        const calculateBtn = document.getElementById("calculateBtn");
-        const inputValueEl = document.getElementById("inputValue");
+(function () {
+  "use strict";
 
-        // 绑定点击事件
-        calculateBtn.addEventListener('click', function () {
-            calculate();
-        });
+  const calculateBtn = document.getElementById("calculateBtn");
+  const inputValueEl = document.getElementById("inputValue");
+  const unitEl = document.getElementById("unit");
+  const resultMB = document.getElementById("resultMB");
+  const resultGB = document.getElementById("resultGB");
+  const resultTB = document.getElementById("resultTB");
+  const toggle = document.querySelector(".explanation h3");
+  const explanation = document.querySelector(".explanation");
 
-        // 绑定回车键事件
-        inputValueEl.addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                calculate();
-            }
-        });
+  if (!calculateBtn || !inputValueEl || !unitEl || !resultMB) return;
 
-        // 禁止输入负号、小数点、科学计数法等非整数字符
-        inputValueEl.addEventListener('keydown', function (e) {
-            if (['-', '+', '.', 'e', 'E'].includes(e.key)) {
-                e.preventDefault();
-            }
-        });
+  /* ---------------- 内联错误提示（取代 alert） ---------------- */
+  const errorEl = document.createElement("p");
+  errorEl.className = "field-error";
+  errorEl.setAttribute("role", "alert");
+  errorEl.hidden = true;
 
-        // 粘贴内容时同样过滤掉非数字字符
-        inputValueEl.addEventListener('input', function () {
-            const digitsOnly = this.value.replace(/[^0-9]/g, '');
-            if (digitsOnly !== this.value) {
-                this.value = digitsOnly;
-            }
-        });
+  const errorHost = inputValueEl.closest(".input-group") || inputValueEl.parentElement;
+  if (errorHost) errorHost.appendChild(errorEl);
 
-        function calculate() {
-            // 获取输入值
-            const inputElement = document.getElementById("inputValue");
-            const bytesPerUnit = parseInt(document.getElementById("unit").value);
-            const inputValue = Number(inputElement.value);
+  function showError(message) {
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
 
-            // 验证输入：必须是大于等于 0 的整数
-            if (inputElement.value.trim() === "" || isNaN(inputValue) || !Number.isInteger(inputValue) || inputValue < 0) {
-                alert("请输入大于等于 0 的整数");
-                inputElement.focus();
-                return;
-            }
+  function clearError() {
+    errorEl.textContent = "";
+    errorEl.hidden = true;
+  }
 
-            // 计算总字节数
-            const totalBytes = inputValue * bytesPerUnit;
+  function clearResults() {
+    [resultMB, resultGB, resultTB].forEach(function (el) {
+      if (el) el.textContent = "—";
+    });
+  }
 
-            // 计算各单位的换算结果
-            const resultMB = totalBytes / Math.pow(1024, 2);
-            const resultGB = totalBytes / Math.pow(1024, 3);
-            const resultTB = totalBytes / Math.pow(1024, 4);
+  /* ---------------- 数值格式化 ---------------- */
+  // 小到 0.01 以下时显示 "< 0.01"，避免出现误导性的 0.00
+  function formatValue(value, unit) {
+    if (!Number.isFinite(value) || value <= 0) return "0 " + unit;
+    if (value < 0.01) return "< 0.01 " + unit;
+    if (value >= 1e21) return value.toExponential(2) + " " + unit;
+    return value.toFixed(2) + " " + unit;
+  }
 
-            // 显示结果（保留2位小数，并添加单位）
-            document.getElementById("resultMB").textContent = `${resultMB.toFixed(2)} MB`;
-            document.getElementById("resultGB").textContent = `${resultGB.toFixed(2)} GB`;
-            document.getElementById("resultTB").textContent = `${resultTB.toFixed(2)} TB`;
-        }
+  /* ---------------- 输入约束 ---------------- */
+  // 只接受纯数字：小数、负号、科学计数法一律拒绝，而不是把 "12.5" 拼成 "125"
+  function sanitize(raw) {
+    const value = String(raw).trim();
+    if (value === "") return { ok: true, value: "" };
+    if (!/^\d+$/.test(value)) return { ok: false, value: "" };
+    if (value.length > 15) return { ok: false, value: value.slice(0, 15) };
+    return { ok: true, value: value };
+  }
 
-        // 折叠面板逻辑
-        function toggleExplanation(element) {
-            const explanation = element.parentElement;
-            explanation.classList.toggle("active");
-        }
+  inputValueEl.addEventListener("keydown", function (event) {
+    if (["-", "+", ".", "e", "E", ","].includes(event.key)) {
+      event.preventDefault();
+      showError("只能输入整数");
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      calculate();
+    }
+  });
+
+  inputValueEl.addEventListener("input", function () {
+    const result = sanitize(this.value);
+
+    if (!result.ok) {
+      this.value = result.value;
+      clearResults();
+      showError(result.value ? "数字太长了" : "只能输入整数");
+      return;
+    }
+
+    clearError();
+  });
+
+  /* ---------------- 计算 ---------------- */
+  function calculate() {
+    const bytesPerUnit = Number(unitEl.value);
+    const inputValue = Number(inputValueEl.value);
+
+    if (
+      inputValueEl.value.trim() === "" ||
+      !Number.isSafeInteger(inputValue) ||
+      inputValue < 0 ||
+      !Number.isFinite(bytesPerUnit) ||
+      bytesPerUnit <= 0
+    ) {
+      clearResults();
+      showError("请输入大于等于 0 的整数");
+      inputValueEl.focus();
+      return;
+    }
+
+    clearError();
+
+    const totalBytes = inputValue * bytesPerUnit;
+
+    resultMB.textContent = formatValue(totalBytes / Math.pow(1024, 2), "MB");
+    if (resultGB) resultGB.textContent = formatValue(totalBytes / Math.pow(1024, 3), "GB");
+    if (resultTB) resultTB.textContent = formatValue(totalBytes / Math.pow(1024, 4), "TB");
+  }
+
+  calculateBtn.addEventListener("click", calculate);
+
+  /* ---------------- 折叠说明：可键盘操作 ---------------- */
+  if (toggle && explanation) {
+    toggle.setAttribute("role", "button");
+    toggle.setAttribute("tabindex", "0");
+    toggle.setAttribute("aria-expanded", "false");
+
+    const content = explanation.querySelector(".explanation-content");
+    if (content) {
+      content.id = content.id || "explanationContent";
+      toggle.setAttribute("aria-controls", content.id);
+    }
+
+    const toggleExplanation = function () {
+      const open = explanation.classList.toggle("active");
+      toggle.setAttribute("aria-expanded", String(open));
+      if (content) content.hidden = !open;
+    };
+
+    toggle.addEventListener("click", toggleExplanation);
+    toggle.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleExplanation();
+      }
+    });
+  }
+})();

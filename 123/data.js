@@ -745,7 +745,7 @@ const navData = [
       {
         name: "金山云视觉",
         url: "http://vision.ksyun.com/#/icon-reposition",
-        icon: "https://api.xinac.net/icon/?url=http://vision.ksyun.com/#/icon-reposition",
+        icon: "https://api.xinac.net/icon/?url=http://vision.ksyun.com/%23/icon-reposition",
       },
     ],
   },
@@ -821,11 +821,6 @@ const navData = [
         name: "网易云课堂",
         url: "https://study.163.com/",
         icon: "https://api.xinac.net/icon/?url=https://study.163.com/",
-      },
-      {
-        name: "多邻国",
-        url: "https://www.duolingo.cn/",
-        icon: "https://api.xinac.net/icon/?url=https://www.duolingo.cn/",
       },
     ],
   },

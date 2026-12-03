@@ -1,3 +1,7 @@
+// 调试日志开关：生产环境关闭
+const DEBUG = false;
+const debugLog = DEBUG ? console.log.bind(console) : function () {};
+
 // 获取页面元素
 const lengthInput             = document.getElementById("length");             // 获取密码长度输入元素
 const decreaseLengthBtn       = document.getElementById("decrease-length");    // 获取减少长度按钮元素
@@ -32,6 +36,10 @@ const charSets = {
 };
 
 // 获取一个安全的随机整数索引 (0 <= index < max)
+function hasSecureRandom() {
+  return !!(window.crypto && typeof window.crypto.getRandomValues === "function");
+}
+
 function getSecureRandomIndex(max) {
   if (max <= 0) return 0;                     // 若 max 无效，返回 0
   const array = new Uint32Array(1);           // 创建一个 32 位无符号整数数组
@@ -67,7 +75,7 @@ const handlePaste = async (event) => {
     const pasteText = await navigator.clipboard.readText(); // 优先使用现代异步剪贴板 API 读取文本
     event.target.value = filterNumbers(pasteText); // 将过滤后的纯数字设置到输入框
   } catch (err) {                             // 若现代 API 失败
-    console.warn("无法使用 navigator.clipboard.readText，尝试旧方法:", err); // 打印警告
+    debugLog("无法使用 navigator.clipboard.readText，尝试旧方法:", err); // 打印警告
     const pasteText = (event.clipboardData || window.clipboardData).getData('text'); // 使用旧方法获取剪贴板文本
     document.execCommand('insertText', false, filterNumbers(pasteText)); // 使用（不推荐的）execCommand 插入过滤后的文本
   }
@@ -75,14 +83,15 @@ const handlePaste = async (event) => {
 
 // 更新密码长度输入框的值，限制在 [4, 2048]
 const updateLength = (change) => {
-  let current = parseInt(lengthInput.value, 10); // 获取当前长度整数值
-  const newValue = Math.max(4, Math.min(current + change, 2048)); // 计算新值，并限制在 [4, 2048] 范围内
-  generatePassword();                             // 边界位置点击 +/- 也触发生成
+  const current = parseInt(lengthInput.value, 10);              // 获取当前长度整数值
+  const base = Number.isNaN(current) ? 4 : current;             // 空值按最小值处理
+  const newValue = Math.max(4, Math.min(base + change, 2048));  // 计算新值并限制范围
 
-  if (newValue !== current) {                     // 如果值发生了改变
-    lengthInput.value = newValue;                 // 更新输入框显示的值
-    generatePassword();                           // 重新生成密码
-  }
+  if (newValue === base) return;                  // 已到边界，保持现有密码不动
+
+  lengthInput.value = newValue;                   // 更新输入框显示的值
+  validateLengthInput();                          // 重新校验
+  generatePassword();                             // 只生成一次
 };
 
 // 验证密码长度输入是否有效 [4, 2048]
@@ -98,6 +107,34 @@ function validateLengthInput() {
     return false;                                 // 返回验证失败
   }
   return true;                                    // 返回验证成功
+}
+
+// 进入 PIN 模式前的选项快照
+let prePinSnapshot = null;
+
+function snapshotOptions() {
+  return {
+    length: lengthInput.value,
+    digit: containsDigitCheckbox.checked,
+    symbol: containsSymbolCheckbox.checked,
+    lower: containsLowercaseCheckbox.checked,
+    upper: containsUppercaseCheckbox.checked,
+    noSymbolEdge: withNoSymbolAtEdgeCheckbox.checked,
+    avoidAmbiguity: avoidAmbiguityCheckbox.checked,
+    enhanceReadability: enhanceReadabilityCheckbox.checked,
+  };
+}
+
+function restoreOptions(snapshot) {
+  if (!snapshot) return;
+  lengthInput.value = snapshot.length;
+  containsDigitCheckbox.checked = snapshot.digit;
+  containsSymbolCheckbox.checked = snapshot.symbol;
+  containsLowercaseCheckbox.checked = snapshot.lower;
+  containsUppercaseCheckbox.checked = snapshot.upper;
+  withNoSymbolAtEdgeCheckbox.checked = snapshot.noSymbolEdge;
+  avoidAmbiguityCheckbox.checked = snapshot.avoidAmbiguity;
+  enhanceReadabilityCheckbox.checked = snapshot.enhanceReadability;
 }
 
 // 将所有选项重置为默认状态
@@ -178,6 +215,13 @@ function generatePassword() {
   copyMessageSpan.textContent = "";               // 清空复制消息
   copyMessageSpan.style.display = "none";         // 隐藏复制消息区域
   copyBtn.textContent = "复制密码";                // 恢复复制按钮文本
+
+  if (!hasSecureRandom()) {                       // 没有安全随机源时不要静默失败
+    generateErrorSpan.textContent = "当前浏览器不支持安全随机数，无法生成密码。请更换浏览器或使用 https 访问。";
+    generateErrorSpan.style.display = "block";
+    passwordOutputDiv.textContent = "";
+    return;
+  }
 
   if (!validateLengthInput()) {                   // 验证密码长度
     passwordOutputDiv.textContent = "";           // 长度无效则清空密码输出
@@ -328,13 +372,13 @@ function generatePassword() {
       }
 
       if (!currentAttemptIsValidForEdges) {           // 如果边缘检查失败
-        console.warn(`尝试 ${attempts}: 边缘符号约束检查失败，重新生成。`); // 输出警告
+        debugLog(`尝试 ${attempts}: 边缘符号约束检查失败，重新生成。`); // 输出警告
         continue;                                     // 进行下一次尝试
       }
     }
 
     finalPasswordArray = shuffledArray;             // 找到满足条件的密码，保存
-    console.log(`成功找到满足条件的密码，尝试次数: ${attempts}`); // 输出成功信息
+    debugLog(`成功找到满足条件的密码，尝试次数: ${attempts}`); // 输出成功信息
     break;                                          // 跳出 while 循环
   }
 
@@ -345,15 +389,18 @@ function generatePassword() {
     return;                                         // 结束函数
   }
 
-  passwordOutputDiv.innerHTML = finalPasswordArray  // 显示生成的密码（带颜色区分）
-    .map((char) => {
-      if (charSets.digit.includes(char)) return `<span class="numbers">${char}</span>`;   // 数字用 'numbers' 类
-      if (charSets.uppercase.includes(char)) return `<span class="upper">${char}</span>`; // 大写字母用 'upper' 类
-      if (charSets.lowercase.includes(char)) return `<span class="lower">${char}</span>`; // 小写字母用 'lower' 类
-      if (charSets.symbol.includes(char)) return `<span class="symbols">${char}</span>`;  // 符号用 'symbols' 类
-      return char;                                  // 其他字符（理论上不应出现）
+  // 用 DOM 构建彩色片段，避免把字符拼进 innerHTML
+  passwordOutputDiv.replaceChildren(
+    ...finalPasswordArray.map((char) => {
+      const span = document.createElement("span");
+      span.textContent = char;
+      if (charSets.digit.includes(char)) span.className = "numbers";
+      else if (charSets.uppercase.includes(char)) span.className = "upper";
+      else if (charSets.lowercase.includes(char)) span.className = "lower";
+      else if (charSets.symbol.includes(char)) span.className = "symbols";
+      return span;
     })
-    .join("");
+  );
 }
 
 // 点击生成按钮时，调用函数 generatePassword()
@@ -363,9 +410,17 @@ decreaseLengthBtn.addEventListener("click", () => updateLength(-1));
 // 点击增加长度按钮，长度加 1
 increaseLengthBtn.addEventListener("click", () => updateLength(1));
 // 长度输入框内容变化时，实时验证
-lengthInput.addEventListener("input", validateLengthInput);
-// 长度输入框内容变化时，过滤非数字
-lengthInput.addEventListener('input', handleInput);
+// 长度输入框：先过滤非数字，再校验；有效时防抖重新生成，避免密码与界面不一致
+let lengthRegenerateTimer = null;
+lengthInput.addEventListener("input", (event) => {
+  handleInput(event);
+  const valid = validateLengthInput();
+
+  clearTimeout(lengthRegenerateTimer);
+  if (valid) {
+    lengthRegenerateTimer = setTimeout(generatePassword, 300);
+  }
+});
 // 向长度输入框粘贴时，过滤非数字
 lengthInput.addEventListener('paste', handlePaste);
 // 监听长度输入框的键盘按下事件
@@ -392,8 +447,13 @@ const optionCheckboxes = [
 optionCheckboxes.forEach((checkbox) => {
   // 为每个复选框添加 'change' 事件监听器
   checkbox.addEventListener("change", () => {
-    if (checkbox === pinModeCheckbox && !pinModeCheckbox.checked) { // 特殊情况：如果取消选中 PIN 模式
-      resetToDefaults();                            // 重置所有选项为默认值
+    if (checkbox === pinModeCheckbox) {
+      if (pinModeCheckbox.checked) {
+        prePinSnapshot = snapshotOptions();         // 进入 PIN 前记住用户设置
+      } else if (prePinSnapshot) {
+        restoreOptions(prePinSnapshot);             // 退出 PIN 时恢复，而不是重置为出厂值
+        prePinSnapshot = null;
+      }
     }
     updateCheckboxStates();                         // 更新所有复选框的状态和样式
     generatePassword();                             // 选项改变后，重新生成密码
@@ -427,7 +487,7 @@ copyBtn.addEventListener("click", () => {
         tryCopyUsingExecCommand(passwordToCopy, originalBtnText); // 尝试使用旧方法
       });
   } else {                                          // 如果不支持现代 API 或非安全上下文
-    console.warn("当前环境不支持 Navigator Clipboard API 或非安全上下文，尝试使用后备方法。"); // 打印警告
+    debugLog("当前环境不支持 Navigator Clipboard API 或非安全上下文，尝试使用后备方法。"); // 打印警告
     tryCopyUsingExecCommand(passwordToCopy, originalBtnText); // 直接使用旧方法
   }
 });
@@ -471,10 +531,27 @@ validateLengthInput();
 // 页面加载时，生成初始密码
 generatePassword();
 
-// 切换使用说明的显示/隐藏
-function toggleInstructions() {
-  const content = document.getElementById("instructionsContent"); // 获取说明内容元素
-  const header = document.querySelector(".instructions-header");  // 获取说明头部元素
-  content.classList.toggle("show");                               // 切换内容元素的 'show' 类
-  header.classList.toggle("collapsed");                           // 切换头部元素的 'collapsed' 类
+// 切换使用说明的显示/隐藏（支持键盘与读屏）
+const instructionsHeader = document.querySelector(".instructions-header");
+const instructionsContent = document.getElementById("instructionsContent");
+
+if (instructionsHeader && instructionsContent) {
+  instructionsHeader.setAttribute("role", "button");
+  instructionsHeader.setAttribute("tabindex", "0");
+  instructionsHeader.setAttribute("aria-controls", "instructionsContent");
+  instructionsHeader.setAttribute("aria-expanded", "false");
+
+  const toggleInstructions = () => {
+    const open = instructionsContent.classList.toggle("show");
+    instructionsHeader.classList.toggle("collapsed", !open);
+    instructionsHeader.setAttribute("aria-expanded", String(open));
+  };
+
+  instructionsHeader.addEventListener("click", toggleInstructions);
+  instructionsHeader.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleInstructions();
+    }
+  });
 }

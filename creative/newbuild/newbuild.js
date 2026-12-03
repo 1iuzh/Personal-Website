@@ -237,6 +237,7 @@ const emptyState = document.getElementById("emptyState");
 
 /* ---------------- Category Icon ---------------- */
 const categoryIcons = {
+  待定: "待",
     IM软件: "IM",
     Office: "OF",
     PDF查看编辑: "PDF",
@@ -357,8 +358,20 @@ function renderCategories(keyword = "") {
 }
 
 /* ---------------- Search ---------------- */
+let searchTimer = null;
+let isComposing = false;
+
+searchInput.addEventListener("compositionstart", () => { isComposing = true; });
+searchInput.addEventListener("compositionend", (event) => {
+  isComposing = false;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => renderCategories(event.target.value), 120);
+});
+
 searchInput.addEventListener("input", (event) => {
-    renderCategories(event.target.value);
+  if (isComposing) return;                    // 中文输入法合成期间不重建列表
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => renderCategories(event.target.value), 120);
 });
 
 /* ---------------- Initialize ---------------- */

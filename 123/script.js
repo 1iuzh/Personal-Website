@@ -1,5 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-    if (!Array.isArray(navData)) {
+    // data.js 未加载（404 / 被拦截 / 语法错误）时不要抛 ReferenceError，给出降级提示
+    if (typeof navData === 'undefined' || !Array.isArray(navData) || navData.length === 0) {
+        const main = document.querySelector('main');
+        if (main) {
+            main.innerHTML = '<p style="padding:80px 16px;text-align:center;color:#6b7280">' +
+                '导航数据加载失败，请刷新页面重试。</p>';
+        }
         return;
     }
 
@@ -30,7 +36,7 @@ function renderCategories(navData) {
         const linkContainer = document.createElement('div');
         linkContainer.className = 'link-container';
 
-        category.links.forEach(link => {
+        (Array.isArray(category.links) ? category.links : []).forEach(link => {
             linkContainer.appendChild(createLinkBlock(link));
         });
 
@@ -68,7 +74,8 @@ function createLinkBlock(link) {
 
 function renderFooterStats(navData) {
     const categoryCount = navData.length;
-    const linkCount = navData.reduce((sum, category) => sum + category.links.length, 0);
+    const linkCount = navData.reduce(
+        (sum, category) => sum + (Array.isArray(category.links) ? category.links.length : 0), 0);
 
     const footerCatCount = document.getElementById('footer-cat-count');
     const footerLinkCount = document.getElementById('footer-link-count');
@@ -197,20 +204,32 @@ function bindSearchInput() {
     };
 
     searchInput.addEventListener('keydown', (event) => {
+        // 中文/日文输入法回车上屏时不应触发搜索
+        if (event.isComposing || event.keyCode === 229) return;
         if (event.key !== 'Enter') return;
 
         const query = searchInput.value.trim();
         if (!query) return;
 
         const buildUrl = engineUrlBuilders[currentEngine] || engineUrlBuilders.google;
-        window.open(buildUrl(query), '_blank');
+        const url = buildUrl(query);
+        const opened = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!opened) location.href = url;   // 弹窗被拦截时退化为当前页跳转
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === '/' && document.activeElement !== searchInput) {
-            event.preventDefault();
-            openSearchPanel();
-        }
+        if (event.key !== '/') return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const active = document.activeElement;
+        const isEditable = active && (
+            active.tagName === 'INPUT' ||
+            active.tagName === 'TEXTAREA' ||
+            active.isContentEditable
+        );
+        if (isEditable) return;
+
+        event.preventDefault();
+        openSearchPanel();
     });
 }
 
@@ -222,7 +241,7 @@ function bindUptimeCounter() {
     const pad = (num) => String(num).padStart(2, '0');
 
     const updateUptime = () => {
-        const diffMs = Date.now() - startDate.getTime();
+        const diffMs = Math.max(0, Date.now() - startDate.getTime());
 
         const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -233,7 +252,31 @@ function bindUptimeCounter() {
     };
 
     updateUptime();
-    setInterval(updateUptime, 1000);
+
+    let timerId = null;
+
+    const start = () => {
+        if (timerId === null) timerId = setInterval(updateUptime, 1000);
+    };
+
+    const stop = () => {
+        if (timerId !== null) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    };
+
+    // 页面隐藏时暂停，回到前台再续，避免后台空转
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stop();
+        } else {
+            updateUptime();
+            start();
+        }
+    });
+
+    start();
 }
 
 function bindBackToTop() {

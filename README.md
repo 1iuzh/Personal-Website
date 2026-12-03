@@ -20,12 +20,12 @@ python -m http.server 8000
 ├─ style.css / script.js      首页样式与交互
 ├─ 123/                       网址导航（data.js 驱动，24 分类 / 189 条链接）
 │  └─ about1/                 导航项目说明
-├─ creative/                  创意工坊（工具列表 + 7 个子工具）
-│  ├─ markora/                Markora：Markdown 编辑与浏览工具（外链下载）
+├─ creative/                  创意工坊（工具目录 + 5 个工具）
+│  ├─ tokens.css              设计变量（颜色 / 间距 / 圆角 / 阴影）
+│  ├─ ui.css                  统一组件（页头、卡片、表单、按钮、页脚）
 │  ├─ password-generator/     密码生成器
 │  ├─ nslookup/               DNS 查询
 │  ├─ hdcalc/                 硬盘容量换算
-│  ├─ hash-checker/           HashChecker.exe 介绍与下载
 │  ├─ newbuild/               Windows 装机软件清单
 │  └─ QR/                     二维码生成器（本地打包 qrcode.min.js）
 ├─ contact/                   与我联系
@@ -33,7 +33,6 @@ python -m http.server 8000
 ├─ assets/
 │  ├─ css/fonts.css           自托管字体（拉丁子集）
 │  ├─ css/soon.css            占位页共用样式
-│  ├─ css/creative-chrome.css 工具页共用导航与页脚
 │  ├─ js/soon.js              占位页文案与链接
 │  ├─ fonts/                  woff2 字体文件
 │  └─ img/                    头像（png + webp）、OG 封面
@@ -46,9 +45,9 @@ python -m http.server 8000
 
 - **字体**：全部自托管 `assets/fonts/*.woff2`（M PLUS Rounded 1c、JetBrains Mono 的拉丁子集）。中文由系统中文字体兜底。不要再引入 Google Fonts——国内访问不到，会整站回退字体并拖慢首屏。
 - **占位页**：`more / now / posts / projects / wiki / To-Do` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
-- **工具页外框**：导航与页脚样式在 `assets/css/creative-chrome.css`；新增工具页优先引它，避免再复制一份。
+- **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
+- **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
 - **绝对路径**：站内链接统一以 `/` 开头（自定义域名部署在根目录）。
-- **Markora 页面**：安装包约 113 MB，超过 GitHub Pages 单文件 100 MB 的上限，所以下载走 Markora 仓库的 Releases（`/releases/latest/download/` 直链）。升级版本时要同步改 `creative/markora/index.html` 里的版本号、安装包文件名、体积与 SHA-256——文件顶部有注释列出要改的几处。
 - **图片**：头像等位图同时提供 WebP 与 PNG（`<picture>` 兜底）；favicon 用 PNG 压缩的多尺寸 ICO，控制在 100 KB 以内。
 
 ## 自检
@@ -66,4 +65,4 @@ python scripts/check_site.py
 ## 已知事项
 
 - `downloads/` 里的两个 zip（约 28 MB）直接放在仓库中，会让 clone 变慢。后续版本建议走 GitHub Releases，下载链接改指向 Release 资源。
-- 各工具页仍各自带一份导航 / 页脚 CSS，后续可以逐步换成 `assets/css/creative-chrome.css`。
+- `creative/` 的四个工具页仍保留少量页面级样式（合计约 28 KB）；`ui.css` 已覆盖页头、卡片、按钮等通用部分，页面 css 只需维护工具自己的组件。
