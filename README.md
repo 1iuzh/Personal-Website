@@ -29,14 +29,13 @@ python -m http.server 8000
 │  ├─ newbuild/               Windows 装机软件清单
 │  └─ QR/                     二维码生成器（本地打包 qrcode.min.js）
 ├─ contact/                   与我联系
-├─ more/ now/ posts/ projects/ wiki/ To-Do/   建设中占位页
+├─ more/ now/ posts/                    建设中占位页
 ├─ assets/
 │  ├─ css/fonts.css           自托管字体（拉丁子集）
 │  ├─ css/soon.css            占位页共用样式
 │  ├─ js/soon.js              占位页文案与链接
 │  ├─ fonts/                  woff2 字体文件
 │  └─ img/                    头像（png + webp）、OG 封面
-├─ downloads/                 Windows 程序压缩包
 ├─ scripts/check_site.py      站点自检脚本
 └─ .github/workflows/         推送时自动跑自检
 ```
@@ -44,7 +43,7 @@ python -m http.server 8000
 ## 约定
 
 - **字体**：全部自托管 `assets/fonts/*.woff2`（M PLUS Rounded 1c 400/500/700、Noto Sans Mono 可变字重 100–900，均为拉丁子集）。中文由系统中文字体兜底。不要再引入 Google Fonts——国内访问不到，会整站回退字体并拖慢首屏。
-- **占位页**：`more / now / posts / projects / wiki / To-Do` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
+- **占位页**：`more / now / posts` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
 - **绝对路径**：站内链接统一以 `/` 开头（自定义域名部署在根目录）。
@@ -64,5 +63,4 @@ python scripts/check_site.py
 
 ## 已知事项
 
-- `downloads/` 里的两个 zip（约 28 MB）直接放在仓库中，会让 clone 变慢。后续版本建议走 GitHub Releases，下载链接改指向 Release 资源。
 - `creative/` 的四个工具页仍保留少量页面级样式（合计约 28 KB）；`ui.css` 已覆盖页头、卡片、按钮等通用部分，页面 css 只需维护工具自己的组件。

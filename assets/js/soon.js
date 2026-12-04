@@ -8,9 +8,6 @@
     { key: 'more', dir: '/more/', label: 'more' },
     { key: 'now', dir: '/now/', label: 'now' },
     { key: 'posts', dir: '/posts/', label: 'posts' },
-    { key: 'projects', dir: '/projects/', label: 'projects' },
-    { key: 'wiki', dir: '/wiki/', label: 'wiki' },
-    { key: 'todo', dir: '/To-Do/', label: 'To-Do' },
   ];
 
   var PAGES = {
