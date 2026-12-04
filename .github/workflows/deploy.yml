@@ -27,14 +27,15 @@ jobs:
       - name: 站点自检（源码）
         run: python scripts/check_site.py
 
+      # 先装 Node 22：pnpm 11 要求 Node >= 22.13，
+      # 放在 pnpm/action-setup 之前，pnpm 才会用这个版本运行。
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - uses: pnpm/action-setup@v4
         with:
           version: 11
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: pnpm
 
       - name: 安装依赖
         run: pnpm install --frozen-lockfile
