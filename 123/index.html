@@ -18,6 +18,7 @@
   <title>网址导航</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="stylesheet" href="123.css" />
+  <link rel="stylesheet" href="/assets/css/site-footer.css" />
 </head>
 
 <body>
@@ -80,34 +81,29 @@
     </svg>
   </button>
 
-  <footer>
-    <div class="footer-container">
-      <div class="footer-top">
-        <p class="footer-stats-primary">
-          整理收录 <span id="footer-cat-count">0</span> 个分类 ·
-          <span id="footer-link-count">0</span> 个网站（2026.09）
-        </p>
+  <section class="nav-stats" aria-label="收录统计">
+    <div class="nav-stats-inner">
+      <p>
+        整理收录 <span id="footer-cat-count">0</span> 个分类 ·
+        <span id="footer-link-count">0</span> 个网站 ·
+        已苟延残喘 <span id="footer-uptime">0 天</span>
+      </p>
+      <a href="./about1/">本导航页面 →</a>
+    </div>
+  </section>
 
-        <ul class="footer-legal-links">
-          <li><a href="/">首页</a></li>
-          <li><a href="/creative/">创意工坊</a></li>
-          <li><a href="/contact/">与我联系</a></li>
-        </ul>
-
-        <p class="footer-stats-secondary">
-          <a href="./about1/" target="_blank" rel="noopener noreferrer"
-            style="display: inline-block; color: #ffffff; background-color: #2563eb; padding: 4px 10px; border-radius: 4px; text-decoration: none; font-size: 14px; font-weight: bold;">
-            本导航页面
-          </a>
-          已苟延残喘 <span id="footer-uptime">0 天</span>
-        </p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand"><span class="dot"></span><b>LIUZHANGBIN</b><span class="tagline">个人工具集</span></div>
+        <nav class="footer-links" aria-label="站内链接">
+          <a href="/creative/">创意工坊</a>
+          <a href="/123/">网址导航</a>
+          <a href="/">返回首页</a>
+          <a href="/contact/">与我联系</a>
+        </nav>
       </div>
-
-      <div class="footer-divider"></div>
-
-      <div class="footer-bottom">
-        <p class="footer-copyright">Copyright © 2021–2026 LIUZHANGBIN.</p>
-      </div>
+      <div class="footer-meta"><span>© 2021–2026 LIUZHANGBIN.</span><span>Made with curiosity.</span></div>
     </div>
   </footer>
 

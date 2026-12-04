@@ -411,7 +411,7 @@ textarea:focus {
   min-height: 157.5px;
   font-family: var(--mono);
   font-size: 5rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-align: center;
   word-break: break-all;

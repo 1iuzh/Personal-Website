@@ -93,6 +93,138 @@
       color: var(--success);
     }
 
+    /* ---------- 小游戏 ---------- */
+    .game-card { margin-top: 1.25rem; padding: 1.6rem 1.8rem 1.4rem; }
+
+    .game-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .game-head h2 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+    .game-sub { margin: 0.3rem 0 0; font-size: 0.8rem; color: var(--muted); }
+
+    .game-score {
+      display: flex;
+      gap: 1.4rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .game-score b {
+      display: block;
+      margin-top: 0.15rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .game-stage {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #f7f8fd;
+    }
+
+    #snake {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 5 / 3;
+      touch-action: none;
+      outline: none;
+    }
+
+    #snake:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+
+    .game-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      background: rgba(244, 246, 255, 0.82);
+      backdrop-filter: blur(2px);
+    }
+
+    .game-overlay[hidden] { display: none; }
+
+    #game-overlay-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    #game-overlay-text b { font-size: 1.05rem; color: var(--ink); }
+
+    .game-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .game-actions { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .game-hint { font-size: 0.74rem; color: var(--faint); }
+
+    .dpad {
+      display: none;
+      grid-template-columns: repeat(3, 2.6rem);
+      grid-template-rows: repeat(2, 2.6rem);
+      gap: 0.4rem;
+    }
+
+    .dpad button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--body);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      cursor: pointer;
+    }
+
+    .dpad button:active { background: var(--accent-soft); }
+    .dpad button[data-dir="up"] { grid-column: 2; grid-row: 1; }
+    .dpad button[data-dir="left"] { grid-column: 1; grid-row: 2; }
+    .dpad button[data-dir="down"] { grid-column: 2; grid-row: 2; }
+    .dpad button[data-dir="right"] { grid-column: 3; grid-row: 2; }
+
+    @media (max-width: 760px) {
+      .game-card { padding: 1.2rem 1rem 1.1rem; }
+      #snake { aspect-ratio: 4 / 3; }
+
+      .game-foot { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+      .game-actions { flex-direction: column; align-items: stretch; gap: 0.55rem; }
+      .game-actions .btn { width: 100%; height: 3rem; }
+      .game-hint { text-align: center; }
+
+      .dpad {
+        display: grid;
+        align-self: center;
+        grid-template-columns: repeat(3, 3rem);
+        grid-template-rows: repeat(2, 3rem);
+      }
+    }
+
     @media (max-width: 760px) {
       .contact-card { padding: 1.4rem 1.2rem; }
       .email-row { gap: 0.9rem; }
@@ -133,6 +265,41 @@
         </svg>
         <span>我会尽快查看并回复你的邮件，感谢你的关注与支持。<span class="copy-state" id="copy-state" role="status" aria-live="polite"></span></span>
       </p>
+    </section>
+
+    <section class="card game-card" id="game">
+      <div class="game-head">
+        <div>
+          <h2>休息一下</h2>
+          <p class="game-sub">等回复的空档，来一局贪吃蛇。</p>
+        </div>
+        <div class="game-score">
+          <span>得分<b id="game-score">0</b></span>
+          <span>最高<b id="game-best">0</b></span>
+        </div>
+      </div>
+
+      <div class="game-stage">
+        <canvas id="snake" width="900" height="540" tabindex="0"
+                aria-label="贪吃蛇游戏区域，方向键或滑动控制"></canvas>
+        <div class="game-overlay" id="game-overlay">
+          <p id="game-overlay-text"></p>
+        </div>
+      </div>
+
+      <div class="game-foot">
+        <div class="game-actions">
+          <button type="button" class="btn btn-primary" id="game-restart">重新开始</button>
+          <span class="game-hint">方向键 / WASD 控制 · 空格暂停</span>
+        </div>
+
+        <div class="dpad" id="game-dpad">
+          <button type="button" data-dir="up" aria-label="向上">↑</button>
+          <button type="button" data-dir="left" aria-label="向左">←</button>
+          <button type="button" data-dir="down" aria-label="向下">↓</button>
+          <button type="button" data-dir="right" aria-label="向右">→</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -234,5 +401,6 @@
       }
     })();
   </script>
+  <script src="/contact/snake.js"></script>
 </body>
 </html>
