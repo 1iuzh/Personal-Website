@@ -1,7 +1,7 @@
 :root {
   --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system,
           "Segoe UI", Roboto, sans-serif;
-  --display: "Anton", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
 }
 
 * { box-sizing: border-box; }
@@ -81,10 +81,9 @@ body {
     pointer-events: none;
     background: linear-gradient(
         0deg,
-        rgba(8, 10, 16, 0.88) 0%,
-        rgba(8, 10, 16, 0.62) 24%,
-        rgba(8, 10, 16, 0.22) 44%,
-        rgba(8, 10, 16, 0) 62%
+        rgba(255, 248, 236, 0.68) 0%,
+        rgba(255, 248, 236, 0.42) 26%,
+        rgba(255, 248, 236, 0) 54%
     );
 }
 
@@ -95,24 +94,23 @@ body {
     right: 0;
     bottom: 0;
     padding: 0 clamp(20px, 4vw, 56px) clamp(36px, 6vh, 64px);
-    color: #fff;
-    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+    color: #24160e;
 }
 
 .hero-title {
     margin: 0;
     font-family: var(--display);
-    font-size: clamp(46px, 6.6vw, 78px);
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: 0.01em;
+    font-size: clamp(44px, 6.2vw, 74px);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: 0.005em;
 }
 
 .hero-desc {
     margin: 14px 0 0;
     font-size: clamp(15px, 1.4vw, 17px);
     line-height: 1.85;
-    color: rgba(255, 255, 255, 0.86);
+    color: rgba(36, 22, 14, 0.82);
     max-width: 42ch;
 }
 
@@ -124,17 +122,17 @@ body {
 }
 
 .hero-links a {
-    color: #fff;
+    color: #24160e;
     font-size: 15px;
     text-decoration: none;
     padding-bottom: 3px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    border-bottom: 1px solid rgba(36, 22, 14, 0.4);
     transition: border-color 0.16s ease;
 }
 
 .hero-links a:hover,
 .hero-links a:focus-visible {
-    border-color: #fff;
+    border-color: #24160e;
     outline: none;
 }
 
