@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="个人空间，记录工具、创意、技术与生活。" />
   <meta name="theme-color" content="#1a1d24" />
+  <!-- 版本信息：仅在源码中保留，不在页面展示；完整更新记录见仓库 CHANGELOG.md -->
+  <meta name="version" content="6.14.1" />
   <link rel="canonical" href="https://liuzhangbin.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liuzhangbin" />
@@ -49,23 +51,15 @@
                     /assets/img/home/hero-1200.jpg 1200w,
                     /assets/img/home/hero-1600.jpg 1600w"
             sizes="100vw"
-            alt="约克郡谷地的乡间公路，穿过起伏的草甸"
+            alt="山谷里的牧场与石墙，远处是起伏的丘陵"
             width="1600" height="900"
             fetchpriority="high"
             decoding="async" />
         </picture>
       </div>
 
-      <div class="hero-photo__top">
-        <a class="hero-brand" href="/">LIUZHANGBIN</a>
-        <picture>
-          <source srcset="/assets/img/0.webp" type="image/webp" />
-          <img class="hero-avatar" src="/assets/img/0.png" alt="刘章斌的头像" width="56" height="56" decoding="async" />
-        </picture>
-      </div>
-
       <div class="hero-photo__body">
-        <h1 class="hero-title">刘章斌</h1>
+        <h1 class="hero-title">Liuzhangbin</h1>
         <p class="hero-desc">喜欢电脑、网络与各种折腾。<br />这里放自己做的工具，和一点随手记录。</p>
         <nav class="hero-links" aria-label="主要入口">
           <a href="/123/">网址导航</a>
@@ -74,84 +68,6 @@
         </nav>
       </div>
     </section>
-
-    <footer>
-      <span>© 2021–2026 LIUZHANGBIN.</span>
-
-      <div class="footer-right">
-        <span class="footer-tagline">Made with curiosity.</span>
-
-        <span class="version-wrap" tabindex="0" aria-label="版本 6.14.0，查看更新记录">
-          <span class="version-badge">
-            <span class="vb-label">version</span><span class="vb-value">6.14.0</span>
-          </span>
-
-          <span class="version-history" id="version-history-panel">
-            <span class="version-history-title">更新记录</span>
-
-            <ul>
-              <li><b>6.14.0</b> 首页改版：全幅风景照 + 大字标题；移除三卡片与旧导航</li>
-                <li><b>6.13.8</b> 关于网址导航页：去掉顶部标题，内容整体上下居中，按钮居中</li>
-              <li><b>6.13.7</b> 收录统计行与页脚间距收到 10px</li>
-              <li><b>6.13.6</b> 收录统计行与页脚之间留出间距</li>
-              <li><b>6.13.5</b> 收录统计行收敛：13px、灰度、链接回归文字</li>
-              <li><b>6.13.4</b> 网址导航收录统计行放大加粗，关于链接改成主色胶囊</li>
-              <li><b>6.13.3</b> 修网址导航页脚偏小：补根字号 18px 与站点字体</li>
-              <li><b>6.13.2</b> 网址导航修三处代码缺陷：省略号、导航溢出、搜索入口；图标失败兜底</li>
-              <li><b>6.13.1</b> 修手机端点不开恐龙游戏（遮罩挡住点击）；404 去掉顶部标签</li>
-              <li><b>6.13.0</b> 404 页改版：渐变 404、居中说明、移植小恐龙游戏</li>
-              <li><b>6.12.3</b> 新增 /favicon.ico 兜底（16/32/48，5.8KB）</li>
-              <li><b>6.12.2</b> favicon 统一为根目录 /favicon.svg，删除 ICO 与各页副本</li>
-              <li><b>6.12.1</b> creative favicon 换成纸飞机</li>
-              <li><b>6.12.0</b> DNS 工具换经纬球图标、占位文字加深灰；密码垂直居中修正</li>
-              <li><b>6.11.3</b> 修复部署工作流：Node 22 先于 pnpm 安装</li>
-              <li><b>6.11.2</b> 所有 eyebrow 源码统一大写</li>
-              <li><b>6.11.1</b> 二维码 eyebrow 大写；容量页箭头与密码页统一；目录卡片标题同步</li>
-              <li><b>6.11.0</b> 引入构建流程：部署改用压缩产物；补齐页面规范与文案</li>
-              <li><b>6.10.4</b> 软件清单每个分类独立成卡片，分类名主色加粗</li>
-              <li><b>6.10.3</b> 修恐龙悬空（身体高度改回 40）、地平线颜色修正</li>
-              <li><b>6.10.2</b> 恐龙加入跑步腿部动画；软件清单分类增加分隔</li>
-              <li><b>6.10.1</b> 恐龙改为按参考图提取的像素精灵</li>
-              <li><b>6.10.0</b> 常用软件清单精简为纯链接列表</li>
-              <li><b>6.9.3</b> 仙人掌改为可出现两颗连体，增加难度</li>
-              <li><b>6.9.2</b> 恐龙游戏撑满卡片、去掉按钮、说明居中</li>
-              <li><b>6.9.1</b> 全站标题统一为 Liuzhangbin.com；恐龙游戏文案与移动端优化</li>
-              <li><b>6.9.0</b> 联系页小游戏换成恐龙跳一跳；creative 图标统一</li>
-              <li><b>6.8.0</b> 二维码改四套固定样式；联系页小游戏换成 2048</li>
-              <li><b>6.7.0</b> 二维码页重做：新增 Code 128 条形码、尺寸/纠错/边距/颜色</li>
-              <li><b>6.6.6</b> 移动端密码在结果框内上下居中</li>
-              <li><b>6.6.5</b> 密码结果区改为纯色背景</li>
-              <li><b>6.6.4</b> 密码结果区换成科幻点阵（数据矩阵）</li>
-              <li><b>6.6.3</b> 密码结果区换成冷灰艺术纸纹理</li>
-              <li><b>6.6.2</b> 密码固定 5rem、每行 14 字符左对齐折行；结果区改为格子草稿纸</li>
-              <li><b>6.6.1</b> 密码按字符均分折行并加背景框；页脚链接顺序改为网址导航在前</li>
-              <li><b>6.6.0</b> 关于网址导航页重做，统一设计系统</li>
-              <li><b>6.5.0</b> 联系页加贪吃蛇小游戏；密码字重 600；网址导航页脚统一</li>
-              <li><b>6.4.0</b> 全站等宽字体换 Noto Sans Mono；按钮按下反馈；联系页改版</li>
-              <li><b>6.3.4</b> 软件清单加分类跳转条；容量换算占位文案缩短</li>
-              <li><b>6.3.3</b> 移动端适配：密码按视口缩放、选项保持两列、输入组换行</li>
-              <li><b>6.3.2</b> 标题加极细描边补出半粗观感；密码 5rem / 0.1em 字距</li>
-              <li><b>6.3.1</b> 标题字重 500；密码字号与字距加大；创意工坊说明文案调整</li>
-              <li><b>6.3.0</b> 创意工坊基准字号 18px；页面标题取消加粗</li>
-              <li><b>6.2.0</b> 创意工坊基准字号 20px，密码 4rem 居中加粗</li>
-              <li><b>6.1.0</b> 简化规范：内容 980 宽、全站统一页脚，创意工坊改为柔和卡片风</li>
-              <li><b>6.0.1</b> 修复页脚下方空白、放大密码字号</li>
-              <li><b>6.0.0</b> 创意工坊统一设计系统；全站脚本审计修复（安全转义、超时与缓存、表单与可访问性）</li>
-              <li><b>5.3.0</b> 创意工坊页面维护</li>
-              <li><b>5.2.0</b> 字体自托管、资源瘦身、修复二维码与下载页问题</li>
-              <li><b>5.1.1</b> 创意工坊字体统一</li>
-              <li><b>5.1.0</b> 新增more页面链接</li>
-              <li><b>5.0.2</b> 首页拆分</li>
-              <li><b>5.0.1</b> 细节优化</li>
-              <li><b>5.0.0</b> 重大更新，优化了整体设计和用户体验</li>
-              <li><b>4.8.5</b> Creative页脚更新统一样式</li>
-              <li><b>4.8.4</b> 修复了几个小bug</li>
-              <li><b>4.8.2</b> 创意工坊样式统一</li>
-            </ul>
-          </span>
-        </span>
-      </div>
-    </footer>
   </main>
 </body>
 

@@ -24,7 +24,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: "M PLUS Rounded 1c", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-family: var(--sans, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);
   color: var(--text);
   background: linear-gradient(135deg, #edf4ed 0%, #e4efe6 45%, #dceae0 100%);
   line-height: 1.7;
