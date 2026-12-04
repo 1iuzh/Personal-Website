@@ -405,7 +405,9 @@ textarea:focus {
 
 /* ---------- 结果 ---------- */
 #password {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0 0 1.25rem;
   padding: 1.4rem 0.75rem;
   min-height: 8rem;
@@ -425,6 +427,7 @@ textarea:focus {
   display: inline-block;
   text-align: left;
 }
+
 
 #password .pw-line { display: block; }
 
