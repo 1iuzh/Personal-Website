@@ -13,7 +13,6 @@
   var msg = document.getElementById('dino-msg');
   var scoreEl = document.getElementById('dino-score');
   var bestEl = document.getElementById('dino-best');
-  var restartBtn = document.getElementById('dino-restart');
 
   var W = canvas.width;
   var H = canvas.height;
@@ -60,7 +59,6 @@
     nextSpawn = 1.2;
     groundOffset = 0;
     if (scoreEl) scoreEl.textContent = '0';
-    setButtonLabel('开始游戏');
     showMsg('按空格键开始', '手机可直接点击画面');
     draw();
   }
@@ -83,15 +81,11 @@
     if (msg) msg.hidden = true;
   }
 
-  function setButtonLabel(text) {
-    if (restartBtn) restartBtn.textContent = text;
-  }
 
   function jump() {
     if (state === 'ready') {
       state = 'running';
-      setButtonLabel('重新开始');
-      hideMsg();
+        hideMsg();
       dino.vy = -600;
       dino.jumping = true;
       return;
@@ -186,7 +180,6 @@
 
   function gameOver() {
     state = 'over';
-    setButtonLabel('重新开始');
     cancelAnimationFrame(rafId);
     if (score > best) {
       best = Math.floor(score);
@@ -346,14 +339,6 @@
     if (state !== 'running') start();
     jump();
   });
-
-  if (restartBtn) {
-    restartBtn.addEventListener('click', function () {
-      reset();
-      canvas.focus();
-      start();
-    });
-  }
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {

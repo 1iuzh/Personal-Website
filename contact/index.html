@@ -130,8 +130,6 @@
     .dino-stage {
       position: relative;
       overflow: hidden;
-      max-width: 35rem;
-      margin: 0 auto;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 1rem;
@@ -169,14 +167,11 @@
 
     .game-foot {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
+      justify-content: center;
+      margin-top: 0.9rem;
+      text-align: center;
     }
 
-    .game-actions { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
     .game-hint { font-size: 0.74rem; color: var(--faint); }
 
     @media (max-width: 760px) {
@@ -244,10 +239,7 @@
       </div>
 
       <div class="game-foot">
-        <div class="game-actions">
-          <button type="button" class="btn btn-primary" id="dino-restart">重新开始</button>
-          <span class="game-hint">空格 / ↑ 跳跃 · 手机点击画面</span>
-        </div>
+        <span class="game-hint">空格 / ↑ 跳跃 · 手机点击画面</span>
       </div>
     </section>
   </main>
