@@ -105,13 +105,19 @@
   }
 
   function spawnObstacle() {
-    var big = Math.random() < 0.35;
-    obstacles.push({
-      x: W + 20,
-      w: big ? 24 : 15,
-      h: big ? 52 : 36,
-      big: big
-    });
+    var r = Math.random();
+    var o;
+
+    if (r < 0.28) {
+      // 两颗连在一起的仙人掌，需要更长的滞空
+      o = { x: W + 20, w: 34, h: 42, count: 2 };
+    } else if (r < 0.62) {
+      o = { x: W + 20, w: 15, h: 36, count: 1 };
+    } else {
+      o = { x: W + 20, w: 24, h: 52, count: 1, big: true };
+    }
+
+    obstacles.push(o);
     nextSpawn = 1.0 + Math.random() * 0.8;
   }
 
@@ -248,17 +254,24 @@
     }
   }
 
+  function cactusBody(x, h, w) {
+    var y = GROUND - h;
+    ctx.fillRect(x + w / 2 - 4, y, 8, h);
+    ctx.fillRect(x, y + h * 0.35, 5, h * 0.3);
+    ctx.fillRect(x, y + h * 0.35, w / 2 - 3, 5);
+    ctx.fillRect(x + w - 5, y + h * 0.22, 5, h * 0.34);
+    ctx.fillRect(x + w / 2 - 4, y + h * 0.22, w / 2 - 1, 5);
+  }
+
   function drawCactus(o) {
-    var y = GROUND - o.h;
     ctx.fillStyle = GRAY;
 
-    // 主干
-    ctx.fillRect(o.x + o.w / 2 - 4, y, 8, o.h);
-    // 侧枝
-    ctx.fillRect(o.x, y + o.h * 0.35, 5, o.h * 0.3);
-    ctx.fillRect(o.x, y + o.h * 0.35, o.w / 2 - 4 + 1, 5);
-    ctx.fillRect(o.x + o.w - 5, y + o.h * 0.25, 5, o.h * 0.35);
-    ctx.fillRect(o.x + o.w / 2 - 4, y + o.h * 0.25, o.w / 2 - 1, 5);
+    if (o.count === 2) {
+      cactusBody(o.x, o.h, 15);
+      cactusBody(o.x + 17, o.h - 8, 15);
+    } else {
+      cactusBody(o.x, o.h, o.w);
+    }
   }
 
   function drawCloud(c) {
