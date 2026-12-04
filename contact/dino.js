@@ -18,8 +18,10 @@
   var H = canvas.height;
   var GROUND = H - 40;
 
-  var GRAY = '#535353';
-  var LIGHT = '#a8a8a8';
+  var CACTUS = '#4a6b45';
+  var GROUND_LINE = '#a9b6a4';
+  var GROUND_DASH = '#d3dcd0';
+  var CLOUD = '#dfe6dc';
 
   var state = 'ready';        // ready | running | over
   var speed = 380;
@@ -198,60 +200,55 @@
 
   // ---------- 绘制 ----------
   var DINO_ART = [
-    "........................",
-    "..............######....",
-    ".............########...",
-    ".............##.######..",
-    ".............########...",
-    ".............#######....",
-    ".............######.....",
-    "..............####......",
-    "..............####......",
-    "#.............####......",
-    "##...........#####......",
-    "###.........######......",
-    "####.......#######......",
-    "#####.....########......",
-    "######################..",
-    ".#####################..",
-    "..####################..",
-    "...###################..",
-    "....##################..",
-    ".....#################..",
-    "......###############...",
-    ".......############.....",
+    "..................#####...",
+    ".................#ooooo##.",
+    ".................#ooo+ooo#",
+    ".................#ooooooo#",
+    ".................#ooooooo#",
+    ".................#+oooooo#",
+    "##...........####o+oo####.",
+    "#o#........##ooooo++#.....",
+    "#oo########ooooooo++#.....",
+    ".#oooooooooooooooo++#.....",
+    "..#+++ooooooooo++o++o#....",
+    "...#o++++ooooo+++oo###....",
+    "....##o++ooooo++++#..#....",
+    "......#o+ooooo++++#.......",
+    ".......###oooooooo#.......",
+    "..........#ooo#ooo#.......",
+    ".........#ooo#.#oo#.......",
+    ".........#oo#..#o#........",
+    ".........#oo#..#oo#.......",
+    "..........####.####.......",
   ];
   var CELL = 2;
+  var COLORS = { "#": "#1b2418", o: "#4a6b45", "+": "#cddb8b" };
+  var spriteCanvas = null;
+
+  // 把字符网格预渲染成小画布，运行时只做一次 drawImage
+  function buildSprite() {
+    var c = document.createElement("canvas");
+    c.width = DINO_ART[0].length * CELL;
+    c.height = DINO_ART.length * CELL;
+    var g = c.getContext("2d");
+
+    DINO_ART.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) {
+        var color = COLORS[row.charAt(x)];
+        if (!color) continue;
+        g.fillStyle = color;
+        g.fillRect(x * CELL, y * CELL, CELL, CELL);
+      }
+    });
+
+    return c;
+  }
 
   function drawDino(x, y, jumping, frame) {
-    ctx.fillStyle = GRAY;
-
-    for (var r = 0; r < DINO_ART.length; r++) {
-      var row = DINO_ART[r];
-      for (var c = 0; c < row.length; c++) {
-        if (row.charAt(c) === '#') {
-          ctx.fillRect(x + c * CELL, y + r * CELL, CELL, CELL);
-        }
-      }
-    }
-
-    // 眼睛
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(x + 15 * CELL, y + 3 * CELL, CELL, CELL);
-
-    // 腿：跑步时交替，起跳时并拢
-    ctx.fillStyle = GRAY;
-    var legTop = y + DINO_ART.length * CELL;
-    if (jumping) {
-      ctx.fillRect(x + 9 * CELL, legTop, CELL * 2, CELL * 3);
-      ctx.fillRect(x + 15 * CELL, legTop, CELL * 2, CELL * 3);
-    } else if (frame) {
-      ctx.fillRect(x + 9 * CELL, legTop, CELL * 2, CELL * 3);
-      ctx.fillRect(x + 15 * CELL, legTop, CELL * 2, CELL * 2);
-    } else {
-      ctx.fillRect(x + 9 * CELL, legTop, CELL * 2, CELL * 2);
-      ctx.fillRect(x + 15 * CELL, legTop, CELL * 2, CELL * 3);
-    }
+    if (!spriteCanvas) spriteCanvas = buildSprite();
+    // 跑步时 1px 起伏，制造跑动感
+    var bob = jumping || frame ? 0 : 1;
+    ctx.drawImage(spriteCanvas, Math.round(x), Math.round(y) + bob);
   }
 
   function cactusBody(x, h, w) {
@@ -264,7 +261,7 @@
   }
 
   function drawCactus(o) {
-    ctx.fillStyle = GRAY;
+    ctx.fillStyle = CACTUS;
 
     if (o.count === 2) {
       cactusBody(o.x, o.h, 15);
@@ -275,7 +272,7 @@
   }
 
   function drawCloud(c) {
-    ctx.fillStyle = LIGHT;
+    ctx.fillStyle = CLOUD;
     ctx.fillRect(c.x, c.y, c.w, 6);
     ctx.fillRect(c.x + 8, c.y - 6, c.w - 16, 6);
   }
@@ -287,10 +284,10 @@
     clouds.forEach(drawCloud);
 
     // 地平线与碎石
-    ctx.fillStyle = GRAY;
+    ctx.fillStyle = CACTUS;
     ctx.fillRect(0, GROUND, W, 2);
 
-    ctx.fillStyle = LIGHT;
+    ctx.fillStyle = GROUND_DASH;
     for (var x = -groundOffset; x < W; x += 24) {
       ctx.fillRect(x, GROUND + 6, 10, 2);
     }
