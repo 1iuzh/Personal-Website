@@ -93,7 +93,7 @@
       color: var(--success);
     }
 
-    /* ---------- 2048 ---------- */
+    /* ---------- 恐龙跳一跳 ---------- */
     .game-card { margin-top: 1.25rem; padding: 1.6rem 1.8rem 1.4rem; }
 
     .game-head {
@@ -127,79 +127,45 @@
       color: var(--ink);
     }
 
-    .board-wrap { display: flex; justify-content: center; }
-
-    .board {
+    .dino-stage {
       position: relative;
-      width: min(100%, 26rem);
-      aspect-ratio: 1 / 1;
-      background: #eceff8;
+      overflow: hidden;
+      max-width: 35rem;
+      margin: 0 auto;
+      background: #fff;
       border: 1px solid var(--line);
       border-radius: 1rem;
-      touch-action: none;
+    }
+
+    #dino {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 420 / 180;
       outline: none;
-      user-select: none;
+      touch-action: manipulation;
     }
 
-    .board:focus-visible { box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.18); }
+    #dino:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
 
-    .cells { position: absolute; inset: 0; }
-
-    .cells span {
-      position: absolute;
-      background: #e2e7f3;
-      border-radius: 0.55rem;
-    }
-
-    .tile {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--mono);
-      font-size: clamp(1.05rem, 4vw, 1.8rem);
-      font-weight: 700;
-      color: #fff;
-      background: #eee4da;
-      border-radius: 0.55rem;
-      transition: transform 0.12s ease;
-    }
-
-    .tile.is-new { animation: tile-pop 0.18s ease; }
-
-    @keyframes tile-pop {
-      from { transform: scale(0.82); opacity: 0.5; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    .tile.v2 { background: #eee4da; color: #6b6257; }
-    .tile.v4 { background: #ede0c8; color: #6b6257; }
-    .tile.v8 { background: #f2b179; }
-    .tile.v16 { background: #f59563; }
-    .tile.v32 { background: #f67c5f; }
-    .tile.v64 { background: #f65e3b; }
-    .tile.v128 { background: #edcf72; }
-    .tile.v256 { background: #edcc61; }
-    .tile.v512 { background: #edc850; }
-    .tile.v1024 { background: #edc53f; }
-    .tile.v2048 { background: #edc22e; }
-    .tile.vsuper { background: #3c3a32; }
-
-    .game-over {
+    .dino-msg {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.9rem;
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: inherit;
+      gap: 0.35rem;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(2px);
     }
 
-    .game-over[hidden] { display: none; }
-    .game-over p { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+    .dino-msg[hidden] { display: none; }
+    .dino-msg b { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
 
     .game-foot {
       display: flex;
@@ -258,31 +224,28 @@
     <section class="card game-card" id="game">
       <div class="game-head">
         <div>
-          <h2>2048</h2>
-          <p class="game-sub">等回复的空档，来一局。</p>
+          <h2>恐龙跳一跳</h2>
+          <p class="game-sub">等回复的空档，跑一会儿。</p>
         </div>
         <div class="game-score">
-          <span>得分<b id="g-score">0</b></span>
-          <span>最高<b id="g-best">0</b></span>
+          <span>得分<b id="dino-score">0</b></span>
+          <span>最高<b id="dino-best">0</b></span>
         </div>
       </div>
 
-      <div class="board-wrap">
-        <div class="board" id="g-board" tabindex="0" role="application"
-             aria-label="2048 棋盘，方向键、WASD 或滑动操作">
-          <div class="cells" aria-hidden="true"></div>
-          <div class="tiles" id="g-tiles" aria-hidden="true"></div>
-          <div class="game-over" id="g-over" hidden>
-            <p>没有可以移动的方向了</p>
-            <button type="button" class="btn btn-primary" id="g-again">再来一局</button>
-          </div>
+      <div class="dino-stage">
+        <canvas id="dino" width="420" height="180" tabindex="0"
+                aria-label="恐龙跳障碍游戏，按空格或点击跳跃"></canvas>
+        <div class="dino-msg" id="dino-msg">
+          <b>点击画面开始</b>
+          <span>跳过仙人掌，跑得越远分越高</span>
         </div>
       </div>
 
       <div class="game-foot">
         <div class="game-actions">
-          <button type="button" class="btn btn-primary" id="g-restart">重新开始</button>
-          <span class="game-hint">方向键 / WASD 操作 · 手机可滑动 · 相同数字合并</span>
+          <button type="button" class="btn btn-primary" id="dino-restart">重新开始</button>
+          <span class="game-hint">点击画面跳跃 · 桌面按空格或 ↑</span>
         </div>
       </div>
     </section>
@@ -386,6 +349,6 @@
       }
     })();
   </script>
-  <script src="/contact/game2048.js"></script>
+  <script src="/contact/dino.js"></script>
 </body>
 </html>
