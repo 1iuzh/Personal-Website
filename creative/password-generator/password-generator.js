@@ -390,17 +390,106 @@ function generatePassword() {
   }
 
   // 用 DOM 构建彩色片段，避免把字符拼进 innerHTML
-  passwordOutputDiv.replaceChildren(
-    ...finalPasswordArray.map((char) => {
-      const span = document.createElement("span");
-      span.textContent = char;
-      if (charSets.digit.includes(char)) span.className = "numbers";
-      else if (charSets.uppercase.includes(char)) span.className = "upper";
-      else if (charSets.lowercase.includes(char)) span.className = "lower";
-      else if (charSets.symbol.includes(char)) span.className = "symbols";
-      return span;
-    })
-  );
+  const spans = finalPasswordArray.map((char) => {
+    const span = document.createElement("span");
+    span.textContent = char;
+    if (charSets.digit.includes(char)) span.className = "numbers";
+    else if (charSets.uppercase.includes(char)) span.className = "upper";
+    else if (charSets.lowercase.includes(char)) span.className = "lower";
+    else if (charSets.symbol.includes(char)) span.className = "symbols";
+    return span;
+  });
+
+  currentPasswordSpans = spans;
+  layoutPassword(spans);
+}
+
+/* ---------------- 折行排版：每行字符数相等 ---------------- */
+let currentPasswordSpans = [];
+let measureCanvas = null;
+let relayoutTimer = null;
+
+// 测量当前字号下一个字符占的宽度（含字距）
+function measurePasswordChar() {
+  const cs = getComputedStyle(passwordOutputDiv);
+  if (!measureCanvas) measureCanvas = document.createElement("canvas");
+  const ctx = measureCanvas.getContext("2d");
+  ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const advance = ctx.measureText("M").width;
+  const spacing = parseFloat(cs.letterSpacing) || 0;
+  return { advance, spacing };
+}
+
+// 按可用宽度把密码均分成若干行；实在放不下时轻微缩小字号，保证每行字符数一致
+function layoutPassword(spans) {
+  if (!spans || !spans.length) {
+    passwordOutputDiv.replaceChildren();
+    return;
+  }
+
+  // 先清掉上一次的内联字号，读回 CSS 定义的基准字号
+  passwordOutputDiv.style.fontSize = "";
+
+  const cs = getComputedStyle(passwordOutputDiv);
+  const baseSize = parseFloat(cs.fontSize) || 90;
+  const { advance, spacing } = measurePasswordChar();
+  const paddingLeft = parseFloat(cs.paddingLeft) || 0;
+  const paddingRight = parseFloat(cs.paddingRight) || 0;
+  const avail = passwordOutputDiv.clientWidth - paddingLeft - paddingRight;
+
+  // 注意：CSS 的 letter-spacing 会在最后一个字符后面也加一份间距，
+  // 所以整行宽度 = 字符数 × (字符宽 + 字距)；留 2px 余量避免挤到折行。
+  const ratio = (advance + spacing) / baseSize;   // 每个字符占的字号比例（≈0.7）
+  const usable = Math.max(avail - 2, 50);
+  const maxPerLine = Math.max(1, Math.floor(usable / (ratio * baseSize)));
+
+  let lineCount = Math.ceil(spans.length / maxPerLine);
+  let size = baseSize;
+
+  // 少一行能更均衡时，只要字号缩小不超过 20% 就采用
+  while (lineCount > 1) {
+    const perLine = Math.ceil(spans.length / (lineCount - 1));
+    const candidate = usable / (perLine * ratio);
+    if (candidate >= baseSize * 0.8) {
+      lineCount -= 1;
+      size = Math.min(baseSize, candidate);
+    } else {
+      break;
+    }
+  }
+
+  passwordOutputDiv.style.fontSize = size < baseSize ? size.toFixed(2) + "px" : "";
+
+  // 均分：余数分给前几行，行与行最多差一个字符
+  const base = Math.floor(spans.length / lineCount);
+  const rem = spans.length % lineCount;
+
+  const frag = document.createDocumentFragment();
+  let cursor = 0;
+  for (let i = 0; i < lineCount; i++) {
+    const count = base + (i < rem ? 1 : 0);
+    const line = document.createElement("span");
+    line.className = "pw-line";
+    line.append(...spans.slice(cursor, cursor + count));
+    cursor += count;
+    frag.appendChild(line);
+  }
+
+  passwordOutputDiv.replaceChildren(frag);
+}
+
+// 窗口缩放 / 字体加载完成后重新排版
+window.addEventListener("resize", () => {
+  clearTimeout(relayoutTimer);
+  relayoutTimer = setTimeout(() => {
+    if (currentPasswordSpans.length) layoutPassword(currentPasswordSpans);
+  }, 150);
+});
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (currentPasswordSpans.length) layoutPassword(currentPasswordSpans);
+  });
 }
 
 // 点击生成按钮时，调用函数 generatePassword()
