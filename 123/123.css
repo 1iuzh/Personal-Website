@@ -644,11 +644,11 @@ a:focus-visible, button:focus-visible {
     flex-wrap: wrap;
     max-width: 1500px;
     margin: 0 auto;
-    padding: 20px var(--page-padding, 24px) 2px;
+    padding: 18px var(--page-padding, 24px) 0;
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 0.01em;
-    color: rgba(29, 29, 31, 0.72);
+    color: rgba(29, 29, 31, 0.58);
 }
 
 .nav-stats-inner p {
@@ -658,39 +658,33 @@ a:focus-visible, button:focus-visible {
     gap: 0 2px;
 }
 
-/* 数字加重，让「多少分类 / 多少网站 / 活了多久」一眼看到 */
+/* 数字只做轻微加重，避免整行抢戏 */
 .nav-stats-inner p span {
-    font-weight: 700;
-    color: #1d1d1f;
+    font-weight: 600;
+    color: rgba(29, 29, 31, 0.78);
     padding: 0 1px;
 }
 
 .nav-stats-inner a {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 12px;
-    border-radius: 980px;
-    background: rgba(37, 99, 235, 0.09);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-primary);
+    gap: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(29, 29, 31, 0.58);
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .nav-stats-inner a::after {
     content: "→";
-    font-weight: 500;
-    transition: transform 0.15s ease;
+    opacity: 0.6;
 }
 
 .nav-stats-inner a:hover {
-    background: rgba(37, 99, 235, 0.16);
-}
-
-.nav-stats-inner a:hover::after {
-    transform: translateX(2px);
+    color: var(--color-primary);
+    border-bottom-color: currentColor;
 }
 
 @media (max-width: 640px) {
