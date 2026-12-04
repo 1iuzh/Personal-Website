@@ -215,11 +215,6 @@
     "....##o++ooooo++++#..#....",
     "......#o+ooooo++++#.......",
     ".......###oooooooo#.......",
-    "..........#ooo#ooo#.......",
-    ".........#ooo#.#oo#.......",
-    ".........#oo#..#o#........",
-    ".........#oo#..#oo#.......",
-    "..........####.####.......",
   ];
   var CELL = 2;
   var COLORS = { "#": "#1b2418", o: "#4a6b45", "+": "#cddb8b" };
@@ -244,11 +239,42 @@
     return c;
   }
 
+  // 单条腿：深色描边 + 身体色填充 + 脚掌
+  function drawLimb(x, y, wCells, hCells, footCells) {
+    var c = CELL;
+
+    ctx.fillStyle = COLORS["#"];
+    ctx.fillRect(x, y, wCells * c, hCells * c);
+    ctx.fillStyle = COLORS.o;
+    ctx.fillRect(x + c, y + c, (wCells - 2) * c, (hCells - 1) * c);
+
+    // 脚掌：描边 + 身体色
+    ctx.fillStyle = COLORS["#"];
+    ctx.fillRect(x - c, y + hCells * c, (wCells + footCells) * c, c);
+    ctx.fillStyle = COLORS.o;
+    ctx.fillRect(x, y + hCells * c, (wCells + footCells - 1) * c, c);
+  }
+
   function drawDino(x, y, jumping, frame) {
     if (!spriteCanvas) spriteCanvas = buildSprite();
-    // 跑步时 1px 起伏，制造跑动感
-    var bob = jumping || frame ? 0 : 1;
-    ctx.drawImage(spriteCanvas, Math.round(x), Math.round(y) + bob);
+
+    ctx.drawImage(spriteCanvas, Math.round(x), Math.round(y));
+
+    // 腿：跑步时交替抬起，起跳时并拢
+    var baseY = Math.round(y) + 15 * CELL;
+    var rightX = Math.round(x) + 15 * CELL;
+    var leftX = Math.round(x) + 9 * CELL;
+
+    if (jumping) {
+      drawLimb(leftX, baseY, 4, 4, 2);
+      drawLimb(rightX, baseY, 4, 4, 2);
+    } else if (frame) {
+      drawLimb(leftX, baseY, 4, 3, 2);
+      drawLimb(rightX, baseY, 4, 4, 2);
+    } else {
+      drawLimb(leftX, baseY, 4, 4, 2);
+      drawLimb(rightX, baseY, 4, 3, 2);
+    }
   }
 
   function cactusBody(x, h, w) {
