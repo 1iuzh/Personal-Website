@@ -83,16 +83,6 @@
       border-radius: 0.7rem;
     }
 
-    .opt input[type="color"] {
-      width: 100%;
-      height: 2.4rem;
-      padding: 3px;
-      background: var(--panel-soft);
-      border: 1px solid var(--line);
-      border-radius: 0.7rem;
-      cursor: pointer;
-    }
-
     .opt .check {
       display: flex;
       align-items: center;
@@ -101,6 +91,46 @@
       font-size: 0.85rem;
       color: var(--body);
     }
+
+    /* ---------- 二维码样式 ---------- */
+    .styles {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .style {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      height: 2.4rem;
+      padding: 0 0.9rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--body);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .style .dot {
+      width: 0.95rem;
+      height: 0.95rem;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .style[aria-pressed="true"] {
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    .style:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ---------- 内容 ---------- */
     .field-label {
@@ -175,18 +205,18 @@
       text-align: center;
     }
 
+    /* 下载按钮：底部居中 */
     .preview-actions {
       display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      margin-top: 1rem;
-      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1.2rem;
     }
 
     .hint {
       margin: 0.9rem 0 0;
       font-size: 0.78rem;
       color: var(--faint);
+      text-align: center;
     }
 
     .hint.warn { color: #b45309; }
@@ -195,6 +225,8 @@
       .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .preview { min-height: 13rem; padding: 0.9rem; }
       .actions .btn { flex: 1 1 auto; }
+      .styles { gap: 0.45rem; }
+      .style { padding: 0 0.7rem; font-size: 0.8rem; }
     }
   </style>
 </head>
@@ -206,7 +238,7 @@
     <section class="hero">
       <span class="eyebrow" style="text-transform: none">TOOL · QR Code</span>
       <h1>二维码 / 条形码</h1>
-      <p class="subtitle">输入文字或网址生成二维码，也可以把编号做成 Code 128 条形码。全部在本地生成。</p>
+      <p class="subtitle">输入文字或网址生成二维码，也可以把编号做成 Code 128 条形码</p>
     </section>
 
     <section class="card">
@@ -244,13 +276,20 @@
             <option value="0">0 px</option>
           </select>
         </div>
-        <div class="opt">
-          <label for="qrDark">前景色</label>
-          <input type="color" id="qrDark" value="#000000" />
-        </div>
-        <div class="opt">
-          <label for="qrLight">背景色</label>
-          <input type="color" id="qrLight" value="#ffffff" />
+
+        <div class="styles" role="group" aria-label="二维码样式">
+          <button type="button" class="style" data-style="classic" aria-pressed="true">
+            <span class="dot" style="background:#000"></span>经典黑白
+          </button>
+          <button type="button" class="style" data-style="wechat" aria-pressed="false">
+            <span class="dot" style="background:#07c160"></span>微信绿
+          </button>
+          <button type="button" class="style" data-style="navy" aria-pressed="false">
+            <span class="dot" style="background:#1d2b53"></span>墨蓝
+          </button>
+          <button type="button" class="style" data-style="gradient" aria-pressed="false">
+            <span class="dot" style="background:linear-gradient(135deg,#4361ee,#7c5cfc)"></span>紫渐变
+          </button>
         </div>
       </div>
 
@@ -272,8 +311,8 @@
           </select>
         </div>
         <div class="opt">
-          <label for="barText">编码格式</label>
-          <select id="barText" disabled>
+          <label for="barFormat">编码格式</label>
+          <select id="barFormat" disabled>
             <option>Code 128</option>
           </select>
         </div>
@@ -285,7 +324,7 @@
 
       <label class="field-label" for="content">内容</label>
       <textarea id="content" rows="3" autofocus
-                placeholder="输入文字、网址，或一串编号……"></textarea>
+                placeholder="输入你的文字、网址，或一串编号……"></textarea>
 
       <div class="actions">
         <button type="button" class="btn btn-primary" id="generateBtn">生成</button>
@@ -335,21 +374,27 @@
 
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
       var panels = { qr: document.getElementById('panel-qr'), code: document.getElementById('panel-code') };
+      var styleButtons = Array.prototype.slice.call(document.querySelectorAll('.style'));
 
       var qrSize = document.getElementById('qrSize');
       var qrLevel = document.getElementById('qrLevel');
       var qrMargin = document.getElementById('qrMargin');
-      var qrDark = document.getElementById('qrDark');
-      var qrLight = document.getElementById('qrLight');
       var barWidth = document.getElementById('barWidth');
       var barHeight = document.getElementById('barHeight');
       var barDisplay = document.getElementById('barDisplay');
 
+      // 四套固定配色，替代原来的自定义前景/背景色
+      var STYLES = {
+        classic: { dark: '#000000', light: '#ffffff' },
+        wechat: { dark: '#07c160', light: '#ffffff' },
+        navy: { dark: '#1d2b53', light: '#ffffff' },
+        gradient: { dark: '#4361ee', light: '#ffffff', from: [67, 97, 238], to: [124, 92, 252] }
+      };
+
       var mode = 'qr';
+      var qrStyle = 'classic';
       var currentCanvas = null;
       var timer = null;
-
-      var BASE_HINT = '全部在浏览器本地生成，内容不会上传到任何服务器。';
 
       function setHint(text, warn) {
         hint.textContent = text;
@@ -366,26 +411,7 @@
         downloadBtn.hidden = true;
       }
 
-      // 相对亮度，用于判断前景/背景对比度
-      function luminance(hex) {
-        var c = hex.replace('#', '');
-        if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
-        var rgb = [0, 2, 4].map(function (i) {
-          var v = parseInt(c.slice(i, i + 2), 16) / 255;
-          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-        });
-        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-      }
-
-      function contrastRatio(a, b) {
-        var la = luminance(a);
-        var lb = luminance(b);
-        var light = Math.max(la, lb);
-        var dark = Math.min(la, lb);
-        return (light + 0.05) / (dark + 0.05);
-      }
-
-      // 给二维码补一圈白边（静区），方便下载后直接使用
+      // 给二维码补一圈背景色边（静区），方便下载后直接使用
       function withMargin(source, margin, background) {
         var out = document.createElement('canvas');
         out.width = source.width + margin * 2;
@@ -397,6 +423,32 @@
         return out;
       }
 
+      // 紫渐变：把深色像素按纵向位置替换成渐变色
+      function applyGradient(canvas, from, to) {
+        var ctx = canvas.getContext('2d');
+        var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        var data = img.data;
+        var h = canvas.height - 1 || 1;
+
+        for (var y = 0; y < canvas.height; y++) {
+          var t = y / h;
+          var r = Math.round(from[0] + (to[0] - from[0]) * t);
+          var g = Math.round(from[1] + (to[1] - from[1]) * t);
+          var b = Math.round(from[2] + (to[2] - from[2]) * t);
+
+          for (var x = 0; x < canvas.width; x++) {
+            var i = (y * canvas.width + x) * 4;
+            // 近黑（或深色模块）的像素替换为渐变色
+            if (data[i] < 140 && data[i + 1] < 140 && data[i + 2] < 160) {
+              data[i] = r;
+              data[i + 1] = g;
+              data[i + 2] = b;
+            }
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      }
+
       function renderQR(text) {
         if (typeof QRCode !== 'function') {
           showMessage('二维码库未加载，请刷新页面重试', true);
@@ -405,8 +457,8 @@
 
         var size = Number(qrSize.value);
         var margin = Number(qrMargin.value);
-        var dark = qrDark.value;
-        var light = qrLight.value;
+        var style = STYLES[qrStyle] || STYLES.classic;
+        var gradient = style.from && style.to;
 
         var holder = document.createElement('div');
         try {
@@ -414,8 +466,9 @@
             text: text,
             width: size,
             height: size,
-            colorDark: dark,
-            colorLight: light,
+            // 渐变样式先用纯黑生成，再逐像素上色，保证模块边界干净
+            colorDark: gradient ? '#000000' : style.dark,
+            colorLight: style.light,
             correctLevel: QRCode.CorrectLevel[qrLevel.value]
           });
         } catch (err) {
@@ -429,19 +482,16 @@
           return;
         }
 
-        var finalCanvas = withMargin(canvas, margin, light);
+        var finalCanvas = withMargin(canvas, margin, style.light);
+        if (gradient) applyGradient(finalCanvas, style.from, style.to);
+
         preview.replaceChildren();
         finalCanvas.style.maxWidth = '100%';
         finalCanvas.style.height = 'auto';
         preview.appendChild(finalCanvas);
         currentCanvas = finalCanvas;
         downloadBtn.hidden = false;
-
-        if (contrastRatio(dark, light) < 3) {
-          setHint('前景色与背景色对比度偏低，部分扫码器可能识别不了。', true);
-        } else {
-          setHint(BASE_HINT);
-        }
+        setHint('全部在浏览器本地生成，内容不会上传到任何服务器。');
       }
 
       function renderBarcode(text) {
@@ -478,18 +528,15 @@
         setHint('Code 128 支持数字、字母和常见符号，不支持中文。');
       }
 
-      function isQrMode() { return mode === 'qr'; }
-
-      function render(silent) {
+      function render() {
         var text = contentInput.value.trim();
 
         if (!text) {
           showMessage('输入内容后自动生成');
-          if (!silent) setHint(BASE_HINT);
           return;
         }
 
-        if (isQrMode()) renderQR(text);
+        if (mode === 'qr') renderQR(text);
         else renderBarcode(text);
       }
 
@@ -506,6 +553,14 @@
         contentInput.focus();
       }
 
+      function selectStyle(next) {
+        qrStyle = next;
+        styleButtons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.style === next));
+        });
+        if (mode === 'qr') render();
+      }
+
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () { switchMode(tab.dataset.mode); });
         tab.addEventListener('keydown', function (event) {
@@ -515,24 +570,25 @@
         });
       });
 
-      generateBtn.addEventListener('click', function () { render(); });
+      styleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () { selectStyle(btn.dataset.style); });
+      });
+
+      generateBtn.addEventListener('click', render);
 
       contentInput.addEventListener('input', function () {
         clearTimeout(timer);
-        timer = setTimeout(function () { render(true); }, 300);
+        timer = setTimeout(render, 300);
       });
 
-      ['change'].forEach(function (evt) {
-        [qrSize, qrLevel, qrMargin, qrDark, qrLight, barWidth, barHeight, barDisplay].forEach(function (el) {
-          el.addEventListener(evt, function () { render(true); });
-        });
+      [qrSize, qrLevel, qrMargin, barWidth, barHeight, barDisplay].forEach(function (el) {
+        el.addEventListener('change', render);
       });
 
       clearBtn.addEventListener('click', function () {
         contentInput.value = '';
         contentInput.focus();
         showMessage('输入内容后自动生成');
-        setHint(BASE_HINT);
       });
 
       copyBtn.addEventListener('click', function () {
@@ -563,13 +619,12 @@
       downloadBtn.addEventListener('click', function () {
         if (!currentCanvas) return;
         var link = document.createElement('a');
-        link.download = (isQrMode() ? 'qrcode-' : 'barcode-') + Date.now() + '.png';
+        link.download = (mode === 'qr' ? 'qrcode-' : 'barcode-') + Date.now() + '.png';
         link.href = currentCanvas.toDataURL('image/png');
         link.click();
       });
 
-      // 首次进入：有默认内容就直接出一张，便于理解功能
-      contentInput.value = 'https://liuzhangbin.com/creative/';
+      // 首次打开：输入框留空，等用户输入
       render();
     })();
   </script>

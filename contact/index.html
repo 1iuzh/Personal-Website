@@ -93,7 +93,7 @@
       color: var(--success);
     }
 
-    /* ---------- 小游戏 ---------- */
+    /* ---------- 2048 ---------- */
     .game-card { margin-top: 1.25rem; padding: 1.6rem 1.8rem 1.4rem; }
 
     .game-head {
@@ -127,49 +127,79 @@
       color: var(--ink);
     }
 
-    .game-stage {
+    .board-wrap { display: flex; justify-content: center; }
+
+    .board {
       position: relative;
-      overflow: hidden;
+      width: min(100%, 26rem);
+      aspect-ratio: 1 / 1;
+      background: #eceff8;
       border: 1px solid var(--line);
       border-radius: 1rem;
-      background: #f7f8fd;
-    }
-
-    #snake {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 5 / 3;
       touch-action: none;
       outline: none;
+      user-select: none;
     }
 
-    #snake:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+    .board:focus-visible { box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.18); }
 
-    .game-overlay {
+    .cells { position: absolute; inset: 0; }
+
+    .cells span {
       position: absolute;
-      inset: 0;
+      background: #e2e7f3;
+      border-radius: 0.55rem;
+    }
+
+    .tile {
+      position: absolute;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      text-align: center;
-      background: rgba(244, 246, 255, 0.82);
+      font-family: var(--mono);
+      font-size: clamp(1.05rem, 4vw, 1.8rem);
+      font-weight: 700;
+      color: #fff;
+      background: #eee4da;
+      border-radius: 0.55rem;
+      transition: transform 0.12s ease;
+    }
+
+    .tile.is-new { animation: tile-pop 0.18s ease; }
+
+    @keyframes tile-pop {
+      from { transform: scale(0.82); opacity: 0.5; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .tile.v2 { background: #eee4da; color: #6b6257; }
+    .tile.v4 { background: #ede0c8; color: #6b6257; }
+    .tile.v8 { background: #f2b179; }
+    .tile.v16 { background: #f59563; }
+    .tile.v32 { background: #f67c5f; }
+    .tile.v64 { background: #f65e3b; }
+    .tile.v128 { background: #edcf72; }
+    .tile.v256 { background: #edcc61; }
+    .tile.v512 { background: #edc850; }
+    .tile.v1024 { background: #edc53f; }
+    .tile.v2048 { background: #edc22e; }
+    .tile.vsuper { background: #3c3a32; }
+
+    .game-over {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: inherit;
       backdrop-filter: blur(2px);
     }
 
-    .game-overlay[hidden] { display: none; }
-
-    #game-overlay-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    #game-overlay-text b { font-size: 1.05rem; color: var(--ink); }
+    .game-over[hidden] { display: none; }
+    .game-over p { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
 
     .game-foot {
       display: flex;
@@ -182,48 +212,6 @@
 
     .game-actions { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
     .game-hint { font-size: 0.74rem; color: var(--faint); }
-
-    .dpad {
-      display: none;
-      grid-template-columns: repeat(3, 2.6rem);
-      grid-template-rows: repeat(2, 2.6rem);
-      gap: 0.4rem;
-    }
-
-    .dpad button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      color: var(--body);
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 0.7rem;
-      cursor: pointer;
-    }
-
-    .dpad button:active { background: var(--accent-soft); }
-    .dpad button[data-dir="up"] { grid-column: 2; grid-row: 1; }
-    .dpad button[data-dir="left"] { grid-column: 1; grid-row: 2; }
-    .dpad button[data-dir="down"] { grid-column: 2; grid-row: 2; }
-    .dpad button[data-dir="right"] { grid-column: 3; grid-row: 2; }
-
-    @media (max-width: 760px) {
-      .game-card { padding: 1.2rem 1rem 1.1rem; }
-      #snake { aspect-ratio: 4 / 3; }
-
-      .game-foot { flex-direction: column; align-items: stretch; gap: 0.8rem; }
-      .game-actions { flex-direction: column; align-items: stretch; gap: 0.55rem; }
-      .game-actions .btn { width: 100%; height: 3rem; }
-      .game-hint { text-align: center; }
-
-      .dpad {
-        display: grid;
-        align-self: center;
-        grid-template-columns: repeat(3, 3rem);
-        grid-template-rows: repeat(2, 3rem);
-      }
-    }
 
     @media (max-width: 760px) {
       .contact-card { padding: 1.4rem 1.2rem; }
@@ -270,34 +258,31 @@
     <section class="card game-card" id="game">
       <div class="game-head">
         <div>
-          <h2>休息一下</h2>
-          <p class="game-sub">等回复的空档，来一局贪吃蛇。</p>
+          <h2>2048</h2>
+          <p class="game-sub">等回复的空档，来一局。</p>
         </div>
         <div class="game-score">
-          <span>得分<b id="game-score">0</b></span>
-          <span>最高<b id="game-best">0</b></span>
+          <span>得分<b id="g-score">0</b></span>
+          <span>最高<b id="g-best">0</b></span>
         </div>
       </div>
 
-      <div class="game-stage">
-        <canvas id="snake" width="900" height="540" tabindex="0"
-                aria-label="贪吃蛇游戏区域，方向键或滑动控制"></canvas>
-        <div class="game-overlay" id="game-overlay">
-          <p id="game-overlay-text"></p>
+      <div class="board-wrap">
+        <div class="board" id="g-board" tabindex="0" role="application"
+             aria-label="2048 棋盘，方向键、WASD 或滑动操作">
+          <div class="cells" aria-hidden="true"></div>
+          <div class="tiles" id="g-tiles" aria-hidden="true"></div>
+          <div class="game-over" id="g-over" hidden>
+            <p>没有可以移动的方向了</p>
+            <button type="button" class="btn btn-primary" id="g-again">再来一局</button>
+          </div>
         </div>
       </div>
 
       <div class="game-foot">
         <div class="game-actions">
-          <button type="button" class="btn btn-primary" id="game-restart">重新开始</button>
-          <span class="game-hint">方向键 / WASD 控制 · 空格暂停</span>
-        </div>
-
-        <div class="dpad" id="game-dpad">
-          <button type="button" data-dir="up" aria-label="向上">↑</button>
-          <button type="button" data-dir="left" aria-label="向左">←</button>
-          <button type="button" data-dir="down" aria-label="向下">↓</button>
-          <button type="button" data-dir="right" aria-label="向右">→</button>
+          <button type="button" class="btn btn-primary" id="g-restart">重新开始</button>
+          <span class="game-hint">方向键 / WASD 操作 · 手机可滑动 · 相同数字合并</span>
         </div>
       </div>
     </section>
@@ -401,6 +386,6 @@
       }
     })();
   </script>
-  <script src="/contact/snake.js"></script>
+  <script src="/contact/game2048.js"></script>
 </body>
 </html>
