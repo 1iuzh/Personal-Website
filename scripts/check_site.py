@@ -16,7 +16,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {'.git', 'node_modules', 'downloads', 'scripts', '.github'}
+SKIP_DIRS = {'.git', 'node_modules', 'downloads', 'scripts', '.github', 'dist'}
 
 ATTR_RE = re.compile(r'(?:href|src)\s*=\s*"([^"]*)"', re.I)
 TITLE_RE = re.compile(r'<title>(.*?)</title>', re.S | re.I)

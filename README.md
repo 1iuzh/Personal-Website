@@ -57,9 +57,29 @@ python scripts/check_site.py
 
 检查内部链接是否有效、是否存在空链接、标题是否重复、必备 meta 是否缺失、是否误引外部字体、是否残留 Markdown 围栏，并列出孤立页面。有任何 error 时返回非 0，CI 会因此失败。
 
+## 构建
+
+源码在仓库根目录直接可读、可直接预览；部署产物由构建脚本生成到 `dist/`，只做压缩，不改内容与结构。
+
+```bash
+pnpm install      # 首次
+pnpm run build    # 生成 dist/
+```
+
+构建做的事情：
+
+- 复制所有站点文件到 `dist/`（`node_modules`、`scripts`、`README`、仓库配置文件除外）
+- 用 `html-minifier-terser` 压缩 HTML（同时压缩内联 CSS/JS）
+- 用 `csso` 压缩 CSS、用 `terser` 压缩 JS；`*.min.js` 跳过
+- `.nojekyll`、`CNAME`、`sitemap.xml`、`robots.txt` 原样带过去
+
 ## 发布
 
-推送到 `main` 分支即由 GitHub Pages 自动发布（`CNAME` 指向 `liuzhangbin.com`）。仓库根的 `.nojekyll` 用于关闭 Jekyll 处理，避免下划线开头的目录被忽略。
+推送到 `main` 后由 `.github/workflows/deploy.yml` 自动执行：站点自检 → `pnpm install` → `pnpm run build` → 把 `dist/` 发布到 GitHub Pages。
+
+> 需要在仓库 **Settings → Pages → Build and deployment → Source** 里选择 **GitHub Actions**，否则 Pages 仍会直接发布仓库根目录（未压缩的源码）。
+
+`CNAME` 指向 `liuzhangbin.com`；`.nojekyll` 用于关闭 Jekyll 处理。
 
 ## 已知事项
 

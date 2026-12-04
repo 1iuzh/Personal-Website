@@ -1,0 +1,16 @@
+{
+  "name": "personal-website",
+  "private": true,
+  "version": "6.11.0",
+  "type": "module",
+  "description": "liuzhangbin.com 静态站点：源码 + 构建脚本",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "python scripts/check_site.py"
+  },
+  "devDependencies": {
+    "csso": "^5.0.5",
+    "html-minifier-terser": "^7.2.0",
+    "terser": "^5.31.0"
+  }
+}
