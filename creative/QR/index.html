@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="在线二维码生成工具，输入文字或网址即可生成二维码，支持下载 PNG，全部在本地生成。" />
-  <meta name="theme-color" content="#f8f9fc" />
-  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="description" content="在线二维码与条形码生成工具：输入文字或网址生成二维码，或把编号生成为 Code 128 条形码，支持下载 PNG，全部在本地生成。" />
+  <meta name="theme-color" content="#f4f6ff" />
+  <link rel="icon" href="/creative/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://liuzhangbin.com/creative/QR/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="二维码生成器 - Liuzhangbin" />
-  <meta property="og:description" content="输入文字或网址即可生成二维码，本地生成不上传。" />
+  <meta property="og:title" content="二维码与条形码生成器 - Liuzhangbin.com" />
+  <meta property="og:description" content="输入文字或网址生成二维码，或把编号生成为 Code 128 条形码，本地生成不上传。" />
   <meta property="og:url" content="https://liuzhangbin.com/creative/QR/" />
   <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -18,55 +18,183 @@
   <link rel="stylesheet" href="/creative/tokens.css" />
   <link rel="stylesheet" href="/creative/ui.css" />
   <link rel="stylesheet" href="/assets/css/site-footer.css" />
-  <title>二维码生成器 - Liuzhangbin</title>
+  <title>二维码与条形码生成器 - Liuzhangbin.com</title>
 
   <style>
-    /* 仅保留二维码页独有的部分，其余交给 ui.css */
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-
-    .result {
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-soft);
-      text-align: center;
+    /* ---------- 模式切换 ---------- */
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 1.4rem;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
     }
 
-    .result-title {
-      margin-bottom: 14px;
+    .tab {
+      padding: 0.5rem 1.1rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .tab[aria-selected="true"] {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), #6c8bf5);
+      box-shadow: var(--shadow-button);
+    }
+
+    .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ---------- 参数区 ---------- */
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: 1rem 1.4rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .opt label {
+      display: block;
+      margin-bottom: 0.45rem;
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.65rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--faint);
     }
 
-    #qrcode {
+    .opt select {
+      width: 100%;
+      height: 2.4rem;
+      padding: 0 2rem 0 0.7rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+    }
+
+    .opt input[type="color"] {
+      width: 100%;
+      height: 2.4rem;
+      padding: 3px;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      cursor: pointer;
+    }
+
+    .opt .check {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      height: 2.4rem;
+      font-size: 0.85rem;
+      color: var(--body);
+    }
+
+    /* ---------- 内容 ---------- */
+    .field-label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    #content {
+      width: 100%;
+      min-height: 5.4rem;
+      padding: 0.8rem 0.9rem;
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 0.8rem;
+      resize: vertical;
+    }
+
+    #content:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.12);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    /* ---------- 预览 ---------- */
+    .preview {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 260px;
-      padding: 16px;
+      min-height: 17rem;
+      margin-top: 1.4rem;
+      padding: 1.2rem;
+      background: var(--panel-soft);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      overflow: auto;
     }
 
-    #qrcode img,
-    #qrcode canvas {
+    .preview canvas,
+    .preview img {
       display: block;
-      width: 240px;
-      height: 240px;
-      padding: 10px;
+      max-width: 100%;
+      height: auto;
       background: #fff;
-      border-radius: 6px;
-      box-shadow: var(--shadow-card);
+      border-radius: 0.5rem;
     }
 
-    .placeholder { color: var(--text-muted); font-size: 0.9rem; }
-    .error { color: var(--danger); font-size: 0.9rem; }
-    .download { margin-top: 18px; }
-    .hint { margin-top: 12px; font-size: 0.8rem; color: var(--text-muted); }
+    .preview .placeholder {
+      font-size: 0.85rem;
+      color: var(--faint);
+    }
 
-    @media (max-width: 600px) {
-      #qrcode img,
-      #qrcode canvas { width: 220px; height: 220px; }
+    .preview .error {
+      font-size: 0.85rem;
+      color: var(--danger);
+      text-align: center;
+    }
+
+    .preview-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      margin: 0.9rem 0 0;
+      font-size: 0.78rem;
+      color: var(--faint);
+    }
+
+    .hint.warn { color: #b45309; }
+
+    @media (max-width: 760px) {
+      .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preview { min-height: 13rem; padding: 0.9rem; }
+      .actions .btn { flex: 1 1 auto; }
     }
   </style>
 </head>
@@ -75,35 +203,106 @@
 
   <main class="page">
 
-    <div class="hero">
-      <div class="eyebrow">TOOL · UTILITY</div>
-      <h1>二维码生成器</h1>
-      <p class="subtitle">输入文字或网址，快速生成可下载的二维码</p>
-    </div>
+    <section class="hero">
+      <span class="eyebrow" style="text-transform: none">TOOL · QR Code</span>
+      <h1>二维码 / 条形码</h1>
+      <p class="subtitle">输入文字或网址生成二维码，也可以把编号做成 Code 128 条形码。全部在本地生成。</p>
+    </section>
 
-    <div class="card">
+    <section class="card">
 
-      <label class="input-title" for="content">内容</label>
-
-      <textarea id="content" placeholder="请输入文字、网址或其他内容……" autofocus></textarea>
-
-      <div class="toolbar">
-        <button type="button" class="btn btn-primary" id="generateBtn">生成二维码</button>
-        <button type="button" class="btn" id="clearBtn">清空</button>
-        <button type="button" class="btn" id="copyBtn">复制内容</button>
+      <div class="tabs" role="tablist" aria-label="生成类型">
+        <button type="button" class="tab" id="tab-qr" role="tab" aria-selected="true"
+                aria-controls="panel-qr" data-mode="qr">二维码</button>
+        <button type="button" class="tab" id="tab-code" role="tab" aria-selected="false"
+                aria-controls="panel-code" tabindex="-1" data-mode="code">条形码</button>
       </div>
 
-      <section class="result">
-        <div class="result-title">预览</div>
+      <div class="opts" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr">
+        <div class="opt">
+          <label for="qrSize">尺寸</label>
+          <select id="qrSize">
+            <option value="240">240 px</option>
+            <option value="320">320 px</option>
+            <option value="400">400 px</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="qrLevel">纠错级别</label>
+          <select id="qrLevel">
+            <option value="M" selected>M · 默认</option>
+            <option value="L">L · 最低</option>
+            <option value="Q">Q · 较高</option>
+            <option value="H">H · 最高</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="qrMargin">边距</label>
+          <select id="qrMargin">
+            <option value="16" selected>16 px</option>
+            <option value="28">28 px</option>
+            <option value="0">0 px</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="qrDark">前景色</label>
+          <input type="color" id="qrDark" value="#000000" />
+        </div>
+        <div class="opt">
+          <label for="qrLight">背景色</label>
+          <input type="color" id="qrLight" value="#ffffff" />
+        </div>
+      </div>
 
-        <div id="qrcode" aria-live="polite" aria-label="二维码预览"></div>
+      <div class="opts" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+        <div class="opt">
+          <label for="barWidth">条宽</label>
+          <select id="barWidth">
+            <option value="2" selected>2 px</option>
+            <option value="1">1 px · 细</option>
+            <option value="3">3 px · 粗</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="barHeight">高度</label>
+          <select id="barHeight">
+            <option value="80" selected>80 px</option>
+            <option value="60">60 px</option>
+            <option value="110">110 px</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label for="barText">编码格式</label>
+          <select id="barText" disabled>
+            <option>Code 128</option>
+          </select>
+        </div>
+        <div class="opt">
+          <label>文字</label>
+          <span class="check"><input type="checkbox" id="barDisplay" checked /> 显示在条码下方</span>
+        </div>
+      </div>
 
-        <button type="button" class="btn btn-primary download" id="downloadBtn" hidden>下载 PNG</button>
+      <label class="field-label" for="content">内容</label>
+      <textarea id="content" rows="3" autofocus
+                placeholder="输入文字、网址，或一串编号……"></textarea>
 
-        <div class="hint">二维码在浏览器本地生成，内容不会上传到任何服务器。</div>
-      </section>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="generateBtn">生成</button>
+        <button type="button" class="btn btn-secondary" id="copyBtn">复制内容</button>
+        <button type="button" class="btn btn-secondary" id="clearBtn">清空</button>
+      </div>
 
-    </div>
+      <div class="preview" id="preview" aria-live="polite">
+        <div class="placeholder">输入内容后自动生成</div>
+      </div>
+
+      <div class="preview-actions">
+        <button type="button" class="btn btn-primary" id="downloadBtn" hidden>下载 PNG</button>
+      </div>
+
+      <p class="hint" id="hint">全部在浏览器本地生成，内容不会上传到任何服务器。</p>
+    </section>
 
   </main>
 
@@ -123,130 +322,257 @@
   </footer>
 
   <script src="/creative/QR/qrcode.min.js"></script>
+  <script src="/creative/QR/JsBarcode.code128.min.js"></script>
   <script>
     (function () {
       var contentInput = document.getElementById('content');
-      var container = document.getElementById('qrcode');
+      var preview = document.getElementById('preview');
+      var hint = document.getElementById('hint');
+      var downloadBtn = document.getElementById('downloadBtn');
       var generateBtn = document.getElementById('generateBtn');
       var clearBtn = document.getElementById('clearBtn');
       var copyBtn = document.getElementById('copyBtn');
-      var downloadBtn = document.getElementById('downloadBtn');
 
-      function showMessage(text, className) {
-        container.innerHTML = '';
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+      var panels = { qr: document.getElementById('panel-qr'), code: document.getElementById('panel-code') };
+
+      var qrSize = document.getElementById('qrSize');
+      var qrLevel = document.getElementById('qrLevel');
+      var qrMargin = document.getElementById('qrMargin');
+      var qrDark = document.getElementById('qrDark');
+      var qrLight = document.getElementById('qrLight');
+      var barWidth = document.getElementById('barWidth');
+      var barHeight = document.getElementById('barHeight');
+      var barDisplay = document.getElementById('barDisplay');
+
+      var mode = 'qr';
+      var currentCanvas = null;
+      var timer = null;
+
+      var BASE_HINT = '全部在浏览器本地生成，内容不会上传到任何服务器。';
+
+      function setHint(text, warn) {
+        hint.textContent = text;
+        hint.className = warn ? 'hint warn' : 'hint';
+      }
+
+      function showMessage(text, isError) {
+        preview.replaceChildren();
         var div = document.createElement('div');
-        div.className = className || 'placeholder';
+        div.className = isError ? 'error' : 'placeholder';
         div.textContent = text;
-        container.appendChild(div);
+        preview.appendChild(div);
+        currentCanvas = null;
         downloadBtn.hidden = true;
       }
 
-      function generate() {
-        var content = contentInput.value.trim();
+      // 相对亮度，用于判断前景/背景对比度
+      function luminance(hex) {
+        var c = hex.replace('#', '');
+        if (c.length === 3) c = c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+        var rgb = [0, 2, 4].map(function (i) {
+          var v = parseInt(c.slice(i, i + 2), 16) / 255;
+          return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+      }
 
-        downloadBtn.hidden = true;
+      function contrastRatio(a, b) {
+        var la = luminance(a);
+        var lb = luminance(b);
+        var light = Math.max(la, lb);
+        var dark = Math.min(la, lb);
+        return (light + 0.05) / (dark + 0.05);
+      }
 
-        if (!content) {
-          showMessage('请输入内容');
-          return;
-        }
+      // 给二维码补一圈白边（静区），方便下载后直接使用
+      function withMargin(source, margin, background) {
+        var out = document.createElement('canvas');
+        out.width = source.width + margin * 2;
+        out.height = source.height + margin * 2;
+        var ctx = out.getContext('2d');
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(source, margin, margin);
+        return out;
+      }
 
-        // 库没加载（404 / 被拦截）与内容超限是两回事，分别提示
+      function renderQR(text) {
         if (typeof QRCode !== 'function') {
-          showMessage('二维码库未加载，请刷新页面重试', 'error');
+          showMessage('二维码库未加载，请刷新页面重试', true);
           return;
         }
 
+        var size = Number(qrSize.value);
+        var margin = Number(qrMargin.value);
+        var dark = qrDark.value;
+        var light = qrLight.value;
+
+        var holder = document.createElement('div');
         try {
-          container.innerHTML = '';
-          new QRCode(container, {
-            text: content,
-            width: 240,
-            height: 240,
-            colorDark: '#000000',
-            colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.M
+          new QRCode(holder, {
+            text: text,
+            width: size,
+            height: size,
+            colorDark: dark,
+            colorLight: light,
+            correctLevel: QRCode.CorrectLevel[qrLevel.value]
           });
-          downloadBtn.hidden = false;
         } catch (err) {
-          showMessage('内容太长了，试试缩短一些（' + (err && err.message ? err.message : '超出容量') + '）', 'error');
+          showMessage('内容太长了，试试缩短一些或降低纠错级别。', true);
+          return;
+        }
+
+        var canvas = holder.querySelector('canvas');
+        if (!canvas) {
+          showMessage('当前浏览器不支持 Canvas，无法生成二维码。', true);
+          return;
+        }
+
+        var finalCanvas = withMargin(canvas, margin, light);
+        preview.replaceChildren();
+        finalCanvas.style.maxWidth = '100%';
+        finalCanvas.style.height = 'auto';
+        preview.appendChild(finalCanvas);
+        currentCanvas = finalCanvas;
+        downloadBtn.hidden = false;
+
+        if (contrastRatio(dark, light) < 3) {
+          setHint('前景色与背景色对比度偏低，部分扫码器可能识别不了。', true);
+        } else {
+          setHint(BASE_HINT);
         }
       }
 
-      generateBtn.addEventListener('click', generate);
+      function renderBarcode(text) {
+        if (typeof JsBarcode !== 'function') {
+          showMessage('条形码库未加载，请刷新页面重试', true);
+          return;
+        }
 
-      var timer;
-      contentInput.addEventListener('input', function () {
-        clearTimeout(timer);
-        timer = setTimeout(generate, 300);
+        var canvas = document.createElement('canvas');
+        try {
+          JsBarcode(canvas, text, {
+            format: 'CODE128',
+            width: Number(barWidth.value),
+            height: Number(barHeight.value),
+            displayValue: barDisplay.checked,
+            margin: 12,
+            background: '#ffffff',
+            lineColor: '#000000',
+            font: 'Noto Sans Mono, monospace',
+            fontSize: 16,
+            textMargin: 4
+          });
+        } catch (err) {
+          showMessage('条形码只支持数字、英文字母和常见符号，请检查内容。', true);
+          return;
+        }
+
+        preview.replaceChildren();
+        canvas.style.maxWidth = '100%';
+        canvas.style.height = 'auto';
+        preview.appendChild(canvas);
+        currentCanvas = canvas;
+        downloadBtn.hidden = false;
+        setHint('Code 128 支持数字、字母和常见符号，不支持中文。');
+      }
+
+      function isQrMode() { return mode === 'qr'; }
+
+      function render(silent) {
+        var text = contentInput.value.trim();
+
+        if (!text) {
+          showMessage('输入内容后自动生成');
+          if (!silent) setHint(BASE_HINT);
+          return;
+        }
+
+        if (isQrMode()) renderQR(text);
+        else renderBarcode(text);
+      }
+
+      function switchMode(next) {
+        mode = next;
+        tabs.forEach(function (tab) {
+          var active = tab.dataset.mode === next;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.qr.hidden = next !== 'qr';
+        panels.code.hidden = next !== 'code';
+        render();
+        contentInput.focus();
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { switchMode(tab.dataset.mode); });
+        tab.addEventListener('keydown', function (event) {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          switchMode(tab.dataset.mode === 'qr' ? 'code' : 'qr');
+        });
       });
 
-      contentInput.addEventListener('keydown', function (event) {
-        if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') generate();
+      generateBtn.addEventListener('click', function () { render(); });
+
+      contentInput.addEventListener('input', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { render(true); }, 300);
+      });
+
+      ['change'].forEach(function (evt) {
+        [qrSize, qrLevel, qrMargin, qrDark, qrLight, barWidth, barHeight, barDisplay].forEach(function (el) {
+          el.addEventListener(evt, function () { render(true); });
+        });
       });
 
       clearBtn.addEventListener('click', function () {
         contentInput.value = '';
-        showMessage('输入内容后生成二维码');
         contentInput.focus();
+        showMessage('输入内容后自动生成');
+        setHint(BASE_HINT);
       });
 
       copyBtn.addEventListener('click', function () {
-        var text = contentInput.value;
-        if (!text) {
-          showMessage('当前没有可复制的内容');
-          return;
-        }
-        if (!navigator.clipboard || !navigator.clipboard.writeText) {
-          showMessage('当前环境不支持自动复制，请手动选择复制', 'error');
-          return;
-        }
+        var text = contentInput.value.trim();
+        if (!text) return;
 
-        var restoreTimer;
-        navigator.clipboard.writeText(text).then(function () {
-          clearTimeout(restoreTimer);
+        var done = function () {
+          var label = copyBtn.textContent;
           copyBtn.textContent = '已复制';
-          restoreTimer = setTimeout(function () { copyBtn.textContent = '复制内容'; }, 1200);
-        }, function () {
-          showMessage('复制失败，请手动选择复制');
-        });
+          setTimeout(function () { copyBtn.textContent = label; }, 1400);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, function () {
+            setHint('复制失败，请手动选择内容。', true);
+          });
+        } else {
+          contentInput.select();
+          try {
+            if (document.execCommand('copy')) done();
+            else setHint('复制失败，请手动选择内容。', true);
+          } catch (e) {
+            setHint('复制失败，请手动选择内容。', true);
+          }
+        }
       });
 
       downloadBtn.addEventListener('click', function () {
-        var canvas = container.querySelector('canvas');
-        var image = container.querySelector('img');
-        var url;
-
-        if (canvas) {
-          // 导出时补 4 个模块的白边（静区），否则部分扫码器贴边识别失败
-          var size = canvas.width;
-          var margin = Math.round(size / 29 * 4);
-          var out = document.createElement('canvas');
-          out.width = size + margin * 2;
-          out.height = size + margin * 2;
-          var ctx = out.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, out.width, out.height);
-          ctx.drawImage(canvas, margin, margin);
-          url = out.toDataURL('image/png');
-        } else if (image) {
-          url = image.src;
-        }
-
-        if (!url) return;
-
+        if (!currentCanvas) return;
         var link = document.createElement('a');
-        link.href = url;
-        link.download = 'qrcode.png';
-        document.body.appendChild(link);
+        link.download = (isQrMode() ? 'qrcode-' : 'barcode-') + Date.now() + '.png';
+        link.href = currentCanvas.toDataURL('image/png');
         link.click();
-        document.body.removeChild(link);
       });
 
-      showMessage('输入内容后生成二维码');
+      // 首次进入：有默认内容就直接出一张，便于理解功能
+      contentInput.value = 'https://liuzhangbin.com/creative/';
+      render();
     })();
   </script>
-
 </body>
 
 </html>

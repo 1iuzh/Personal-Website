@@ -27,7 +27,7 @@ python -m http.server 8000
 │  ├─ nslookup/               DNS 查询
 │  ├─ hdcalc/                 硬盘容量换算
 │  ├─ newbuild/               Windows 装机软件清单
-│  └─ QR/                     二维码生成器（本地打包 qrcode.min.js）
+│  └─ QR/                     二维码 / 条形码（本地打包 qrcode.min.js、JsBarcode code128）
 ├─ contact/                   与我联系
 ├─ more/ now/ posts/                    建设中占位页
 ├─ assets/

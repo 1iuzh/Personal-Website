@@ -9,6 +9,8 @@ html { font-size: 18px; }
 *::before,
 *::after { box-sizing: border-box; }
 
+[hidden] { display: none !important; }
+
 body {
   display: flex;
   flex-direction: column;
