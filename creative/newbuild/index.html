@@ -1,83 +1,40 @@
 <!doctype html>
 <html lang="zh-CN">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="常用软件清单，精选常用办公、浏览器、系统维护、文件处理等软件。" />
-        <link rel="canonical" href="https://liuzhangbin.com/creative/newbuild/" />
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="常用软件清单 - Liuzhangbin.com" />
-        <meta property="og:description" content="常用软件清单，精选常用办公、浏览器、系统维护、文件处理等软件。" />
-        <meta property="og:url" content="https://liuzhangbin.com/creative/newbuild/" />
-        <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="常用软件清单 - Liuzhangbin.com" />
-        <meta name="twitter:description" content="常用软件清单，精选常用办公、浏览器、系统维护、文件处理等软件。" />
-        <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
-        <link rel="icon" href="/creative/favicon.svg" type="image/svg+xml" />
-        <title>常用软件清单 - Liuzhangbin.com</title>
-        <link rel="stylesheet" href="/assets/css/fonts.css" />
 
-  <link rel="stylesheet" href="newbuild.css" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="常用软件清单，精选常用办公、浏览器、系统维护、文件处理等软件。" />
+  <link rel="canonical" href="https://liuzhangbin.com/creative/newbuild/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="常用软件清单 - Liuzhangbin.com" />
+  <meta property="og:description" content="常用软件清单，精选常用办公、浏览器、系统维护、文件处理等软件。" />
+  <meta property="og:url" content="https://liuzhangbin.com/creative/newbuild/" />
+  <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="常用软件清单 - Liuzhangbin.com" />
+  <meta name="twitter:description" content="常用软件清单，精选常用办公、浏览器、系统维护、文件处理等软件。" />
+  <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
+  <link rel="icon" href="/creative/favicon.svg" type="image/svg+xml" />
+  <title>常用软件清单 - Liuzhangbin.com</title>
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
   <link rel="stylesheet" href="/creative/tokens.css" />
   <link rel="stylesheet" href="/creative/ui.css" />
   <link rel="stylesheet" href="/assets/css/site-footer.css" />
-    </head>
+  <link rel="stylesheet" href="newbuild.css" />
+</head>
 
-    <body>
-        <main id="main" class="page">
-            <div class="hero">
-                <div class="eyebrow">SOFTWARE COLLECTION</div>
-                <h1>常用软件清单</h1>
-                <p class="hero-subtitle">精选常用软件，整理常见工具，让每一次安装都更简单。</p>
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="eyebrow">Tool · Software</span>
+      <h1>常用软件清单</h1>
+    </section>
 
-                <div class="search-wrapper">
-                    <svg
-                        class="search-icon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                    >
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="m20 20-4-4" />
-                    </svg>
-                    <input
-                        id="searchInput" aria-label="搜索软件"
-                        class="search-input"
-                        type="search"
-                        placeholder="搜索软件，例如：Chrome、Office、截图……"
-                        autocomplete="off"
-                    />
-                </div>
-            </div>
-
-            <div class="toolbar">
-                <div class="toolbar-title">软件分类</div>
-                <div id="softwareCount" class="toolbar-count" aria-live="polite"></div>
-            </div>
-
-            <div id="softwareCategories" class="software-grid"></div>
-
-            <div id="emptyState" class="empty-state">
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="m20 20-4-4" />
-                </svg>
-                <div class="empty-state-title">没有找到相关软件</div>
-                <div class="empty-state-description">换一个关键词试试看</div>
-            </div>
-        </main>
+    <section class="card">
+      <div id="softwareCategories" class="cats"></div>
+    </section>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
@@ -94,6 +51,7 @@
     </div>
   </footer>
 
-        <script src="newbuild.js"></script>
-    </body>
+  <script src="newbuild.js"></script>
+</body>
+
 </html>

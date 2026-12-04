@@ -231,184 +231,41 @@ const softwareCategories = [
 
 /* ---------------- DOM ---------------- */
 const categoryContainer = document.getElementById("softwareCategories");
-const searchInput = document.getElementById("searchInput");
-const softwareCount = document.getElementById("softwareCount");
-const emptyState = document.getElementById("emptyState");
-
-/* ---------------- Category Icon ---------------- */
-const categoryIcons = {
-  待定: "待",
-    IM软件: "IM",
-    Office: "OF",
-    PDF查看编辑: "PDF",
-    翻译词典: "译",
-    截图: "截",
-    看图: "图",
-    浏览器: "网",
-    视频播放: "▶",
-    视频会议: "会",
-    输入法: "文",
-    思维导图: "思",
-    网盘: "盘",
-    文件检索: "搜",
-    文件压缩: "压",
-    安全: "安",
-    系统维护: "维",
-    驱动: "驱",
-    邮箱客户端: "邮",
-    协作文档: "协",
-    游戏: "游",
-    Windows系统下载: "系",
-    密码管理: "密",
-    笔记软件: "笔",
-    下载工具: "载",
-    远程控制: "远",
-    音乐播放: "乐",
-    格式转换: "换",
-    视频剪辑: "剪",
-    效率待办: "办",
-    图片处理: "片",
-    文档扫描: "扫",
-    其他: "…",
-};
-
-/* ---------------- Create Category ---------------- */
-function createCategory(category, visibleItems = category.items, index = 0) {
-    const section = document.createElement("section");
-    section.className = "category";
-    section.id = `cat-${index}`;
-    section.dataset.category = category.name;
-
-    const header = document.createElement("div");
-    header.className = "category-header";
-
-    const name = document.createElement("h2");
-    name.className = "category-name";
-
-    const icon = document.createElement("span");
-    icon.className = "category-icon";
-    icon.textContent = categoryIcons[category.name] || "•";
-
-    const title = document.createElement("span");
-    title.textContent = category.name;
-
-    name.appendChild(icon);
-    name.appendChild(title);
-
-    const count = document.createElement("span");
-    count.className = "category-count";
-    count.textContent = `${visibleItems.length}`;
-
-    header.appendChild(name);
-    header.appendChild(count);
-
-    const list = document.createElement("ul");
-    list.className = "software-list";
-
-    visibleItems.forEach(([softwareName, url]) => {
-        const item = document.createElement("li");
-        item.className = "software-item";
-
-        const link = document.createElement("a");
-        link.className = "software-link";
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = softwareName;
-
-        item.appendChild(link);
-        list.appendChild(item);
-    });
-
-    section.appendChild(header);
-    section.appendChild(list);
-
-    return section;
-}
 
 /* ---------------- Render ---------------- */
-function renderCategories(keyword = "") {
-    const query = keyword.trim().toLowerCase();
+function renderCategories() {
+  if (!categoryContainer) return;
 
-    categoryContainer.innerHTML = "";
+  const frag = document.createDocumentFragment();
 
-    let total = 0;
-    let visibleCategories = 0;
-    const navItems = [];
+  softwareCategories.forEach((category) => {
+    const section = document.createElement("section");
+    section.className = "cat";
 
-    softwareCategories.forEach((category) => {
-        const items = category.items.filter(([name]) => {
-            if (!query) return true;
-            return name.toLowerCase().includes(query) || category.name.toLowerCase().includes(query);
-        });
+    const title = document.createElement("h2");
+    title.textContent = category.name;
 
-        if (items.length === 0) return;
+    const list = document.createElement("ul");
 
-        visibleCategories++;
-        total += items.length;
+    category.items.forEach(([name, url]) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
 
-        const index = navItems.length;
-        navItems.push({ name: category.name, id: `cat-${index}` });
-        categoryContainer.appendChild(createCategory(category, items, index));
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = name;
+
+      item.appendChild(link);
+      list.appendChild(item);
     });
 
-    renderCategoryNav(navItems);
+    section.appendChild(title);
+    section.appendChild(list);
+    frag.appendChild(section);
+  });
 
-    if (query) {
-        softwareCount.textContent = `找到 ${total} 个软件`;
-    } else {
-        const totalSoftware = softwareCategories.reduce((sum, category) => sum + category.items.length, 0);
-        softwareCount.textContent = `${softwareCategories.length} 个分类 · ${totalSoftware} 个软件`;
-    }
-
-    emptyState.classList.toggle("show", visibleCategories === 0);
+  categoryContainer.replaceChildren(frag);
 }
 
-/* ---------------- Category Nav ---------------- */
-function renderCategoryNav(items) {
-    let nav = document.getElementById("categoryNav");
-
-    if (!nav) {
-        nav = document.createElement("nav");
-        nav.id = "categoryNav";
-        nav.className = "cat-nav";
-        nav.setAttribute("aria-label", "分类跳转");
-        categoryContainer.parentNode.insertBefore(nav, categoryContainer);
-    }
-
-    nav.hidden = items.length === 0;
-
-    nav.replaceChildren(
-        ...items.map(({ name, id }) => {
-            const chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "cat-chip";
-            chip.textContent = name;
-            chip.addEventListener("click", () => {
-                const target = document.getElementById(id);
-                if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-            });
-            return chip;
-        })
-    );
-}
-
-/* ---------------- Search ---------------- */
-let searchTimer = null;
-let isComposing = false;
-
-searchInput.addEventListener("compositionstart", () => { isComposing = true; });
-searchInput.addEventListener("compositionend", (event) => {
-  isComposing = false;
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => renderCategories(event.target.value), 120);
-});
-
-searchInput.addEventListener("input", (event) => {
-  if (isComposing) return;                    // 中文输入法合成期间不重建列表
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => renderCategories(event.target.value), 120);
-});
-
-/* ---------------- Initialize ---------------- */
 renderCategories();
