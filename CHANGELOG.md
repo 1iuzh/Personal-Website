@@ -1,5 +1,6 @@
 # 更新记录
 
+- 6.17.0 首页换香港维港夜景；姓名改用 Anton 粗黑体
 - 6.16.0 首页换银河夜空（公有领域）；姓名改用 Space Grotesk 500
 - 6.15.0 首页换深邃蓝调雾景；姓名改用 Cormorant Garamond 衬线体
 - 6.14.2 首页换成阿拉斯加座头鲸照片（四档尺寸重新生成）
@@ -67,5 +68,5 @@
 
 ## 素材授权
 
-- 首页照片：Santa Monica Mountains National Recreation Area（美国国家公园管理局），**公有领域**（Wikimedia Commons，银河与 Boney Mountain）
-- 标题字体：Space Grotesk，SIL Open Font License 1.1（13KB 拉丁子集，自托管）
+- 首页照片：Benh LIEU SONG，**CC BY-SA 4.0**（Wikimedia Commons，香港维多利亚港夜景）；裁切用于首页，衍生图同样以 CC BY-SA 4.0 提供
+- 标题字体：Anton，SIL Open Font License 1.1（18KB 拉丁子集，自托管）
