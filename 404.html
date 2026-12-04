@@ -4,70 +4,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="页面走丢了。可以回到首页，或者去网址导航、创意工坊看看。" />
-  <meta name="theme-color" content="#dfeee4" />
+  <meta name="description" content="页面走丢了。可以跑一段小恐龙，或者回到首页、网址导航、创意工坊。" />
+  <meta name="theme-color" content="#f4f6ff" />
   <meta name="robots" content="noindex" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="stylesheet" href="/assets/css/fonts.css" />
-  <link rel="stylesheet" href="/assets/css/soon.css" />
   <title>404 · 页面走丢了 - Liuzhangbin.com</title>
-
-  <style>
-    .code {
-      margin: 0 0 6px;
-      color: rgba(102, 143, 114, 0.28);
-      font-family: var(--font-mono, monospace);
-      font-size: clamp(72px, 16vw, 112px);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -4px;
-    }
-
-    .hint-list {
-      margin: 26px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/creative/tokens.css" />
+  <link rel="stylesheet" href="/creative/ui.css" />
+  <link rel="stylesheet" href="/assets/css/404.css" />
 </head>
 
 <body>
-  <div class="background" aria-hidden="true"></div>
-
-  <header class="soon-nav">
-    <a href="/" class="soon-brand">LIUZHANGBIN</a>
-  </header>
-
-  <main class="wrap">
-    <div class="panel">
+  <main class="page">
+    <section class="hero hero-404">
+      <span class="eyebrow">404 · NOT FOUND</span>
       <div class="code" aria-hidden="true">404</div>
-
-      <span class="eyebrow">NOT FOUND</span>
-
       <h1>这个页面走丢了</h1>
+      <p class="subtitle">链接可能已经过期，或者地址打错了一个字符。</p>
+    </section>
 
-      <p>
-        链接可能已经过期，或者地址打错了一个字符。
-        <br />
-        不妨从下面这些地方重新开始。
-      </p>
+    <section class="card game-card">
+      <div class="game-bar">
+        <h2>顺手跑一段</h2>
+        <div class="scores">
+          <div><span>得分</span><b id="dino-score">0</b></div>
+          <div><span>最高</span><b id="dino-best">0</b></div>
+        </div>
+      </div>
 
-      <a href="/" class="back">← 返回首页</a>
+      <div class="dino-stage">
+        <canvas id="dino" width="420" height="200" tabindex="0" aria-label="小恐龙跳跃游戏"></canvas>
+        <div class="dino-msg" id="dino-msg">
+          <b>按空格键开始</b>
+          <span>手机可直接点击画面</span>
+        </div>
+      </div>
 
-      <nav aria-label="常用入口">
-        <ul class="hint-list">
-          <li><a class="link-pill" href="/123/">网址导航</a></li>
-          <li><a class="link-pill" href="/creative/">创意工坊</a></li>
-          <li><a class="link-pill" href="/contact/">与我联系</a></li>
-        </ul>
-      </nav>
-    </div>
+      <p class="game-hint">空格 / ↑ 跳跃 · 手机点击画面</p>
+    </section>
+
+    <nav class="entries-404" aria-label="常用入口">
+      <a class="btn btn-primary" href="/">返回首页</a>
+      <a class="btn btn-secondary" href="/123/">网址导航</a>
+      <a class="btn btn-secondary" href="/creative/">创意工坊</a>
+      <a class="btn btn-secondary" href="/contact/">与我联系</a>
+    </nav>
   </main>
+
+  <script src="/assets/js/dino.js"></script>
 </body>
 
 </html>

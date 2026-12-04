@@ -358,6 +358,8 @@
   canvas.addEventListener('keydown', onKey);
 
   document.addEventListener('keydown', function (event) {
+    // 只在游戏进行中接管空格，避免影响页面滚动
+    if (state !== 'running') return;
     if (document.activeElement === canvas) return;
     var tag = (event.target && event.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;

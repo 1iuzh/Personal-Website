@@ -1,0 +1,138 @@
+/* ==========================================================================
+   404 · 页面走丢了
+   ========================================================================== */
+
+.hero-404 {
+  text-align: center;
+}
+
+.hero-404 .code {
+  font-family: var(--font-mono, monospace);
+  font-size: clamp(64px, 11vw, 104px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #4361ee 0%, #7c5cfc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0 0 6px;
+  user-select: none;
+}
+
+.hero-404 .subtitle {
+  white-space: nowrap;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- 游戏卡 ---------- */
+.game-card {
+  padding: 1.15rem 1.15rem 1rem;
+}
+
+.game-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.game-bar h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.scores {
+  display: flex;
+  gap: 1.3rem;
+  text-align: right;
+}
+
+.scores span {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.scores b {
+  font-family: var(--font-mono, monospace);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.dino-stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.dino-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 200;
+  outline: none;
+}
+
+.dino-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.42);
+  text-align: center;
+  pointer-events: none;
+}
+
+.dino-msg b {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.dino-msg span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.dino-msg[hidden] {
+  display: none;
+}
+
+.game-hint {
+  margin-top: 0.7rem;
+  text-align: center;
+  font-size: 0.74rem;
+  color: var(--faint);
+}
+
+/* ---------- 入口 ---------- */
+.entries-404 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 760px) {
+  .hero-404 .subtitle {
+    white-space: normal;
+    max-width: 30ch;
+  }
+
+  .game-card {
+    padding: 1rem 0.9rem 0.9rem;
+  }
+
+  .scores {
+    gap: 1rem;
+  }
+}
