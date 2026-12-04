@@ -88,7 +88,8 @@ select:focus {
     background-color: var(--panel);
 }
 input::placeholder {
-    color: var(--text-muted);
+    /* 比正文浅一档，明确「这是提示，不是我填的内容」 */
+    color: #b3b9c7;
     opacity: 1;
 }
 .input-hint {

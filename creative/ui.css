@@ -428,6 +428,8 @@ textarea:focus {
 #password .pw-block {
   display: inline-block;
   text-align: left;
+  /* 行盒居中后墨迹偏下约 0.1em，向上补偿让视觉居中 */
+  transform: translateY(-0.105em);
 }
 
 
