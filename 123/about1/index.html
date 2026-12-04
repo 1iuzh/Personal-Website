@@ -27,7 +27,25 @@
 
   <style>
     /* ---------- 正文 ---------- */
-    .about-body { padding: 2rem 2.2rem; }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* 卡片在页脚之上的剩余空间里上下居中；内容超高时自动回落，不裁切顶部 */
+    .about-page {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-body {
+      width: 100%;
+      margin-top: auto;
+      margin-bottom: auto;
+      padding: 2rem 2.2rem;
+    }
 
     .about-body p {
       margin: 0 0 1.1rem;
@@ -46,6 +64,7 @@
     .about-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.7rem;
       margin-top: 1.8rem;
       padding-top: 1.5rem;
@@ -61,11 +80,7 @@
 </head>
 
 <body>
-  <main class="page">
-    <section class="hero">
-      <span class="eyebrow">About · 123</span>
-      <h1>关于网址导航项目</h1>
-    </section>
+  <main class="page about-page">
 
     <section class="card about-body">
       <p>本项目源于多年前整理Chrome书签时的一次突发奇想。</p>
