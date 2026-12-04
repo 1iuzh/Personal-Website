@@ -1,4 +1,9 @@
+/* 与全站一致：根字号 18px，页脚等共用组件的 rem 才不会被缩小 */
+html { font-size: 18px; }
+
 :root {
+    --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    --mono: "Noto Sans Mono", ui-monospace, "SF Mono", Consolas, monospace;
     --font-sans:
         "Segoe UI", "PingFang SC", "Hiragino Sans GB",
         "Microsoft YaHei", "Noto Sans CJK SC",
