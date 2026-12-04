@@ -420,62 +420,41 @@ function measurePasswordChar() {
   return { advance, spacing };
 }
 
-// 按可用宽度把密码均分成若干行；实在放不下时轻微缩小字号，保证每行字符数一致
+// 按可用宽度切行：每行最多 14 个字符，行与行左对齐，整块在框内居中
+const MAX_PER_LINE = 14;
+
 function layoutPassword(spans) {
   if (!spans || !spans.length) {
     passwordOutputDiv.replaceChildren();
     return;
   }
 
-  // 先清掉上一次的内联字号，读回 CSS 定义的基准字号
-  passwordOutputDiv.style.fontSize = "";
-
-  const cs = getComputedStyle(passwordOutputDiv);
-  const baseSize = parseFloat(cs.fontSize) || 90;
   const { advance, spacing } = measurePasswordChar();
+  const cs = getComputedStyle(passwordOutputDiv);
   const paddingLeft = parseFloat(cs.paddingLeft) || 0;
   const paddingRight = parseFloat(cs.paddingRight) || 0;
-  const avail = passwordOutputDiv.clientWidth - paddingLeft - paddingRight;
+  const borderLeft = parseFloat(cs.borderLeftWidth) || 0;
+  const borderRight = parseFloat(cs.borderRightWidth) || 0;
+  const avail = passwordOutputDiv.clientWidth - paddingLeft - paddingRight
+    - borderLeft - borderRight;
 
-  // 注意：CSS 的 letter-spacing 会在最后一个字符后面也加一份间距，
-  // 所以整行宽度 = 字符数 × (字符宽 + 字距)；留 2px 余量避免挤到折行。
-  const ratio = (advance + spacing) / baseSize;   // 每个字符占的字号比例（≈0.7）
-  const usable = Math.max(avail - 2, 50);
-  const maxPerLine = Math.max(1, Math.floor(usable / (ratio * baseSize)));
+  // CSS 的 letter-spacing 会在最后一个字符后面也加一份间距，按整格计算
+  const perChar = Math.max(advance + spacing, 1);
+  const fit = Math.max(1, Math.floor(avail / perChar));
+  const perLine = Math.min(MAX_PER_LINE, fit);
 
-  let lineCount = Math.ceil(spans.length / maxPerLine);
-  let size = baseSize;
+  const block = document.createElement("span");
+  block.className = "pw-block";
 
-  // 少一行能更均衡时，只要字号缩小不超过 20% 就采用
-  while (lineCount > 1) {
-    const perLine = Math.ceil(spans.length / (lineCount - 1));
-    const candidate = usable / (perLine * ratio);
-    if (candidate >= baseSize * 0.8) {
-      lineCount -= 1;
-      size = Math.min(baseSize, candidate);
-    } else {
-      break;
-    }
-  }
-
-  passwordOutputDiv.style.fontSize = size < baseSize ? size.toFixed(2) + "px" : "";
-
-  // 均分：余数分给前几行，行与行最多差一个字符
-  const base = Math.floor(spans.length / lineCount);
-  const rem = spans.length % lineCount;
-
-  const frag = document.createDocumentFragment();
-  let cursor = 0;
-  for (let i = 0; i < lineCount; i++) {
-    const count = base + (i < rem ? 1 : 0);
+  for (let i = 0; i < spans.length; i += perLine) {
     const line = document.createElement("span");
     line.className = "pw-line";
-    line.append(...spans.slice(cursor, cursor + count));
-    cursor += count;
-    frag.appendChild(line);
+    line.append(...spans.slice(i, i + perLine));
+    block.appendChild(line);
   }
 
-  passwordOutputDiv.replaceChildren(frag);
+  passwordOutputDiv.style.fontSize = "";
+  passwordOutputDiv.replaceChildren(block);
 }
 
 // 窗口缩放 / 字体加载完成后重新排版

@@ -407,7 +407,7 @@ textarea:focus {
 #password {
   display: block;
   margin: 0 0 1.25rem;
-  padding: 1.4rem 1.6rem;
+  padding: 1.4rem 0.75rem;
   min-height: 8rem;
   font-family: var(--mono);
   font-size: 5rem;
@@ -415,10 +415,23 @@ textarea:focus {
   line-height: 1.15;
   letter-spacing: 0.1em;
   text-align: center;
-  background: var(--panel-soft);
+  background-color: #fbfcff;
+  background-image:
+    linear-gradient(to right, rgba(67, 97, 238, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(67, 97, 238, 0.075) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  background-position: -1px -1px;
   border: 1px solid var(--line);
   border-radius: 1.1rem;
 }
+
+#password .pw-block {
+  display: inline-block;
+  text-align: left;
+}
+
+#password .pw-line { display: block; }
+
 
 #password .pw-line { display: block; }
 
