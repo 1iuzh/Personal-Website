@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCategories(navData);
     renderFooterStats(navData);
     renderHeaderNav(navData);
+  setupHeaderNavOverflow();
     bindSearchToggle();
     bindSearchTabs();
     bindSearchInput();
@@ -56,20 +57,50 @@ function createLinkBlock(link) {
     anchor.href = link.url;
     anchor.target = '_blank';
     anchor.rel = 'noopener noreferrer';
-    anchor.textContent = link.name;
+
+    // 名字必须包在元素里，否则 flex 容器里的裸文本无法触发 text-overflow: ellipsis
+    const name = document.createElement('span');
+    name.className = 'link-name';
+    name.textContent = link.name;
+    anchor.appendChild(name);
 
     if (link.icon) {
         const icon = document.createElement('img');
         icon.src = link.icon;
-        icon.alt = `${link.name}图标`;
+        icon.alt = '';
         icon.loading = 'lazy';
         icon.referrerPolicy = 'no-referrer';
-        icon.onerror = () => { icon.style.display = 'none'; };
+        // 图标来自第三方接口，失败时用首字母兜底，避免留白
+        icon.onerror = () => {
+            const fallback = document.createElement('span');
+            fallback.className = 'link-fallback';
+            fallback.textContent = link.name.trim().charAt(0);
+            icon.replaceWith(fallback);
+        };
         anchor.prepend(icon);
     }
 
     linkBlock.appendChild(anchor);
     return linkBlock;
+}
+
+function setupHeaderNavOverflow() {
+    const nav = document.getElementById('header-nav');
+    if (!nav) return;
+
+    const sync = () => {
+        nav.classList.toggle('is-scrollable', nav.scrollWidth > nav.clientWidth + 2);
+    };
+
+    sync();
+    window.addEventListener('resize', sync, { passive: true });
+
+    // 点击分类时把当前项滚进可视区，避免点了却在屏幕外
+    nav.addEventListener('click', (event) => {
+        const link = event.target.closest('.header-nav-link');
+        if (!link) return;
+        link.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    });
 }
 
 function renderFooterStats(navData) {

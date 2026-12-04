@@ -110,6 +110,12 @@ header {
 
 .header-nav::-webkit-scrollbar { display: none; }
 
+/* 只在真正溢出时加渐隐，避免没溢出也变灰 */
+.header-nav.is-scrollable {
+    mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
 .header-nav-inner {
     height: 100%;
     display: flex;
@@ -138,16 +144,21 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
+    gap: 6px;
     height: 32px;
-    padding: 0;
-    background: transparent;
+    padding: 0 12px;
+    background: rgba(37, 99, 235, 0.08);
     border: none;
-    border-radius: 50%;
-    color: var(--color-text-secondary);
+    border-radius: 980px;
+    color: var(--color-primary);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
     cursor: pointer;
     transition: color 0.15s ease, background-color 0.15s ease;
 }
+
+.search-toggle-label { white-space: nowrap; }
 
 .search-toggle:hover,
 .search-toggle[aria-expanded="true"] {
@@ -376,6 +387,29 @@ main {
 }
 
 .link-block:hover a { color: var(--color-primary); }
+
+.link-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 图标加载失败时的首字母兜底 */
+.link-fallback {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    margin-right: 9px;
+    border-radius: 4px;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
 
 .link-block img {
     flex: 0 0 auto;
