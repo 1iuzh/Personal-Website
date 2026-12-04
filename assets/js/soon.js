@@ -71,7 +71,7 @@
 
   var page = PAGES[key];
 
-  document.title = page.title + ' · 建设中 - Liuzhangbin';
+  document.title = page.title + ' · 建设中 - Liuzhangbin.com';
 
   var metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', page.description);

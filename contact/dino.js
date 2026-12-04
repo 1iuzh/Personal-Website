@@ -60,7 +60,8 @@
     nextSpawn = 1.2;
     groundOffset = 0;
     if (scoreEl) scoreEl.textContent = '0';
-    showMsg('点击画面开始', '跳过仙人掌，跑得越远分越高');
+    setButtonLabel('开始游戏');
+    showMsg('按空格键开始', '手机可直接点击画面');
     draw();
   }
 
@@ -82,9 +83,14 @@
     if (msg) msg.hidden = true;
   }
 
+  function setButtonLabel(text) {
+    if (restartBtn) restartBtn.textContent = text;
+  }
+
   function jump() {
     if (state === 'ready') {
       state = 'running';
+      setButtonLabel('重新开始');
       hideMsg();
       dino.vy = -600;
       dino.jumping = true;
@@ -180,13 +186,14 @@
 
   function gameOver() {
     state = 'over';
+    setButtonLabel('重新开始');
     cancelAnimationFrame(rafId);
     if (score > best) {
       best = Math.floor(score);
       if (bestEl) bestEl.textContent = String(best);
       try { localStorage.setItem('dino-best', String(best)); } catch (e) { /* 忽略 */ }
     }
-    showMsg('撞到仙人掌了 · 得分 ' + Math.floor(score), '点击再来一次');
+    showMsg('撞到仙人掌了 · 得分 ' + Math.floor(score), '按空格键或点击画面再来一次');
     draw();
   }
 

@@ -6,16 +6,16 @@
   <meta name="description" content="如果你有任何想法、建议或纠错信息，欢迎通过邮箱与我联系。" />
   <link rel="canonical" href="https://liuzhangbin.com/contact/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="与我联系 · Liuzhangbin.com" />
+  <meta property="og:title" content="与我联系 - Liuzhangbin.com" />
   <meta property="og:description" content="如果你有任何想法、建议或纠错信息，欢迎通过邮箱与我联系。" />
   <meta property="og:url" content="https://liuzhangbin.com/contact/" />
   <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="与我联系 · Liuzhangbin.com" />
+  <meta name="twitter:title" content="与我联系 - Liuzhangbin.com" />
   <meta name="twitter:description" content="如果你有任何想法、建议或纠错信息，欢迎通过邮箱与我联系。" />
   <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
 
-  <title>与我联系 · Liuzhangbin.com</title>
+  <title>与我联系 - Liuzhangbin.com</title>
 
   <link rel="icon" href="/creative/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
@@ -141,7 +141,7 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 420 / 180;
+      aspect-ratio: 420 / 200;
       outline: none;
       touch-action: manipulation;
     }
@@ -180,6 +180,7 @@
     .game-hint { font-size: 0.74rem; color: var(--faint); }
 
     @media (max-width: 760px) {
+      .game-card { padding: 1.1rem 0.9rem 1.1rem; }
       .contact-card { padding: 1.4rem 1.2rem; }
       .email-row { gap: 0.9rem; }
       .email-link { flex-basis: 100%; font-size: 1.15rem; }
@@ -234,18 +235,18 @@
       </div>
 
       <div class="dino-stage">
-        <canvas id="dino" width="420" height="180" tabindex="0"
+        <canvas id="dino" width="420" height="200" tabindex="0"
                 aria-label="恐龙跳障碍游戏，按空格或点击跳跃"></canvas>
         <div class="dino-msg" id="dino-msg">
-          <b>点击画面开始</b>
-          <span>跳过仙人掌，跑得越远分越高</span>
+          <b>按空格键开始</b>
+          <span>手机可直接点击画面</span>
         </div>
       </div>
 
       <div class="game-foot">
         <div class="game-actions">
           <button type="button" class="btn btn-primary" id="dino-restart">重新开始</button>
-          <span class="game-hint">点击画面跳跃 · 桌面按空格或 ↑</span>
+          <span class="game-hint">空格 / ↑ 跳跃 · 手机点击画面</span>
         </div>
       </div>
     </section>
