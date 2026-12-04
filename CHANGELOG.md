@@ -1,5 +1,6 @@
 # 更新记录
 
+- 6.18.1 姓名改用 Fraunces 600（复古衬线）
 - 6.18.0 首页换日落海滩插画；姓名改用 Playfair Display，文字改深色
 - 6.17.0 首页换香港维港夜景；姓名改用 Anton 粗黑体
 - 6.16.0 首页换银河夜空（公有领域）；姓名改用 Space Grotesk 500
@@ -70,4 +71,4 @@
 ## 素材授权
 
 - 首页插画：由站点作者提供（日落海滩，扁平矢量风格）
-- 标题字体：Playfair Display，SIL Open Font License 1.1（22.5KB 拉丁子集，自托管）
+- 标题字体：Fraunces，SIL Open Font License 1.1（17.7KB 拉丁子集，自托管）
