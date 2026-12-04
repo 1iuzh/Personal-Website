@@ -45,5 +45,5 @@
 
   /* 字体 */
   --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --mono: "Noto Sans Mono", ui-monospace, "SF Mono", Consolas, monospace;
 }

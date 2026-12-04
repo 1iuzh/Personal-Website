@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  --font-mono: ui-monospace, "Consolas", "JetBrains Mono", "Cascadia Mono", monospace;
+  --font-mono: "Noto Sans Mono", ui-monospace, "Consolas", "Cascadia Mono", monospace;
 
   --text: #2d3d34;
   --text-soft: #6c7972;

@@ -337,10 +337,30 @@ textarea:focus {
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-button);
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease,
+    filter 0.12s ease;
 }
 
 .btn:hover { transform: translateY(-1px); }
+
+.btn:active {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: 0 1px 4px -2px rgba(67, 97, 238, 0.5),
+    inset 0 3px 8px rgba(23, 28, 60, 0.22);
+  filter: brightness(0.93);
+  transition-duration: 0.06s;
+}
+
+.btn.ghost:active,
+.btn-copy:active,
+.btn-secondary:active,
+.btn-utility:active {
+  background: var(--accent-soft);
+  box-shadow: inset 0 2px 6px rgba(23, 28, 60, 0.12);
+  filter: none;
+}
 .btn svg { width: 16.88px; height: 16.88px; }
 
 .btn-primary,
@@ -465,6 +485,15 @@ textarea:focus {
     font-size: clamp(1.75rem, 8.5vw, 5rem);
     letter-spacing: 0.06em;
     min-height: 7rem;
+  }
+
+  /* 按钮：手机上加大纵向高度，便于点按 */
+  .buttons { gap: 0.7rem; }
+  .buttons .btn {
+    flex: 0 0 auto;      /* 页面样式里的 flex:1 在纵向布局下会吃掉 height */
+    height: 3.4rem;
+    font-size: 1.05rem;
+    border-radius: var(--radius-pill);
   }
 
   /* 行内输入组：窄屏改成「输入框一行，单位与按钮一行」 */

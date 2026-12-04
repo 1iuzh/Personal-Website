@@ -43,7 +43,7 @@ python -m http.server 8000
 
 ## 约定
 
-- **字体**：全部自托管 `assets/fonts/*.woff2`（M PLUS Rounded 1c、JetBrains Mono 的拉丁子集）。中文由系统中文字体兜底。不要再引入 Google Fonts——国内访问不到，会整站回退字体并拖慢首屏。
+- **字体**：全部自托管 `assets/fonts/*.woff2`（M PLUS Rounded 1c 400/500/700、Noto Sans Mono 可变字重 100–900，均为拉丁子集）。中文由系统中文字体兜底。不要再引入 Google Fonts——国内访问不到，会整站回退字体并拖慢首屏。
 - **占位页**：`more / now / posts / projects / wiki / To-Do` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
