@@ -1,5 +1,6 @@
 # 更新记录
 
+- 6.16.0 首页换银河夜空（公有领域）；姓名改用 Space Grotesk 500
 - 6.15.0 首页换深邃蓝调雾景；姓名改用 Cormorant Garamond 衬线体
 - 6.14.2 首页换成阿拉斯加座头鲸照片（四档尺寸重新生成）
 - 6.14.1 首页去掉头像、页脚与版本展示；姓名改为 Liuzhangbin，常规字重；更换风景图；清理 M PLUS 字体
@@ -66,5 +67,5 @@
 
 ## 素材授权
 
-- 首页照片：Sergei Gussev，CC BY 2.0（Wikimedia Commons，蓝调时刻的米尼奥河与雾）
-- 标题字体：Cormorant Garamond，SIL Open Font License 1.1（自托管拉丁子集）
+- 首页照片：Santa Monica Mountains National Recreation Area（美国国家公园管理局），**公有领域**（Wikimedia Commons，银河与 Boney Mountain）
+- 标题字体：Space Grotesk，SIL Open Font License 1.1（13KB 拉丁子集，自托管）
