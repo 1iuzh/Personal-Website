@@ -33,7 +33,7 @@
   var legTimer = 0;
   var legFrame = 0;
 
-  var dino = { x: 62, y: 0, w: 48, h: 50, vy: 0, jumping: false };
+  var dino = { x: 62, y: 0, w: 52, h: 40, vy: 0, jumping: false };
   var obstacles = [];
   var clouds = [];
   var nextSpawn = 0;
@@ -310,7 +310,7 @@
     clouds.forEach(drawCloud);
 
     // 地平线与碎石
-    ctx.fillStyle = CACTUS;
+    ctx.fillStyle = GROUND_LINE;
     ctx.fillRect(0, GROUND, W, 2);
 
     ctx.fillStyle = GROUND_DASH;
