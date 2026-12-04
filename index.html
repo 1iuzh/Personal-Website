@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="个人空间，记录工具、创意、技术与生活。" />
-  <meta name="theme-color" content="#dfeee4" />
+  <meta name="theme-color" content="#1a1d24" />
   <link rel="canonical" href="https://liuzhangbin.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liuzhangbin" />
@@ -21,6 +21,9 @@
   <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="/assets/img/home/hero-480.webp 480w, /assets/img/home/hero-800.webp 800w, /assets/img/home/hero-1200.webp 1200w, /assets/img/home/hero-1600.webp 1600w"
+        imagesizes="100vw" />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
   <link rel="stylesheet" href="style.css" />
 
@@ -28,89 +31,47 @@
 </head>
 
 <body>
-  <div class="background" aria-hidden="true"></div>
-
   <main class="page">
-    <nav class="navbar" aria-label="主导航">
-      <a href="/" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        LIUZHANGBIN
-      </a>
-
-      <div class="nav-links">
-        <a href="/123/">网址导航</a>
-        <a href="/creative/">创意工坊</a>
-        <a href="/contact/">与我联系</a>
+    <section class="hero-photo">
+      <div class="hero-photo__media">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/assets/img/home/hero-480.webp 480w,
+                    /assets/img/home/hero-800.webp 800w,
+                    /assets/img/home/hero-1200.webp 1200w,
+                    /assets/img/home/hero-1600.webp 1600w"
+            sizes="100vw" />
+          <img
+            src="/assets/img/home/hero-1200.jpg"
+            srcset="/assets/img/home/hero-480.jpg 480w,
+                    /assets/img/home/hero-800.jpg 800w,
+                    /assets/img/home/hero-1200.jpg 1200w,
+                    /assets/img/home/hero-1600.jpg 1600w"
+            sizes="100vw"
+            alt="约克郡谷地的乡间公路，穿过起伏的草甸"
+            width="1600" height="900"
+            fetchpriority="high"
+            decoding="async" />
+        </picture>
       </div>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </nav>
-
-    <div class="mobile-nav" id="mobileNav">
-      <a href="/123/">网址导航</a>
-      <a href="/creative/">创意工坊</a>
-      <a href="/contact/">与我联系</a>
-    </div>
-
-    <section class="hero">
-      <div class="hero-text">
-        <span class="eyebrow">PERSONAL SPACE · 2026</span>
-
-        <h1>Thoughts & Things</h1>
-
-        <p class="hero-description">
-          喜欢电脑、网络、工具和各种折腾。
-          <br />
-          在这里记录一些想法，也收藏一些有趣的东西。
-        </p>
+      <div class="hero-photo__top">
+        <a class="hero-brand" href="/">LIUZHANGBIN</a>
+        <picture>
+          <source srcset="/assets/img/0.webp" type="image/webp" />
+          <img class="hero-avatar" src="/assets/img/0.png" alt="刘章斌的头像" width="56" height="56" decoding="async" />
+        </picture>
       </div>
 
-      <div class="avatar-wrapper">
-        <div class="avatar-ring">
-          <picture>
-            <source srcset="/assets/img/0.webp" type="image/webp" />
-            <img src="/assets/img/0.png" alt="Liuzhangbin 的头像" class="avatar" width="340" height="340"
-              decoding="async" />
-          </picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <div>
-          <h2 class="section-title">Explore</h2>
-          <p class="section-subtitle">从这里开始探索</p>
-        </div>
-
-        <span class="section-number">03 LINKS</span>
-      </div>
-
-      <div class="cards">
-        <a href="/123/" class="card">
-          <div class="card-icon">↗</div>
-          <h2>网址导航</h2>
-          <p>常用网站、工具与网络资源，一个页面快速找到。</p>
-          <div class="card-arrow">Enter Navigation →</div>
-        </a>
-
-        <a href="/creative/" class="card featured">
-          <div class="card-icon">✦</div>
-          <h2>创意工坊</h2>
-          <p>自己制作的一些小工具，以及功能实现与解决方案记录。</p>
-          <div class="card-arrow">Enter Creative Lab →</div>
-        </a>
-
-        <a href="/more/" class="card">
-          <div class="card-icon">◌</div>
-          <h2>更多</h2>
-          <p>更多想法，还有一些正在慢慢形成的东西。</p>
-          <div class="card-arrow">Explore More →</div>
-        </a>
+      <div class="hero-photo__body">
+        <h1 class="hero-title">刘章斌</h1>
+        <p class="hero-desc">喜欢电脑、网络与各种折腾。<br />这里放自己做的工具，和一点随手记录。</p>
+        <nav class="hero-links" aria-label="主要入口">
+          <a href="/123/">网址导航</a>
+          <a href="/creative/">创意工坊</a>
+          <a href="/contact/">与我联系</a>
+        </nav>
       </div>
     </section>
 
@@ -120,16 +81,17 @@
       <div class="footer-right">
         <span class="footer-tagline">Made with curiosity.</span>
 
-        <span class="version-wrap" tabindex="0" aria-label="版本 6.13.8，查看更新记录">
+        <span class="version-wrap" tabindex="0" aria-label="版本 6.14.0，查看更新记录">
           <span class="version-badge">
-            <span class="vb-label">version</span><span class="vb-value">6.13.8</span>
+            <span class="vb-label">version</span><span class="vb-value">6.14.0</span>
           </span>
 
           <span class="version-history" id="version-history-panel">
             <span class="version-history-title">更新记录</span>
 
             <ul>
-              <li><b>6.13.8</b> 关于网址导航页：去掉顶部标题，内容整体上下居中，按钮居中</li>
+              <li><b>6.14.0</b> 首页改版：全幅风景照 + 大字标题；移除三卡片与旧导航</li>
+                <li><b>6.13.8</b> 关于网址导航页：去掉顶部标题，内容整体上下居中，按钮居中</li>
               <li><b>6.13.7</b> 收录统计行与页脚间距收到 10px</li>
               <li><b>6.13.6</b> 收录统计行与页脚之间留出间距</li>
               <li><b>6.13.5</b> 收录统计行收敛：13px、灰度、链接回归文字</li>
@@ -191,8 +153,6 @@
       </div>
     </footer>
   </main>
-
-  <script src="script.js"></script>
 </body>
 
 </html>
