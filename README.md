@@ -15,7 +15,7 @@ python -m http.server 8000
 
 ```
 .
-├─ index.html                 首页（首屏整屏轮播）
+├─ index.html                 首页（首屏整屏轮播 + 四个入口）
 ├─ 404.html                   404 页（GitHub Pages 自动使用）
 ├─ style.css                  首页样式
 ├─ 123/                       网址导航（data.js 驱动，24 分类 / 188 条链接）
@@ -55,6 +55,8 @@ python -m http.server 8000
 - **占位页**：`more / now / posts` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
+- **首页入口**：首屏底部四个链接——网址导航 `/123/`、创意工坊 `/creative/`、更多 `/more/`、与我联系 `/contact/`。新增入口加在 `.hero-links` 里即可，样式由 `style.css` 统一控制。
+- **首页文案**：标题 `Liu Zhangbin`、说明为两句英文 + 一句中文，写在 `index.html` 的 `.hero-photo__body` 里；改文案后注意三行在窄屏（≤760px）不要折行。
 - **绝对路径**：站内链接统一以 `/` 开头（自定义域名部署在根目录）。
 
 ## 自检
