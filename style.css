@@ -150,11 +150,26 @@ body {
 }
 
 @media (max-width: 700px) {
-    /* 手机上底部被链接占满，徽标挪到右上角 */
+    /* 手机：徽标缩小并挪到左下角，正文底部留出位置避免压到链接 */
+    .hero-photo__body {
+        padding-bottom: 62px;
+    }
+
     .hero-badge {
-        top: clamp(16px, 3vh, 28px);
-        right: 16px;
-        bottom: auto;
+        top: auto;
+        right: auto;
+        left: clamp(20px, 4vw, 56px);
+        bottom: 16px;
+        font-size: 10.5px;
+        letter-spacing: 0.03em;
+    }
+
+    .hero-badge .k {
+        padding: 4px 8px;
+    }
+
+    .hero-badge .v {
+        padding: 4px 9px;
     }
 }
 
