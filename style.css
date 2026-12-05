@@ -61,6 +61,33 @@ body {
     z-index: 0;
 }
 
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+}
+
+.hero-slide picture,
+.hero-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slide img {
+    object-fit: cover;
+}
+
+/* 关掉动画时直接显示第一张 */
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide { transition: none; }
+}
+
 .hero-photo__media picture,
 .hero-photo__media img {
     display: block;
@@ -81,9 +108,9 @@ body {
     pointer-events: none;
     background: linear-gradient(
         0deg,
-        rgba(255, 248, 236, 0.68) 0%,
-        rgba(255, 248, 236, 0.42) 26%,
-        rgba(255, 248, 236, 0) 54%
+        rgba(255, 248, 236, 0.58) 0%,
+        rgba(255, 248, 236, 0.34) 26%,
+        rgba(255, 248, 236, 0) 52%
     );
 }
 
@@ -95,6 +122,8 @@ body {
     bottom: 0;
     padding: 0 clamp(20px, 4vw, 56px) clamp(36px, 6vh, 64px);
     color: #24160e;
+    /* 亮底照片上给深色文字加一圈暖白光晕，比一味加白雾更保画面 */
+    text-shadow: 0 1px 18px rgba(255, 250, 240, 0.9), 0 0 42px rgba(255, 250, 240, 0.6);
 }
 
 .hero-title {
