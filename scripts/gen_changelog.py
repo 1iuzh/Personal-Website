@@ -56,6 +56,11 @@ PAGE = """<!doctype html>
 {groups}
     </div>
 
+    <p class="log-note">
+      4.x 之前的记录是手写的，散在各处笔记里，后来大多丢失了。
+      现在改成 AI 辅助编码，迭代更快、结构更规整，这份日志直接从 CHANGELOG 自动生成，不用再手抄。
+    </p>
+
     <a class="back" href="/">← 返回首页</a>
   </main>
 </body>

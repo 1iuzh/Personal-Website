@@ -135,6 +135,8 @@ body {
     padding: 6px 13px;
     background: rgba(255, 250, 240, 0.94);
     color: #24160e;
+    font-family: "Noto Sans Mono", ui-monospace, "SFMono-Regular", monospace;
+    font-variant-numeric: tabular-nums;
 }
 
 .hero-badge:hover {
