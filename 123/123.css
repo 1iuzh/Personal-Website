@@ -452,8 +452,8 @@ main {
     right: 24px;
     bottom: 24px;
     z-index: 999;
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -490,60 +490,62 @@ main {
     outline-offset: 3px;
 }
 
-/* ---------- 奶牛猫 ---------- */
+/* ---------- 奶牛猫（像素） ---------- */
 .back-to-top .cat {
-    width: 44px;
-    height: 44px;
-    overflow: visible;
-    animation: cat-breathe 4s ease-in-out infinite;
+    width: 64px;
+    height: 61px;
+    display: block;
+    shape-rendering: crispEdges;
+    animation: cat-bob 3.6s steps(2, end) infinite;
 }
 
-/* 尾巴：以根部为轴轻摆 */
-.back-to-top .cat-tail {
-    transform-origin: 47px 44px;
-    animation: cat-tail 2.8s ease-in-out infinite;
+/* 尾巴两帧交替 */
+.back-to-top .tail-a { animation: cat-tail-a 1.6s steps(1, end) infinite; }
+.back-to-top .tail-b { animation: cat-tail-b 1.6s steps(1, end) infinite; }
+
+/* 眨眼 */
+.back-to-top .cat-eyes { animation: cat-blink 4.4s steps(1, end) infinite; }
+
+/* 点击整只跳一下 */
+.back-to-top.is-jumping .cat { animation: cat-jump 0.45s steps(6, end); }
+
+@keyframes cat-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-1px); }
 }
 
-/* 眨眼：每 4 秒快速闭眼一次 */
-.back-to-top .cat-eyes {
-    transform-origin: 32px 31.5px;
-    animation: cat-blink 4.2s steps(1, end) infinite;
+@keyframes cat-tail-a {
+    0%, 49%   { opacity: 1; }
+    50%, 100% { opacity: 0; }
 }
 
-/* 点击时整只猫跳一下 */
-.back-to-top.is-jumping .cat {
-    animation: cat-jump 0.45s cubic-bezier(0.3, 0.7, 0.4, 1);
-}
-
-@keyframes cat-breathe {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50%      { transform: translateY(-1.5px) rotate(-1deg); }
-}
-
-@keyframes cat-tail {
-    0%, 100% { transform: rotate(-6deg); }
-    50%      { transform: rotate(10deg); }
+@keyframes cat-tail-b {
+    0%, 49%   { opacity: 0; }
+    50%, 100% { opacity: 1; }
 }
 
 @keyframes cat-blink {
-    0%, 92%, 100% { transform: scaleY(1); }
-    94%, 97%      { transform: scaleY(0.12); }
+    0%, 92%, 100% { opacity: 1; }
+    94%, 97%      { opacity: 0; }
 }
 
 @keyframes cat-jump {
-    0%   { transform: translateY(0) scaleY(1); }
-    35%  { transform: translateY(-8px) scaleY(1.04); }
-    70%  { transform: translateY(0) scaleY(0.94); }
-    100% { transform: translateY(0) scaleY(1); }
+    0%   { transform: translateY(0); }
+    35%  { transform: translateY(-9px); }
+    70%  { transform: translateY(0); }
+    100% { transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .back-to-top .cat,
-    .back-to-top .cat-tail,
+    .back-to-top .tail-a,
+    .back-to-top .tail-b,
     .back-to-top .cat-eyes,
     .back-to-top.is-jumping .cat {
         animation: none;
     }
+
+    .back-to-top .tail-b { opacity: 0; }
 }
 
 
@@ -646,11 +648,11 @@ a:focus-visible, button:focus-visible {
     .back-to-top {
         right: 14px;
         bottom: 14px;
-        width: 52px;
-        height: 52px;
+        width: 64px;
+        height: 64px;
     }
 
-    .back-to-top .cat { width: 40px; height: 40px; }
+    .back-to-top .cat { width: 56px; height: 54px; }
 
     footer { margin-top: 36px; padding: 20px var(--page-padding); }
 

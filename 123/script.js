@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bindSearchTabs();
     bindSearchInput();
     bindUptimeCounter();
+    buildPixelCat();
     bindBackToTop();
 });
 
@@ -134,12 +135,31 @@ function bindSearchToggle() {
     const panel = document.getElementById('search-panel');
     if (!toggleBtn || !panel) return;
 
+    // 面板"收起"是高度收缩，hidden 仍为 false，所以按视觉状态判断
+    const isVisuallyOpen = () => {
+        if (panel.hidden) return false;
+        const raw = getComputedStyle(document.documentElement).getPropertyValue('--search-collapse');
+        return (parseFloat(raw) || 0) < 0.5;
+    };
+
     toggleBtn.addEventListener('click', () => {
-        if (panel.hidden) {
-            openSearchPanel();
-        } else {
+        if (isVisuallyOpen()) {
+            manualSearchOpen = false;
             closeSearchPanel();
+            return;
         }
+
+        // 滚动到页面下方时点开：先完整显示并聚焦，下一次滚动再交给滚动逻辑
+        manualSearchOpen = true;
+        manualOpenScrollY = window.scrollY || window.pageYOffset || 0;
+        panel.hidden = false;
+        panel.classList.remove('is-collapsed');
+        document.documentElement.style.setProperty('--search-collapse', '0');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        document.documentElement.style.setProperty('--panel-h', panel.scrollHeight + 'px');
+
+        const input = document.getElementById('site-search');
+        if (input) input.focus({ preventScroll: true });
     });
 
     if (closeBtn) {
@@ -162,6 +182,90 @@ function bindSearchToggle() {
     });
 }
 
+/* 手动点开的搜索面板：显示出来，但下一次滚动（超过 24px）仍按位置收起 */
+let manualSearchOpen = false;
+let manualOpenScrollY = 0;
+
+/* ---------- 像素奶牛猫 ---------- */
+const CAT_MAP = [
+    "......................",
+    "...KK...........KK....",
+    "..KKKK.........KKKK...",
+    "..KKKKK.......KKKKK...",
+    "..KKKKKKKKKKKKKKKKK...",
+    ".KKKKKKKKKKKKKKKKKKK..",
+    ".KKWWWWWWWWWWWWWWWKK..",
+    ".KKWWGGWWWWWWWGGWWKK..",
+    ".KKWWGGWWWWWWWGGWWKK..",
+    ".KKWWWWWWWNNWWWWWWKK..",
+    ".KKWWWWWWWWWWWWWWWKK..",
+    "..KKWWWWWWWWWWWWWKK...",
+    "...KKKKKKKKKKKKKKK....",
+    "..KKKKKWWWWWWWWKKKK...",
+    "..KKKKKWWWWWWWWKKKK...",
+    "..KKKKKWWWWWWWWKKKK...",
+    "..KKKKKKKKKKKKKKKK....",
+    "..KKWWKKKKKKKKKKWWK...",
+    "...KKKKKKKKKKKKKK.....",
+    "....KKKK....KKKK......",
+];
+
+const CAT_TAIL_A = [[18, 12, 2, 1], [19, 13, 2, 1], [20, 14, 1, 1], [20, 15, 1, 1]];
+const CAT_TAIL_B = [[18, 12, 2, 1], [19, 12, 2, 1], [20, 13, 1, 1], [21, 14, 1, 1]];
+const CAT_COLORS = { K: "#1c1c1e", W: "#ffffff", G: "#4fae74", N: "#e5796b" };
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function buildPixelCat() {
+    const btn = document.getElementById("back-to-top");
+    if (!btn || btn.querySelector(".cat")) return;
+
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "cat");
+    svg.setAttribute("viewBox", "1 1 20 19");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+
+    const rect = (x, y, fill) => {
+        const r = document.createElementNS(SVG_NS, "rect");
+        r.setAttribute("x", x);
+        r.setAttribute("y", y);
+        r.setAttribute("width", 1);
+        r.setAttribute("height", 1);
+        r.setAttribute("fill", fill);
+        return r;
+    };
+
+    // 尾巴：两帧各一个分组，由 CSS 交替显隐
+    ["A", "B"].forEach((frame) => {
+        const g = document.createElementNS(SVG_NS, "g");
+        g.setAttribute("class", "tail-" + frame.toLowerCase());
+        (frame === "A" ? CAT_TAIL_A : CAT_TAIL_B).forEach(([x, y, w, h]) => {
+            for (let i = 0; i < w; i++) {
+                for (let j = 0; j < h; j++) {
+                    g.appendChild(rect(x + i, y + j, CAT_COLORS.K));
+                }
+            }
+        });
+        svg.appendChild(g);
+    });
+
+    // 身体（眼睛单独成组，便于眨眼）
+    const eyes = document.createElementNS(SVG_NS, "g");
+    eyes.setAttribute("class", "cat-eyes");
+
+    CAT_MAP.forEach((row, y) => {
+        [...row].forEach((ch, x) => {
+            if (ch === ".") return;
+            const r = rect(x, y, CAT_COLORS[ch]);
+            if (ch === "G") eyes.appendChild(r);
+            else svg.appendChild(r);
+        });
+    });
+
+    svg.appendChild(eyes);
+    btn.appendChild(svg);
+}
+
 function openSearchPanel({ focus = true } = {}) {
     const toggleBtn = document.getElementById('search-toggle');
     const panel = document.getElementById('search-panel');
@@ -179,6 +283,8 @@ function closeSearchPanel() {
     if (!panel) return;
 
     panel.hidden = true;
+    manualSearchOpen = false;
+    document.documentElement.style.setProperty('--search-collapse', '0');
     if (toggleBtn) {
         toggleBtn.setAttribute('aria-expanded', 'false');
         toggleBtn.focus();
@@ -209,13 +315,20 @@ function bindSearchAutoCollapse() {
 
         if (y > AWAY_THRESHOLD) leftTop = true;
 
+        // 手动展开期间：只有真正滚动了一段距离才交还给位置逻辑
+        if (manualSearchOpen && Math.abs(y - manualOpenScrollY) > 24) {
+            manualSearchOpen = false;
+        }
+
         // 回到顶部且此前离开过 → 自动展开（不抢焦点）
         if (y <= TOP_THRESHOLD && leftTop) {
             leftTop = false;
             if (panel.hidden) openSearchPanel({ focus: false });
         }
 
-        const collapse = Math.min(1, Math.max(0, y / COLLAPSE_DISTANCE));
+        const collapse = manualSearchOpen
+            ? 0
+            : Math.min(1, Math.max(0, y / COLLAPSE_DISTANCE));
         document.documentElement.style.setProperty('--search-collapse', collapse.toFixed(3));
         panel.classList.toggle('is-collapsed', collapse > 0.98);
 
@@ -228,9 +341,15 @@ function bindSearchAutoCollapse() {
         requestAnimationFrame(apply);
     };
 
-    // 首屏：默认展开（不抢焦点）
-    if (panel.hidden && (window.scrollY || 0) <= TOP_THRESHOLD) {
-        openSearchPanel({ focus: false });
+    // 首屏默认展开；仅桌面（精确指针）把光标放进输入框，手机不自动弹键盘
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if ((window.scrollY || 0) <= TOP_THRESHOLD) {
+        if (panel.hidden) {
+            openSearchPanel({ focus: finePointer });
+        } else if (finePointer) {
+            const input = document.getElementById("site-search");
+            if (input) input.focus({ preventScroll: true });
+        }
     }
 
     measure();
