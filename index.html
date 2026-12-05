@@ -7,7 +7,7 @@
   <meta name="description" content="个人空间，记录工具、创意、技术与生活。" />
   <meta name="theme-color" content="#1a1d24" />
   <!-- 版本信息：仅在源码中保留，不在页面展示；完整更新记录见仓库 CHANGELOG.md -->
-  <meta name="version" content="6.20.0" />
+  <meta name="version" content="6.20.1" />
   <link rel="canonical" href="https://liuzhangbin.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liuzhangbin" />
@@ -39,42 +39,40 @@
       <div class="hero-photo__media" data-hero-carousel>
         <div class="hero-slide is-active">
           <picture>
-          <source
-            type="image/webp"
-            srcset="/assets/img/home/hero-a-480.webp 480w,
-                    /assets/img/home/hero-a-760.webp 760w,
-                    /assets/img/home/hero-a-1080.webp 1080w,
-                    /assets/img/home/hero-a-1440.webp 1440w"
+          <source media="(max-width: 760px)" type="image/webp"
+            srcset="/assets/img/home/hero-a-p480.webp 480w, /assets/img/home/hero-a-p720.webp 720w, /assets/img/home/hero-a-p960.webp 960w, /assets/img/home/hero-a-p1152.webp 1152w"
+            sizes="100vw" />
+          <source media="(max-width: 760px)" type="image/jpeg"
+            srcset="/assets/img/home/hero-a-p480.jpg 480w, /assets/img/home/hero-a-p720.jpg 720w, /assets/img/home/hero-a-p960.jpg 960w, /assets/img/home/hero-a-p1152.jpg 1152w"
+            sizes="100vw" />
+          <source type="image/webp"
+            srcset="/assets/img/home/hero-a-480.webp 480w, /assets/img/home/hero-a-760.webp 760w, /assets/img/home/hero-a-1080.webp 1080w, /assets/img/home/hero-a-1440.webp 1440w, /assets/img/home/hero-a-1920.webp 1920w"
             sizes="100vw" />
           <img
             src="/assets/img/home/hero-a-1080.jpg"
-            srcset="/assets/img/home/hero-a-480.jpg 480w,
-                    /assets/img/home/hero-a-760.jpg 760w,
-                    /assets/img/home/hero-a-1080.jpg 1080w,
-                    /assets/img/home/hero-a-1440.jpg 1440w"
+            srcset="/assets/img/home/hero-a-480.jpg 480w, /assets/img/home/hero-a-760.jpg 760w, /assets/img/home/hero-a-1080.jpg 1080w, /assets/img/home/hero-a-1440.jpg 1440w, /assets/img/home/hero-a-1920.jpg 1920w"
             sizes="100vw"
             alt="黄昏时分的河谷小镇，电线杆与落日"
-            width="1440" height="810" fetchpriority="high" decoding="async" />
+            width="1920" height="1080" fetchpriority="high" decoding="async" />
         </picture>
         </div>
         <div class="hero-slide">
           <picture>
-          <source
-            type="image/webp"
-            srcset="/assets/img/home/hero-b-480.webp 480w,
-                    /assets/img/home/hero-b-760.webp 760w,
-                    /assets/img/home/hero-b-1080.webp 1080w,
-                    /assets/img/home/hero-b-1440.webp 1440w"
+          <source media="(max-width: 760px)" type="image/webp"
+            srcset="/assets/img/home/hero-b-p480.webp 480w, /assets/img/home/hero-b-p720.webp 720w, /assets/img/home/hero-b-p960.webp 960w, /assets/img/home/hero-b-p1152.webp 1152w"
+            sizes="100vw" />
+          <source media="(max-width: 760px)" type="image/jpeg"
+            srcset="/assets/img/home/hero-b-p480.jpg 480w, /assets/img/home/hero-b-p720.jpg 720w, /assets/img/home/hero-b-p960.jpg 960w, /assets/img/home/hero-b-p1152.jpg 1152w"
+            sizes="100vw" />
+          <source type="image/webp"
+            srcset="/assets/img/home/hero-b-480.webp 480w, /assets/img/home/hero-b-760.webp 760w, /assets/img/home/hero-b-1080.webp 1080w, /assets/img/home/hero-b-1440.webp 1440w, /assets/img/home/hero-b-1920.webp 1920w"
             sizes="100vw" />
           <img
             src="/assets/img/home/hero-b-1080.jpg"
-            srcset="/assets/img/home/hero-b-480.jpg 480w,
-                    /assets/img/home/hero-b-760.jpg 760w,
-                    /assets/img/home/hero-b-1080.jpg 1080w,
-                    /assets/img/home/hero-b-1440.jpg 1440w"
+            srcset="/assets/img/home/hero-b-480.jpg 480w, /assets/img/home/hero-b-760.jpg 760w, /assets/img/home/hero-b-1080.jpg 1080w, /assets/img/home/hero-b-1440.jpg 1440w, /assets/img/home/hero-b-1920.jpg 1920w"
             sizes="100vw"
             alt="阳光下的绿色木屋与黄色汽车"
-            width="1440" height="810" loading="lazy" decoding="async" />
+            width="1920" height="1080" loading="lazy" decoding="async" />
         </picture>
         </div>
       </div>
