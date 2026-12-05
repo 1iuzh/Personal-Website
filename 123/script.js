@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bindSearchTabs();
     bindSearchInput();
     bindUptimeCounter();
+    bindReloadScrollReset();
     buildPixelCat();
     bindBackToTop();
 });
@@ -127,6 +128,30 @@ function renderHeaderNav(navData) {
         a.textContent = category.title;
         headerNavInner.appendChild(a);
     });
+}
+
+function bindReloadScrollReset() {
+    let isReload = false;
+
+    try {
+        const entry = performance.getEntriesByType('navigation')[0];
+        isReload = entry
+            ? entry.type === 'reload'
+            : Boolean(performance.navigation && performance.navigation.type === 1);
+    } catch (e) {
+        isReload = false;
+    }
+
+    if (!isReload) return;
+
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    const toTop = () => window.scrollTo(0, 0);
+
+    toTop();
+    // 图片/字体加载后页面高度会变化，再压一次
+    window.addEventListener('load', toTop, { once: true });
+    window.addEventListener('pageshow', toTop, { once: true });
 }
 
 function bindSearchToggle() {
@@ -422,8 +447,13 @@ function bindSearchInput() {
 
         const buildUrl = engineUrlBuilders[currentEngine] || engineUrlBuilders.google;
         const url = buildUrl(query);
-        const opened = window.open(url, '_blank', 'noopener,noreferrer');
-        if (!opened) location.href = url;   // 弹窗被拦截时退化为当前页跳转
+        // 不用 noopener 参数：它会让 window.open 返回 null，无法区分"被拦截"
+        const opened = window.open(url, '_blank');
+        if (opened) {
+            opened.opener = null;
+        } else {
+            location.href = url;           // 弹窗被拦截时退化为当前页跳转
+        }
     });
 
     document.addEventListener('keydown', (event) => {
