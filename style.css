@@ -70,16 +70,6 @@ body {
     overflow: hidden;
 }
 
-/* 模糊铺底：整屏一层，随轮播换图 */
-.hero-backdrop {
-    position: absolute;
-    inset: -6%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    z-index: 0;
-}
-
 .hero-slide.is-active {
     opacity: 1;
 }
@@ -99,8 +89,8 @@ body {
 .hero-slide img {
     position: relative;
     z-index: 1;
-    /* 完整显示整张图；多出来的空间交给模糊铺底 */
-    object-fit: contain;
+    /* 铺满全屏；比例不一致时裁切，优先保留画面下半部分 */
+    object-fit: cover;
     /* 图片贴底，文字始终落在画面上而不是留白上 */
     object-position: 50% 100%;
 }

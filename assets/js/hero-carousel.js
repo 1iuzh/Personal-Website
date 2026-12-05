@@ -1,9 +1,10 @@
 /**
  * 首页首屏轮播。
- * - N 张图淡入淡出，间隔 6 秒
- * - 除第一张外，图片在轮到时才加载（避免一次拉 14 张）
+ * - 每次打开随机一张作为起始（随机由 index.html 里的内联脚本先定，这里读回来）
+ * - 每次切换随机选一张不同的
+ * - 除当前和下一张外，其余图片轮到时才加载
  * - 鼠标悬停暂停、标签页切到后台暂停
- * - 系统开启「减少动态效果」时只保留第一张
+ * - 系统开启「减少动态效果」时就停在起始那张
  */
 (function () {
   var carousel = document.querySelector('[data-hero-carousel]');
@@ -13,11 +14,28 @@
   if (slides.length < 2) return;
 
   var INTERVAL = 6000;
-  var PRELOAD_AHEAD = 1;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var index = 0;
   var timer = null;
   var paused = false;
+
+  var index = slides.findIndex(function (slide) {
+    return slide.classList.contains('is-active');
+  });
+  if (index < 0) {
+    index = 0;
+    slides[0].classList.add('is-active');
+  }
+
+  var upcoming = pickOther(index);
+
+  function pickOther(exclude) {
+    if (slides.length < 2) return exclude;
+    var next = exclude;
+    while (next === exclude) {
+      next = Math.floor(Math.random() * slides.length);
+    }
+    return next;
+  }
 
   function hydrate(slide) {
     var img = slide.querySelector('img');
@@ -40,20 +58,23 @@
 
   function show(next) {
     slides[index].classList.remove('is-active');
-    index = (next + slides.length) % slides.length;
+    index = next;
     slides[index].classList.add('is-active');
 
-    paintBackdrop(slides[index]);
+    // 当前这张优先加载
+    var img = slides[index].querySelector('img');
+    if (img) img.fetchPriority = 'high';
     hydrate(slides[index]);
-    for (var i = 1; i <= PRELOAD_AHEAD; i++) {
-      hydrate(slides[(index + i) % slides.length]);
-    }
+
+    // 提前准备下一张（随机）
+    upcoming = pickOther(index);
+    hydrate(slides[upcoming]);
   }
 
   function start() {
     if (timer !== null || paused || reduce.matches) return;
     timer = window.setInterval(function () {
-      show(index + 1);
+      show(upcoming);
     }, INTERVAL);
   }
 
@@ -66,20 +87,6 @@
   function sync() {
     if (paused || document.hidden || reduce.matches) stop();
     else start();
-  }
-
-  // 整屏模糊铺底
-  var backdrop = carousel.querySelector('.hero-backdrop');
-  if (!backdrop) {
-    backdrop = document.createElement('div');
-    backdrop.className = 'hero-backdrop';
-    backdrop.setAttribute('aria-hidden', 'true');
-    carousel.insertBefore(backdrop, carousel.firstChild);
-  }
-
-  function paintBackdrop(slide) {
-    var bg = slide.style.getPropertyValue('--bg').trim();
-    if (bg) backdrop.style.backgroundImage = bg;
   }
 
   var hero = carousel.closest('.hero-photo') || carousel;
@@ -97,19 +104,13 @@
   document.addEventListener('visibilitychange', sync);
 
   if (reduce.addEventListener) {
-    reduce.addEventListener('change', function () {
-      if (reduce.matches) {
-        stop();
-        show(0);
-      } else {
-        sync();
-      }
-    });
+    reduce.addEventListener('change', sync);
   }
 
-  // 首屏：先把第一张和下一张准备好
-  paintBackdrop(slides[0]);
-  hydrate(slides[0]);
-  hydrate(slides[1]);
+  // 首屏：当前这张 + 随机的一张预载
+  var activeImage = slides[index].querySelector('img');
+  if (activeImage) activeImage.fetchPriority = 'high';
+  hydrate(slides[index]);
+  hydrate(slides[upcoming]);
   sync();
 })();

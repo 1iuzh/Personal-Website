@@ -7,7 +7,7 @@
   <meta name="description" content="个人空间，记录工具、创意、技术与生活。" />
   <meta name="theme-color" content="#1a1d24" />
   <!-- 版本信息：仅在源码中保留，不在页面展示；完整更新记录见仓库 CHANGELOG.md -->
-  <meta name="version" content="6.21.1" />
+  <meta name="version" content="6.21.2" />
   <link rel="canonical" href="https://liuzhangbin.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liuzhangbin" />
@@ -23,9 +23,6 @@
   <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
-  <link rel="preload" as="image" type="image/webp"
-        imagesrcset="/assets/img/home/hero-480.webp 480w, /assets/img/home/hero-760.webp 760w, /assets/img/home/hero-1080.webp 1080w, /assets/img/home/hero-1440.webp 1440w"
-            sizes="100vw" />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
   <link rel="stylesheet" href="style.css" />
   <script src="/assets/js/hero-carousel.js" defer></script>
@@ -37,7 +34,7 @@
   <main class="page">
     <section class="hero-photo">
       <div class="hero-photo__media" data-hero-carousel>
-        <div class="hero-slide is-active" style="--bg: url('/assets/img/home/slides/s01-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               srcset="/assets/img/home/slides/s01-p480.webp 480w, /assets/img/home/slides/s01-p720.webp 720w, /assets/img/home/slides/s01-p960.webp 960w, /assets/img/home/slides/s01-p1152.webp 1152w, /assets/img/home/slides/s01-p1440.webp 1440w"
@@ -49,7 +46,7 @@
               alt="黄昏湿地上飞过的鸟群" width="2400" height="1350" fetchpriority="high" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s02-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s02-p480.webp 480w, /assets/img/home/slides/s02-p720.webp 720w, /assets/img/home/slides/s02-p960.webp 960w, /assets/img/home/slides/s02-p1152.webp 1152w, /assets/img/home/slides/s02-p1440.webp 1440w"
@@ -61,7 +58,7 @@
               alt="夜里亮着摩天轮的城市" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s03-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s03-p480.webp 480w, /assets/img/home/slides/s03-p720.webp 720w, /assets/img/home/slides/s03-p960.webp 960w, /assets/img/home/slides/s03-p1152.webp 1152w, /assets/img/home/slides/s03-p1440.webp 1440w"
@@ -73,7 +70,7 @@
               alt="白日城市里的篮球场与高楼" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s04-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s04-p480.webp 480w, /assets/img/home/slides/s04-p720.webp 720w, /assets/img/home/slides/s04-p960.webp 960w, /assets/img/home/slides/s04-p1152.webp 1152w, /assets/img/home/slides/s04-p1440.webp 1440w"
@@ -85,7 +82,7 @@
               alt="岸边绿色木屋与黄色汽车" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s05-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s05-p480.webp 480w, /assets/img/home/slides/s05-p720.webp 720w, /assets/img/home/slides/s05-p960.webp 960w, /assets/img/home/slides/s05-p1152.webp 1152w, /assets/img/home/slides/s05-p1440.webp 1440w"
@@ -97,7 +94,7 @@
               alt="黄昏时分的河谷小镇" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s06-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s06-p480.webp 480w, /assets/img/home/slides/s06-p720.webp 720w, /assets/img/home/slides/s06-p960.webp 960w, /assets/img/home/slides/s06-p1152.webp 1152w, /assets/img/home/slides/s06-p1440.webp 1440w"
@@ -109,7 +106,7 @@
               alt="晨光里的沼泽与气垫船" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s07-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s07-p480.webp 480w, /assets/img/home/slides/s07-p720.webp 720w, /assets/img/home/slides/s07-p960.webp 960w, /assets/img/home/slides/s07-p1152.webp 1152w, /assets/img/home/slides/s07-p1440.webp 1440w"
@@ -121,7 +118,7 @@
               alt="黄昏高楼与空中的直升机" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s08-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s08-p480.webp 480w, /assets/img/home/slides/s08-p720.webp 720w, /assets/img/home/slides/s08-p960.webp 960w, /assets/img/home/slides/s08-p1152.webp 1152w, /assets/img/home/slides/s08-p1440.webp 1440w"
@@ -133,7 +130,7 @@
               alt="水边码头与停着的小飞机" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s09-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s09-p480.webp 480w, /assets/img/home/slides/s09-p720.webp 720w, /assets/img/home/slides/s09-p960.webp 960w, /assets/img/home/slides/s09-p1152.webp 1152w, /assets/img/home/slides/s09-p1440.webp 1440w"
@@ -145,7 +142,7 @@
               alt="繁忙的高速公路车流" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s10-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s10-p480.webp 480w, /assets/img/home/slides/s10-p720.webp 720w, /assets/img/home/slides/s10-p960.webp 960w, /assets/img/home/slides/s10-p1152.webp 1152w, /assets/img/home/slides/s10-p1440.webp 1440w"
@@ -157,7 +154,7 @@
               alt="海湾边的城市天际线" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s11-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s11-p480.webp 480w, /assets/img/home/slides/s11-p720.webp 720w, /assets/img/home/slides/s11-p960.webp 960w, /assets/img/home/slides/s11-p1152.webp 1152w, /assets/img/home/slides/s11-p1440.webp 1440w"
@@ -169,7 +166,7 @@
               alt="暮色里的大树与草坡" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s12-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s12-p480.webp 480w, /assets/img/home/slides/s12-p720.webp 720w, /assets/img/home/slides/s12-p960.webp 960w, /assets/img/home/slides/s12-p1152.webp 1152w, /assets/img/home/slides/s12-p1440.webp 1440w"
@@ -181,7 +178,7 @@
               alt="雨夜的高速公路与路牌" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s13-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s13-p480.webp 480w, /assets/img/home/slides/s13-p720.webp 720w, /assets/img/home/slides/s13-p960.webp 960w, /assets/img/home/slides/s13-p1152.webp 1152w, /assets/img/home/slides/s13-p1440.webp 1440w"
@@ -193,7 +190,7 @@
               alt="晨雾里的田野与工厂" width="2400" height="1350" loading="lazy" decoding="async" />
           </picture>
         </div>
-        <div class="hero-slide" style="--bg: url('/assets/img/home/slides/s14-blur.webp')">
+        <div class="hero-slide">
           <picture>
             <source media="(max-width: 760px)" type="image/webp"
               data-srcset="/assets/img/home/slides/s14-p480.webp 480w, /assets/img/home/slides/s14-p720.webp 720w, /assets/img/home/slides/s14-p960.webp 960w, /assets/img/home/slides/s14-p1152.webp 1152w, /assets/img/home/slides/s14-p1440.webp 1440w"
@@ -217,6 +214,16 @@
         </nav>
       </div>
     </section>
+
+  <script>
+    // 每次打开随机一张作为起始画面
+    (function () {
+      var slides = document.querySelectorAll('.hero-slide');
+      if (slides.length < 2) return;
+      var i = Math.floor(Math.random() * slides.length);
+      slides[i].classList.add('is-active');
+    })();
+  </script>
   </main>
 </body>
 
