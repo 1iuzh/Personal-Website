@@ -20,6 +20,7 @@ SKIP_DIRS = {'.git', 'node_modules', 'downloads', 'scripts', '.github', 'dist'}
 
 ATTR_RE = re.compile(r'(?:href|src)\s*=\s*"([^"]*)"', re.I)
 TITLE_RE = re.compile(r'<title>(.*?)</title>', re.S | re.I)
+HREF_RE = re.compile(r'href\s*=\s*"([^"]*)"', re.I)
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -144,6 +145,31 @@ def check_orphans(pages: list[Path]) -> None:
             warnings.append(f'{rel}: 没有任何页面链接到它（孤立页面）')
 
 
+def check_static_inbound(pages: list[Path]) -> None:
+    """检查每个页面是否都能通过静态 <a href> 到达。
+
+    check_orphans 会把 JS 里拼出来的路径也算作链接；但脚本被禁用或爬虫不执行 JS 时，
+    这些链接并不存在。这里只看 HTML 里的 <a href>，把「只能靠 JS 到达」的页面挑出来。
+    """
+    linked: set[Path] = set()
+
+    for page in pages:
+        text = page.read_text(encoding='utf-8')
+        for match in HREF_RE.finditer(text):
+            resolved = resolve(match.group(1).strip(), page)
+            if resolved is not None:
+                linked.add(resolved.resolve())
+
+    # 首页不需要被链接；404 由托管平台在找不到页面时自动使用
+    inbound_ok = {'index.html', '404.html'}
+    for page in pages:
+        rel = page.relative_to(ROOT).as_posix()
+        if rel in inbound_ok:
+            continue
+        if page.resolve() not in linked:
+            warnings.append(f'{rel}: 没有静态 <a> 链接指向它（只能靠 JS 到达）')
+
+
 def main() -> int:
     pages = html_files()
     print(f'检查 {len(pages)} 个 HTML 页面…\n')
@@ -151,6 +177,7 @@ def main() -> int:
     check_links(pages)
     check_head(pages)
     check_orphans(pages)
+    check_static_inbound(pages)
 
     for w in warnings:
         print(f'[warn]  {w}')

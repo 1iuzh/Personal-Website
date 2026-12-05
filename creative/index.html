@@ -79,6 +79,8 @@
     transition: border-color .18s ease, box-shadow .18s ease;
   }
 
+  .tool-card.is-hidden { display: none; }
+
   .tool-card:hover {
     border-color: var(--accent-line);
     box-shadow: var(--shadow-hover);
@@ -171,10 +173,56 @@
     <section>
       <div class="section-header">
         <h2 class="section-title">全部工具</h2>
-        <span class="section-count" id="toolCount"></span>
+        <span class="section-count" id="toolCount">5 个工具</span>
       </div>
 
-      <div class="tools-grid" id="toolsGrid"></div>
+      <div class="tools-grid" id="toolsGrid">
+        <a class="tool-card" href="/creative/newbuild/" data-category="system">
+          <div class="top">
+            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.8L12 13l8.7-5.2"/><path d="M12 13v8"/></svg></span>
+            <span class="cat">系统与硬件</span>
+          </div>
+          <h3>常用软件清单</h3>
+          <p>Windows 装机与重装时的常用软件参考，按类别整理。</p>
+          <span class="go">打开工具 <span>→</span></span>
+        </a>
+        <a class="tool-card" href="/creative/password-generator/" data-category="security">
+          <div class="top">
+            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 6l2 2"/><path d="M18 4l2 2"/></svg></span>
+            <span class="cat">安全工具</span>
+          </div>
+          <h3>密码生成器</h3>
+          <p>按规则生成随机密码，字符集、长度与易混淆字符都可调。</p>
+          <span class="go">打开工具 <span>→</span></span>
+        </a>
+        <a class="tool-card" href="/creative/nslookup/" data-category="network">
+          <div class="top">
+            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 4 6 4 9s-1 6-4 9"/><path d="M12 3c-3 3-4 6-4 9s1 6 4 9"/></svg></span>
+            <span class="cat">网络工具</span>
+          </div>
+          <h3>高级 DNS 工具</h3>
+          <p>查询 A / AAAA / MX / TXT 等记录，多路 DoH 兜底。</p>
+          <span class="go">打开工具 <span>→</span></span>
+        </a>
+        <a class="tool-card" href="/creative/hdcalc/" data-category="system">
+          <div class="top">
+            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h.01"/><path d="M10 15h.01"/><path d="M13 15h4"/></svg></span>
+            <span class="cat">系统与硬件</span>
+          </div>
+          <h3>硬盘容量换算器</h3>
+          <p>换算厂商标称容量与系统实际显示容量之间的差。</p>
+          <span class="go">打开工具 <span>→</span></span>
+        </a>
+        <a class="tool-card" href="/creative/QR/" data-category="utility">
+          <div class="top">
+            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20.5 14v3"/><path d="M14 20.5h3"/><path d="M20.5 20.5h.01"/></svg></span>
+            <span class="cat">小工具</span>
+          </div>
+          <h3>二维码 / 条形码生成器</h3>
+          <p>文字转二维码，编号转 Code 128 条形码，本地生成可下载。</p>
+          <span class="go">打开工具 <span>→</span></span>
+        </a>
+      </div>
 
       <div class="empty" id="empty">这个分类下还没有工具，换一个看看。</div>
     </section>
@@ -197,111 +245,27 @@
   </footer>
 
 <script>
-  /* ---------------- 图标 ---------------- */
-  const icons = {
-    key: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 6l2 2"/><path d="M18 4l2 2"/></svg>`,
-    globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 4 6 4 9s-1 6-4 9"/><path d="M12 3c-3 3-4 6-4 9s1 6 4 9"/></svg>`,
-    drive: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h.01"/><path d="M10 15h.01"/><path d="M13 15h4"/></svg>`,
-    qr: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20.5 14v3"/><path d="M14 20.5h3"/><path d="M20.5 20.5h.01"/></svg>`,
-    package: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.8L12 13l8.7-5.2"/><path d="M12 13v8"/></svg>`
-  };
-
-  /* ---------------- 工具数据：新增工具只改这里 ---------------- */
-  const tools = [
-    {
-      name: '常用软件清单',
-      description: 'Windows 装机与重装时的常用软件参考，按类别整理。',
-      category: 'system',
-      categoryName: '系统与硬件',
-      icon: 'package',
-      url: '/creative/newbuild/'
-    },
-    {
-      name: '密码生成器',
-      description: '按规则生成随机密码，字符集、长度与易混淆字符都可调。',
-      category: 'security',
-      categoryName: '安全工具',
-      icon: 'key',
-      url: '/creative/password-generator/'
-    },
-    {
-      name: '高级 DNS 工具',
-      description: '查询 A / AAAA / MX / TXT 等记录，多路 DoH 兜底。',
-      category: 'network',
-      categoryName: '网络工具',
-      icon: 'globe',
-      url: '/creative/nslookup/'
-    },
-    {
-      name: '硬盘容量换算器',
-      description: '换算厂商标称容量与系统实际显示容量之间的差。',
-      category: 'system',
-      categoryName: '系统与硬件',
-      icon: 'drive',
-      url: '/creative/hdcalc/'
-    },
-    {
-      name: '二维码 / 条形码生成器',
-      description: '文字转二维码，编号转 Code 128 条形码，本地生成可下载。',
-      category: 'utility',
-      categoryName: '小工具',
-      icon: 'qr',
-      url: '/creative/QR/'
-    }
-  ];
-
-  /* ---------------- 渲染 ---------------- */
+  /* 卡片是静态 HTML，这里只负责筛选、计数与空状态。 */
   const grid = document.getElementById('toolsGrid');
+  const cards = Array.from(grid.querySelectorAll('.tool-card'));
   const empty = document.getElementById('empty');
   const count = document.getElementById('toolCount');
   const filters = document.querySelectorAll('.filter');
+  const sectionTitle = document.querySelector('.section-title');
 
   let category = 'all';
 
-  const sectionTitle = document.querySelector('.section-title');
+  function apply() {
+    let visible = 0;
 
-  function createCard(tool) {
-    const card = document.createElement('a');
-    card.className = 'tool-card';
-    card.href = tool.url;
+    cards.forEach((card) => {
+      const show = category === 'all' || card.dataset.category === category;
+      card.classList.toggle('is-hidden', !show);
+      if (show) visible += 1;
+    });
 
-    const top = document.createElement('div');
-    top.className = 'top';
-
-    const iconWrap = document.createElement('span');
-    iconWrap.className = 'tool-icon';
-    // 图标是本站常量；用自有属性判断，避免 __proto__ / constructor 命中原型链
-    const iconKey = Object.prototype.hasOwnProperty.call(icons, tool.icon) ? tool.icon : 'package';
-    iconWrap.innerHTML = icons[iconKey];
-
-    const cat = document.createElement('span');
-    cat.className = 'cat';
-    cat.textContent = tool.categoryName;
-
-    top.append(iconWrap, cat);
-
-    const name = document.createElement('h3');
-    name.textContent = tool.name;
-
-    const desc = document.createElement('p');
-    desc.textContent = tool.description;
-
-    const go = document.createElement('span');
-    go.className = 'go';
-    go.append('打开工具 ');
-    const arrow = document.createElement('span');
-    arrow.textContent = '→';
-    go.append(arrow);
-
-    card.append(top, name, desc, go);
-    return card;
-  }
-
-  function render() {
-    const list = tools.filter((t) => category === 'all' || t.category === category);
-    grid.replaceChildren(...list.map(createCard));
-    count.textContent = `${list.length} 个工具`;
-    empty.style.display = list.length ? 'none' : 'block';
+    count.textContent = `${visible} 个工具`;
+    empty.style.display = visible ? 'none' : 'block';
 
     if (sectionTitle) {
       const active = document.querySelector('.filter.active');
@@ -321,11 +285,11 @@
       btn.classList.add('active');
       btn.setAttribute('aria-pressed', 'true');
       category = btn.dataset.category;
-      render();
+      apply();
     });
   });
 
-  render();
+  apply();
 </script>
 
 </body>
