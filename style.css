@@ -153,6 +153,7 @@ body {
     /* 手机：徽标缩小并挪到左下角，正文底部留出位置避免压到链接 */
     .hero-photo__body {
         padding-bottom: 62px;
+        text-align: center;
     }
 
     /* 徽标左右居中：left/right 同为 0 + 自动外边距，避免用 transform 与悬停动效冲突 */
