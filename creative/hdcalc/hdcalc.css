@@ -10,21 +10,13 @@
     padding: 0;
     box-sizing: border-box;
 }
-/* 顶部导航（与 Hash Checker 页共用同一套页眉） */
-.site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    flex-shrink: 0;
-    background: rgba(248, 249, 252, 0.72);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-}
+
 a:focus-visible,
 button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
 /* 页面主体布局 */
 .page {
     flex: 1 0 auto;
@@ -33,6 +25,7 @@ button:focus-visible {
     margin: 0 auto;
     padding: 40px 20px 24px;
 }
+
 /* 通用卡片 */
 .card {
     position: relative;
@@ -43,6 +36,7 @@ button:focus-visible {
     border-radius: 12px;
     box-shadow: 0 10px 30px -22px rgba(30, 41, 59, 0.15);
 }
+
 /* 输入区域 */
 .input-group {
     display: flex;
@@ -50,12 +44,14 @@ button:focus-visible {
     gap: 10px;
     max-width: 620px;
 }
+
 .input-group input[type="number"]::placeholder {
     color: #999;
     opacity: 1;
     font-size: 1.1rem;
     font-family: var(--font-sans);
 }
+
 .input-group input[type="number"],
 .input-group select.unit {
     flex: 1;
@@ -69,15 +65,18 @@ button:focus-visible {
     background: #fff;
     color: var(--text);
 }
+
 .input-group select.unit option {
     text-align: center;
 }
+
 .input-group input[type="number"]:focus,
 .input-group select.unit:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-soft);
     outline: none;
 }
+
 button {
     padding: 10px 20px;
     font-size: 1.18rem;
@@ -90,21 +89,25 @@ button {
     font-weight: 600;
     font-family: var(--font-sans);
 }
+
 button:hover {
     background-color: #3350dc;
     box-shadow: 0 8px 20px -8px rgba(67, 97, 238, 0.55);
 }
+
 button:active {
     background-color: #2a44c4;
     transform: scale(0.97);
     box-shadow: 0 2px 6px rgba(67, 97, 238, 0.3);
 }
+
 /* 结果展示区域 */
 .result-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
+
 .result-item {
     display: flex;
     justify-content: space-between;
@@ -115,16 +118,19 @@ button:active {
     border-radius: 8px;
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .result-item:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 18px -12px rgba(30, 41, 59, 0.2);
     border-color: #cfd8f5;
 }
+
 .label {
     font-size: 1.05rem;
     font-family: var(--font-mono);
     color: var(--text-dim);
 }
+
 .value {
     font-size: 1.3rem;
     font-family: var(--font-mono);
@@ -134,6 +140,7 @@ button:active {
     min-width: 120px;
     letter-spacing: 0.02em;
 }
+
 /* 折叠面板样式 */
 .explanation h3 {
     color: var(--text);
@@ -144,15 +151,18 @@ button:active {
     align-items: center;
     font-family: var(--font-sans);
 }
+
 .explanation h3 span.arrow {
     margin-left: 8px;
     font-size: 0.85rem;
     color: var(--accent);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 .explanation.active h3 span.arrow {
     transform: rotate(90deg);
 }
+
 .explanation-content {
     padding: 0;
     max-height: 0;
@@ -161,13 +171,16 @@ button:active {
     color: var(--text-body);
     font-size: 1.08rem;
 }
+
 .explanation-content p {
     margin-bottom: 10px;
 }
+
 .explanation.active .explanation-content {
     max-height: 2000px;
     padding-top: 16px;
 }
+
 .explanation .formula {
     background-color: var(--accent-soft);
     padding: 12px 14px;
@@ -178,29 +191,17 @@ button:active {
     line-height: 1.7;
     color: var(--text-body);
 }
+
 /* 页脚（与 Hash Checker 页共用同一套设计） */
 .site-footer {
     flex-shrink: 0;
     background: #ffffff;
     border-top: 1px solid var(--border-soft);
 }
-/* 响应式：平板及以下，页脚双栏改单栏 */
-@media (max-width: 768px) {
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
 
-    .footer-col-support {
-        justify-content: flex-start;
-    }
-
-    .footer-pill-row {
-        grid-template-columns: 1fr 1fr;
-    }
-}
 /* 响应式：手机屏幕，整体缩小字号与间距 */
 @media (max-width: 600px) {
+
     html {
         font-size: 15px;
     }
@@ -243,31 +244,11 @@ button:active {
         min-width: 100%;
         order: -1;
     }
-
-    .nav-inner {
-        padding: 12px 20px;
-        gap: 14px;
-    }
-
-    .nav-brand-text {
-        display: none;
-    }
-
-    .nav-brand-divider {
-        display: none;
-    }
-
-    .nav-links {
-        gap: 16px;
-        font-size: 0.9rem;
-    }
-
-    .footer-bottom .copyright {
-        font-size: 0.78rem;
-    }
 }
+
 /* 无障碍：用户设置了"减少动画"时关闭过渡效果 */
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
@@ -284,21 +265,15 @@ button:active {
     .explanation h3 span.arrow {
         transition: none;
     }
-
-    .footer-pill,
-    .footer-pill:hover,
-    .footer-pill-icon {
-        transition: none;
-        transform: none;
-    }
 }
+
 /* 打印样式：隐藏导航/按钮，卡片改为简洁边框 */
 @media print {
+
     body {
         background: #fff !important;
     }
 
-    .site-nav,
     button {
         display: none !important;
     }

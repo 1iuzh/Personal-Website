@@ -8,16 +8,6 @@
   --radius-lg: 12px;
 }
 
-/* ---------- navigation（与站内其他工具页共用同一套页眉） ---------- */
-.site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    flex-shrink: 0;
-    background: rgba(248, 249, 252, 0.72);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-}
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -25,6 +15,7 @@ select:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
 /* ---------- 页面主体布局 ---------- */
 .page {
     flex: 1 0 auto;
@@ -33,6 +24,7 @@ select:focus-visible {
     margin: 0 auto;
     padding: 40px 20px 24px;
 }
+
 /* ---------- 卡片通用样式 ---------- */
 .card {
     position: relative;
@@ -43,6 +35,7 @@ select:focus-visible {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
 }
+
 /* ---------- 输入区域 ---------- */
 .input-group {
     display: grid;
@@ -50,10 +43,12 @@ select:focus-visible {
     gap: 1.25rem;
     margin-bottom: 1.25rem;
 }
+
 .input-field {
     display: flex;
     flex-direction: column;
 }
+
 label {
     font-size: 1rem;
     font-weight: 600;
@@ -63,12 +58,14 @@ label {
     align-items: center;
     gap: 0.45rem;
 }
+
 label .icon {
     width: 18px;
     height: 18px;
     color: var(--accent);
     flex-shrink: 0;
 }
+
 input,
 select {
     padding: 0.75rem 0.95rem;
@@ -80,6 +77,7 @@ select {
     color: var(--text);
     font-family: var(--font-mono), var(--font-sans);
 }
+
 input:focus,
 select:focus {
     outline: none;
@@ -87,19 +85,24 @@ select:focus {
     box-shadow: 0 0 0 3px var(--accent-soft);
     background-color: var(--panel);
 }
+
 input::placeholder {
     /* 比正文浅一档，明确「这是提示，不是我填的内容」 */
     color: #b3b9c7;
     opacity: 1;
 }
+
 .input-hint {
     font-size: 0.9rem;
     color: var(--text-muted);
     margin-top: 0.5rem;
     min-height: 1.2em;
 }
+
 .input-hint.warning { color: var(--warning); }
+
 .input-hint.error { color: var(--danger); }
+
 /* ---------- 操作按钮 ---------- */
 .all-actions {
     display: flex;
@@ -107,6 +110,7 @@ input::placeholder {
     gap: 0.7rem;
     align-items: center;
 }
+
 .all-actions .btn {
     padding: 0.8rem 1.4rem;
     border-radius: var(--radius-md);
@@ -122,21 +126,25 @@ input::placeholder {
     line-height: 1.5;
     border: 2px solid transparent;
 }
+
 .all-actions .btn .icon {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
 }
+
 .all-actions .btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;
     transform: none !important;
     box-shadow: none !important;
 }
+
 /* ---------- 查询结果 ---------- */
 #result {
     margin-top: 0;
 }
+
 .result-header {
     padding-bottom: 1rem;
     font-weight: 600;
@@ -150,6 +158,7 @@ input::placeholder {
     font-size: 1.05rem;
     margin-bottom: 1.25rem;
 }
+
 .result-header small {
     font-weight: 500;
     font-size: 0.85rem;
@@ -159,11 +168,13 @@ input::placeholder {
     border-radius: 999px;
     font-family: var(--font-mono);
 }
+
 .record-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.9rem;
 }
+
 .record-card {
     padding: 1.1rem 1.2rem;
     border-radius: var(--radius-md);
@@ -173,10 +184,12 @@ input::placeholder {
     position: relative;
     overflow: hidden;
 }
+
 .record-card:hover {
     border-color: #cfd8f5;
     box-shadow: var(--shadow-sm);
 }
+
 .record-type {
     position: absolute;
     top: 0;
@@ -190,6 +203,7 @@ input::placeholder {
     font-family: var(--font-mono);
     letter-spacing: 0.04em;
 }
+
 .record-detail {
     margin-bottom: 0.65rem;
     display: flex;
@@ -198,9 +212,11 @@ input::placeholder {
     font-size: 1rem;
     position: relative;
 }
+
 .record-detail:last-child {
     margin-bottom: 0;
 }
+
 .record-detail strong {
     color: var(--text-dim);
     font-weight: 600;
@@ -209,6 +225,7 @@ input::placeholder {
     flex-shrink: 0;
     margin-right: 0.5rem;
 }
+
 .record-detail span {
     flex-grow: 1;
     word-break: break-all;
@@ -217,16 +234,20 @@ input::placeholder {
     line-height: 1.6;
     padding-right: 30px;
 }
+
 .record-detail span[data-type="A"],
 .record-detail span[data-type="AAAA"] {
     color: var(--info);
 }
+
 .record-detail span[data-type="MX"] {
     color: var(--success);
 }
+
 .record-detail span[data-type="TTL"] {
     color: var(--warning);
 }
+
 .copy-btn {
     position: absolute;
     right: 5px;
@@ -245,19 +266,23 @@ input::placeholder {
     border-radius: 6px;
     transition: opacity 0.2s ease, visibility 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
+
 .copy-btn .icon {
     width: 15px;
     height: 15px;
 }
+
 .record-detail:hover .copy-btn {
     opacity: 0.75;
     visibility: visible;
 }
+
 .copy-btn:hover {
     opacity: 1;
     color: var(--accent);
     background-color: var(--accent-soft);
 }
+
 .provider-info {
     margin-top: 0.9rem;
     padding-top: 0.75rem;
@@ -268,11 +293,13 @@ input::placeholder {
     align-items: center;
     gap: 0.4rem;
 }
+
 .provider-info .icon {
     width: 14px;
     height: 14px;
     color: var(--text-muted);
 }
+
 .loader {
     display: inline-block;
     width: 16px;
@@ -291,47 +318,46 @@ input::placeholder {
     from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
 .fade-in {
     animation: fadeIn 0.35s ease-out forwards;
 }
+
 /* ---------- 页脚（与站内其他工具页共用同一套设计） ---------- */
 .site-footer {
     flex-shrink: 0;
     background: #ffffff;
     border-top: 1px solid var(--border-soft);
 }
-/* ---------- 响应式 ---------- */
-@media (max-width: 768px) {
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    .footer-col-support {
-        justify-content: flex-start;
-    }
-    .footer-pill-row {
-        grid-template-columns: 1fr 1fr;
-    }
-}
 @media (max-width: 600px) {.input-group { grid-template-columns: 1fr; gap: 1rem; }
+
 .all-actions { gap: 0.6rem; }
+
 .record-detail strong { width: 48px; }
+
 .record-detail span { padding-right: 26px; }}
 @media (prefers-reduced-motion: reduce) {.btn, .copy-btn { transition: none; }
+
 .fade-in { animation: none; }
+
 .loader { animation: spin 1.2s linear infinite; }}
+
 /* ---------- 打印样式 ---------- */
 @media print {
+
     body { background: #fff !important; }
-    .site-nav,
+
     .all-actions,
     .copy-btn { display: none !important; }
+
     .card {
         box-shadow: none;
         border: 1px solid #ddd;
         break-inside: avoid;
     }
+
     .card::before { display: none; }
+
     .site-footer {
         background: #fff;
         border-top: 1px solid #ddd;
@@ -346,6 +372,7 @@ input::placeholder {
 }
 
 @media (hover: none) {
+
   .copy-btn {
     opacity: 0.75;
     visibility: visible;
