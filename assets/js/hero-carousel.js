@@ -1,8 +1,8 @@
 /**
  * 首页首屏轮播。
  * - 每次打开随机一张作为起始（随机由 index.html 里的内联脚本先定，这里读回来）
- * - 每次切换随机选一张不同的
- * - 除当前和下一张外，其余图片轮到时才加载
+ * - 之后按顺序播放（下一张 → 循环回第一张）
+ * - 只提前加载"当前 + 下一张"，其余轮到时才加载
  * - 鼠标悬停暂停、标签页切到后台暂停
  * - 系统开启「减少动态效果」时就停在起始那张
  */
@@ -26,15 +26,8 @@
     slides[0].classList.add('is-active');
   }
 
-  var upcoming = pickOther(index);
-
-  function pickOther(exclude) {
-    if (slides.length < 2) return exclude;
-    var next = exclude;
-    while (next === exclude) {
-      next = Math.floor(Math.random() * slides.length);
-    }
-    return next;
+  function nextOf(current) {
+    return (current + 1) % slides.length;
   }
 
   function hydrate(slide) {
@@ -61,20 +54,16 @@
     index = next;
     slides[index].classList.add('is-active');
 
-    // 当前这张优先加载
     var img = slides[index].querySelector('img');
     if (img) img.fetchPriority = 'high';
     hydrate(slides[index]);
-
-    // 提前准备下一张（随机）
-    upcoming = pickOther(index);
-    hydrate(slides[upcoming]);
+    hydrate(slides[nextOf(index)]);
   }
 
   function start() {
     if (timer !== null || paused || reduce.matches) return;
     timer = window.setInterval(function () {
-      show(upcoming);
+      show(nextOf(index));
     }, INTERVAL);
   }
 
@@ -107,10 +96,9 @@
     reduce.addEventListener('change', sync);
   }
 
-  // 首屏：当前这张 + 随机的一张预载
   var activeImage = slides[index].querySelector('img');
   if (activeImage) activeImage.fetchPriority = 'high';
   hydrate(slides[index]);
-  hydrate(slides[upcoming]);
+  hydrate(slides[nextOf(index)]);
   sync();
 })();
