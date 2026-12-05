@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderHeaderNav(navData);
   setupHeaderNavOverflow();
     bindSearchToggle();
+    bindSearchAutoCollapse();
     bindSearchTabs();
     bindSearchInput();
     bindUptimeCounter();
@@ -161,7 +162,7 @@ function bindSearchToggle() {
     });
 }
 
-function openSearchPanel() {
+function openSearchPanel({ focus = true } = {}) {
     const toggleBtn = document.getElementById('search-toggle');
     const panel = document.getElementById('search-panel');
     const searchInput = document.getElementById('site-search');
@@ -169,7 +170,7 @@ function openSearchPanel() {
 
     panel.hidden = false;
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
-    if (searchInput) searchInput.focus();
+    if (focus && searchInput) searchInput.focus();
 }
 
 function closeSearchPanel() {
@@ -182,6 +183,64 @@ function closeSearchPanel() {
         toggleBtn.setAttribute('aria-expanded', 'false');
         toggleBtn.focus();
     }
+}
+
+function bindSearchAutoCollapse() {
+    const panel = document.getElementById('search-panel');
+    if (!panel) return;
+
+    const COLLAPSE_DISTANCE = 160;   // 滚动多少像素收到底
+    const TOP_THRESHOLD = 8;         // 判定"回到顶部"
+    const AWAY_THRESHOLD = 200;      // 判定"离开过顶部"
+
+    let ticking = false;
+    let leftTop = false;
+
+    // 面板展开高度：高度收缩动画依赖这个值
+    const measure = () => {
+        if (panel.hidden) return;
+        const h = panel.scrollHeight;
+        if (h > 0) document.documentElement.style.setProperty('--panel-h', h + 'px');
+    };
+
+    const apply = () => {
+
+        const y = window.scrollY || window.pageYOffset || 0;
+
+        if (y > AWAY_THRESHOLD) leftTop = true;
+
+        // 回到顶部且此前离开过 → 自动展开（不抢焦点）
+        if (y <= TOP_THRESHOLD && leftTop) {
+            leftTop = false;
+            if (panel.hidden) openSearchPanel({ focus: false });
+        }
+
+        const collapse = Math.min(1, Math.max(0, y / COLLAPSE_DISTANCE));
+        document.documentElement.style.setProperty('--search-collapse', collapse.toFixed(3));
+        panel.classList.toggle('is-collapsed', collapse > 0.98);
+
+        ticking = false;
+    };
+
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(apply);
+    };
+
+    // 首屏：默认展开（不抢焦点）
+    if (panel.hidden && (window.scrollY || 0) <= TOP_THRESHOLD) {
+        openSearchPanel({ focus: false });
+    }
+
+    measure();
+    apply();
+    window.addEventListener('load', measure);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measure).catch(() => {});
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
 }
 
 function bindSearchTabs() {
@@ -328,6 +387,12 @@ function bindBackToTop() {
     });
 
     backToTop.addEventListener('click', () => {
+        // 猫咪先跳一下，同时页面平滑回到顶部
+        backToTop.classList.remove('is-jumping');
+        void backToTop.offsetWidth;
+        backToTop.classList.add('is-jumping');
+        window.setTimeout(() => backToTop.classList.remove('is-jumping'), 500);
+
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }

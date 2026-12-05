@@ -105,6 +105,16 @@ header {
     white-space: nowrap;
 }
 
+:root {
+    --search-collapse: 0;
+    --panel-h: 0px;
+}
+
+/* 面板展开时下移内容，避免盖住第一排卡片；高度与面板同步收缩 */
+.grid-container {
+    padding-top: calc(var(--panel-h) * (1 - var(--search-collapse)));
+}
+
 .header-nav {
     flex: 1 1 auto;
     min-width: 0;
@@ -183,9 +193,20 @@ header {
     -webkit-backdrop-filter: blur(20px) saturate(1.8);
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-header);
+    overflow: hidden;
+    height: calc(var(--panel-h, 0px) * (1 - var(--search-collapse, 0)));
+    opacity: max(0, calc(1 - var(--search-collapse) * 1.25));
+    will-change: height, opacity;
 }
 
 .search-panel[hidden] { display: none; }
+
+/* 收起到底时不再接收点击 */
+.search-panel.is-collapsed {
+    pointer-events: none;
+    border-color: transparent;
+    box-shadow: none;
+}
 
 .search-panel-inner {
     max-width: 900px;
@@ -431,20 +452,24 @@ main {
     right: 24px;
     bottom: 24px;
     z-index: 999;
-    width: 44px;
-    height: 44px;
+    width: 56px;
+    height: 56px;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: 12px;
+    border-radius: 50%;
     box-shadow: var(--shadow-card-hover);
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.25s,
+                border-color 0.2s ease;
     color: var(--color-text-secondary);
 }
 
@@ -457,10 +482,69 @@ main {
 .back-to-top:hover {
     color: var(--color-primary);
     border-color: var(--color-border-hover);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
-.back-to-top svg { width: 20px; height: 20px; }
+.back-to-top:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* ---------- 奶牛猫 ---------- */
+.back-to-top .cat {
+    width: 44px;
+    height: 44px;
+    overflow: visible;
+    animation: cat-breathe 4s ease-in-out infinite;
+}
+
+/* 尾巴：以根部为轴轻摆 */
+.back-to-top .cat-tail {
+    transform-origin: 47px 44px;
+    animation: cat-tail 2.8s ease-in-out infinite;
+}
+
+/* 眨眼：每 4 秒快速闭眼一次 */
+.back-to-top .cat-eyes {
+    transform-origin: 32px 31.5px;
+    animation: cat-blink 4.2s steps(1, end) infinite;
+}
+
+/* 点击时整只猫跳一下 */
+.back-to-top.is-jumping .cat {
+    animation: cat-jump 0.45s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes cat-breathe {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-1.5px) rotate(-1deg); }
+}
+
+@keyframes cat-tail {
+    0%, 100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(10deg); }
+}
+
+@keyframes cat-blink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    94%, 97%      { transform: scaleY(0.12); }
+}
+
+@keyframes cat-jump {
+    0%   { transform: translateY(0) scaleY(1); }
+    35%  { transform: translateY(-8px) scaleY(1.04); }
+    70%  { transform: translateY(0) scaleY(0.94); }
+    100% { transform: translateY(0) scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top .cat,
+    .back-to-top .cat-tail,
+    .back-to-top .cat-eyes,
+    .back-to-top.is-jumping .cat {
+        animation: none;
+    }
+}
 
 
 
@@ -522,6 +606,21 @@ a:focus-visible, button:focus-visible {
 
     main { padding: 16px var(--page-padding) 5px; }
 
+    /* 窄屏下搜索面板折行：引擎标签一行，输入框占满下一行 */
+    .search-panel-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .header-search { flex: 1 1 100%; }
+
+    /* 关闭按钮收到面板右上角，避免折行后独占一行 */
+    .search-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+
     .grid-container { grid-template-columns: 1fr; }
     .grid-item { border-radius: 10px; scroll-margin-top: 60px; }
 
@@ -547,9 +646,11 @@ a:focus-visible, button:focus-visible {
     .back-to-top {
         right: 14px;
         bottom: 14px;
-        width: 40px;
-        height: 40px;
+        width: 52px;
+        height: 52px;
     }
+
+    .back-to-top .cat { width: 40px; height: 40px; }
 
     footer { margin-top: 36px; padding: 20px var(--page-padding); }
 
