@@ -284,25 +284,6 @@ header {
     box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.1);
 }
 
-.search-close {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    background: transparent;
-    border: none;
-    border-radius: 50%;
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.search-close:hover { color: var(--color-primary); background: rgba(37, 99, 235, 0.08); }
-.search-close svg { width: 17px; height: 17px; }
-
 main {
     flex: 1 0 auto;
     width: 100%;
@@ -616,12 +597,6 @@ a:focus-visible, button:focus-visible {
 
     .header-search { flex: 1 1 100%; }
 
-    /* 关闭按钮收到面板右上角，避免折行后独占一行 */
-    .search-close {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-    }
 
     .grid-container { grid-template-columns: 1fr; }
     .grid-item { border-radius: 10px; scroll-margin-top: 60px; }

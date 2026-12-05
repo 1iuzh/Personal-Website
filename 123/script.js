@@ -156,7 +156,6 @@ function bindReloadScrollReset() {
 
 function bindSearchToggle() {
     const toggleBtn = document.getElementById('search-toggle');
-    const closeBtn = document.getElementById('search-close');
     const panel = document.getElementById('search-panel');
     if (!toggleBtn || !panel) return;
 
@@ -186,10 +185,6 @@ function bindSearchToggle() {
         const input = document.getElementById('site-search');
         if (input) input.focus({ preventScroll: true });
     });
-
-    if (closeBtn) {
-        closeBtn.addEventListener('click', closeSearchPanel);
-    }
 
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !panel.hidden) {
