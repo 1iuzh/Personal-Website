@@ -1,7 +1,8 @@
 /**
- * 首页首屏轮播：两张图淡入淡出。
- * - 鼠标悬停暂停
- * - 标签页切到后台暂停
+ * 首页首屏轮播。
+ * - N 张图淡入淡出，间隔 6 秒
+ * - 除第一张外，图片在轮到时才加载（避免一次拉 14 张）
+ * - 鼠标悬停暂停、标签页切到后台暂停
  * - 系统开启「减少动态效果」时只保留第一张
  */
 (function () {
@@ -12,15 +13,40 @@
   if (slides.length < 2) return;
 
   var INTERVAL = 6000;
+  var PRELOAD_AHEAD = 1;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var index = 0;
   var timer = null;
   var paused = false;
 
+  function hydrate(slide) {
+    var img = slide.querySelector('img');
+    if (!img || img.getAttribute('src')) return;
+
+    if (img.dataset.src) {
+      img.setAttribute('src', img.dataset.src);
+      img.removeAttribute('data-src');
+    }
+    if (img.dataset.srcset) {
+      img.setAttribute('srcset', img.dataset.srcset);
+      img.removeAttribute('data-srcset');
+    }
+
+    Array.prototype.forEach.call(slide.querySelectorAll('source[data-srcset]'), function (source) {
+      source.setAttribute('srcset', source.dataset.srcset);
+      source.removeAttribute('data-srcset');
+    });
+  }
+
   function show(next) {
     slides[index].classList.remove('is-active');
-    index = next % slides.length;
+    index = (next + slides.length) % slides.length;
     slides[index].classList.add('is-active');
+
+    hydrate(slides[index]);
+    for (var i = 1; i <= PRELOAD_AHEAD; i++) {
+      hydrate(slides[(index + i) % slides.length]);
+    }
   }
 
   function start() {
@@ -66,5 +92,8 @@
     });
   }
 
+  // 首屏：先把第一张和下一张准备好
+  hydrate(slides[0]);
+  hydrate(slides[1]);
   sync();
 })();
