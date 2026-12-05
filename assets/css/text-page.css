@@ -108,20 +108,40 @@ h1 {
     white-space: nowrap;
 }
 
-/* ---------- 返回链接 ---------- */
+/* ---------- 返回按钮（居中胶囊） ---------- */
 .back {
-    display: inline-block;
-    margin-top: clamp(36px, 6vh, 52px);
-    font-size: 13px;
-    color: var(--text-page-muted);
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    margin: clamp(40px, 7vh, 60px) auto 0;
+    padding: 11px 24px;
+    font-size: 13.5px;
+    color: var(--text-page-ink);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
+    background: #fff;
+    border: 1px solid #dfe3ec;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px -20px rgba(30, 44, 110, 0.55);
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
 
-.back:hover,
+.back:hover {
+    background: #fafbfe;
+    border-color: #c9cfdd;
+    transform: translateY(-1px);
+}
+
 .back:focus-visible {
-    color: var(--text-page-ink);
-    border-bottom-color: var(--text-page-line);
+    outline: 2px solid var(--text-page-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .row,
+    .back {
+        transition: none;
+    }
 }
 
 @media (max-width: 700px) {
@@ -143,8 +163,3 @@ h1 {
     .row .desc { grid-column: 2 / 4; grid-row: 2; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .row {
-        transition: none;
-    }
-}
