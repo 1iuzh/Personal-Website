@@ -43,6 +43,7 @@
     index = (next + slides.length) % slides.length;
     slides[index].classList.add('is-active');
 
+    paintBackdrop(slides[index]);
     hydrate(slides[index]);
     for (var i = 1; i <= PRELOAD_AHEAD; i++) {
       hydrate(slides[(index + i) % slides.length]);
@@ -65,6 +66,20 @@
   function sync() {
     if (paused || document.hidden || reduce.matches) stop();
     else start();
+  }
+
+  // 整屏模糊铺底
+  var backdrop = carousel.querySelector('.hero-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'hero-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    carousel.insertBefore(backdrop, carousel.firstChild);
+  }
+
+  function paintBackdrop(slide) {
+    var bg = slide.style.getPropertyValue('--bg').trim();
+    if (bg) backdrop.style.backgroundImage = bg;
   }
 
   var hero = carousel.closest('.hero-photo') || carousel;
@@ -93,6 +108,7 @@
   }
 
   // 首屏：先把第一张和下一张准备好
+  paintBackdrop(slides[0]);
   hydrate(slides[0]);
   hydrate(slides[1]);
   sync();
