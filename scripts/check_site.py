@@ -25,8 +25,14 @@ errors: list[str] = []
 warnings: list[str] = []
 
 
+def _is_skipped(path: Path) -> bool:
+    """忽略 SKIP_DIRS，以及 _test / _mock 这类下划线开头的本地临时目录。"""
+    parts = path.relative_to(ROOT).parts
+    return any(part in SKIP_DIRS or part.startswith('_') for part in parts)
+
+
 def html_files() -> list[Path]:
-    return sorted(p for p in ROOT.rglob('*.html') if not (set(p.relative_to(ROOT).parts) & SKIP_DIRS))
+    return sorted(p for p in ROOT.rglob('*.html') if not _is_skipped(p))
 
 
 def resolve(target: str, page: Path) -> Path | None:

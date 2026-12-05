@@ -29,10 +29,12 @@ python -m http.server 8000
 │  ├─ newbuild/               Windows 装机软件清单
 │  └─ QR/                     二维码 / 条形码（本地打包 qrcode.min.js、JsBarcode code128）
 ├─ contact/                   与我联系
-├─ more/ now/ posts/          建设中占位页
+├─ more/                     更多（文章与近况入口，白底清单页）
+├─ now/ posts/               建设中占位页
 ├─ assets/
 │  ├─ css/fonts.css           自托管字体（拉丁子集）
 │  ├─ css/soon.css            占位页共用样式
+│  ├─ css/more.css            more 页样式
 │  ├─ css/site-footer.css     全站共用页脚
 │  ├─ css/404.css             404 页样式
 │  ├─ js/hero-carousel.js     首页首屏轮播
@@ -52,7 +54,8 @@ python -m http.server 8000
 - **字体**：全部自托管 `assets/fonts/*.woff2`（Fraunces 600 用于标题，Noto Sans Mono 可变字重 100–900 用于中文与等宽场景），均为拉丁子集。中文由系统中文字体兜底。不要再引入 Google Fonts——国内访问不到，会整站回退字体并拖慢首屏。
 - **首页轮播**：`assets/js/hero-carousel.js`。每次打开随机一张作为起始（随机由 `index.html` 里的内联脚本在解析阶段定好，避免闪图），之后按顺序每 6 秒淡入淡出；悬停、切到后台、系统开启「减少动态效果」时暂停。除当前与下一张外，其余图片在轮到时才加载，不要在 HTML 里直接给 `img` 写 `src`。
 - **图片**：位图统一出 WebP，另附一张 JPEG 给极端情况兜底；裁切优先保留下半部分（`object-position: 50% 100%`）。favicon 全站共用一个 `/favicon.svg`，并附 `/favicon.ico`（16/32/48 三尺寸）兜底老浏览器。
-- **占位页**：`more / now / posts` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
+- **占位页**：`now / posts` 共用 `assets/css/soon.css` + `assets/js/soon.js`，改文案只改 `soon.js` 里的 `PAGES`，不要复制整页 HTML。
+- **更多页**：`/more/` 是独立的极简清单页（`assets/css/more.css`），白底、980 宽、无页脚，底部只留「返回首页」。新增条目按 `.row` 结构加一行即可（编号 / 名称 / 说明 / 状态）。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
 - **首页入口**：首屏底部四个链接——网址导航 `/123/`、创意工坊 `/creative/`、更多 `/more/`、与我联系 `/contact/`。新增入口加在 `.hero-links` 里即可，样式由 `style.css` 统一控制。
