@@ -30,6 +30,7 @@ python -m http.server 8000
 │  └─ QR/                     二维码 / 条形码（本地打包 qrcode.min.js、JsBarcode code128）
 ├─ contact/                   与我联系
 ├─ more/                     更多（随笔与此刻的入口，白底清单页）
+├─ changelog/                更新日志（由 scripts/gen_changelog.py 从 CHANGELOG.md 生成）
 ├─ posts/                    随笔（纯文字占位页）
 ├─ now/                      此刻（纯文字占位页）
 ├─ assets/
@@ -44,6 +45,7 @@ python -m http.server 8000
 │     ├─ og-cover.jpg         社媒分享封面 1200×630
 │     └─ home/slides/         首页轮播图 14 张，每张横版 6 档 + 竖版 5 档（WebP）+ 1 张 JPEG 兜底
 ├─ scripts/check_site.py      站点自检脚本
+├─ scripts/gen_changelog.py   从 CHANGELOG.md 生成 /changelog/ 页面
 ├─ scripts/build.mjs          构建脚本（压缩 → dist/）
 └─ .github/workflows/         CI：站点自检、构建发布
 ```
@@ -53,6 +55,7 @@ python -m http.server 8000
 - **字体**：全部自托管 `assets/fonts/*.woff2`（Fraunces 600 用于标题，Noto Sans Mono 可变字重 100–900 用于中文与等宽场景），均为拉丁子集。中文由系统中文字体兜底。不要再引入 Google Fonts——国内访问不到，会整站回退字体并拖慢首屏。
 - **首页轮播**：`assets/js/hero-carousel.js`。每次打开随机一张作为起始（随机由 `index.html` 里的内联脚本在解析阶段定好，避免闪图），之后按顺序每 6 秒淡入淡出；悬停、切到后台、系统开启「减少动态效果」时暂停。除当前与下一张外，其余图片在轮到时才加载，不要在 HTML 里直接给 `img` 写 `src`。
 - **图片**：位图统一出 WebP，另附一张 JPEG 给极端情况兜底；裁切优先保留下半部分（`object-position: 50% 100%`）。favicon 全站共用一个 `/favicon.svg`，并附 `/favicon.ico`（16/32/48 三尺寸）兜底老浏览器。
+- **更新日志**：`/changelog/` 由 `python scripts/gen_changelog.py` 从 `CHANGELOG.md` 生成，不要手改 HTML。发版时先改 CHANGELOG.md，再跑一次脚本；首页右下角的版本标（`.hero-badge`）与 `<meta name="version">` 要手动一起改。
 - **文字页**：`/more/`、`/posts/`（随笔）、`/now/`（此刻）共用 `assets/css/text-page.css`——白底、980 宽、衬线大标题、无页脚，底部只留返回链接。新增条目按 `.row` 结构加一行（编号 / 名称 / 说明 / 状态）；占位段落用 `.note`。
 - **工具卡片**：`creative/index.html` 的卡片是静态 HTML（`.tool-card` + `data-category`），JS 只负责筛选与计数。新增工具就在 `#toolsGrid` 里加一个 `<a class="tool-card">`，不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。

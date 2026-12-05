@@ -108,6 +108,52 @@ h1 {
     white-space: nowrap;
 }
 
+/* ---------- 更新日志 ---------- */
+.log {
+    margin-top: clamp(40px, 6vh, 56px);
+}
+
+.log-group + .log-group {
+    margin-top: 40px;
+}
+
+.log-group h2 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-page-muted);
+}
+
+.entry {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 18px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--text-page-line);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.entry .ver {
+    font-size: 12.5px;
+    color: var(--text-page-muted);
+    white-space: nowrap;
+}
+
+.entry .what {
+    color: var(--text-page-body);
+}
+
+@media (max-width: 640px) {
+    .entry {
+        grid-template-columns: 64px 1fr;
+        gap: 12px;
+        font-size: 13.5px;
+    }
+}
+
 /* ---------- 返回按钮（居中胶囊） ---------- */
 .back {
     display: flex;
