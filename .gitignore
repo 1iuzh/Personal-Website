@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .DS_Store
+
+# 本地临时草稿（设计稿、测试页）
+_mock/
+_test/
+
