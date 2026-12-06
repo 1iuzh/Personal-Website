@@ -131,6 +131,25 @@ pnpm run build    # 生成 dist/
 最后记得同步升版本号（`<meta name="version">`、首页徽标、`package.json`）、写 `CHANGELOG.md`，
 再跑 `python scripts/gen_changelog.py` 重新生成日志页。
 
+### 自动更新（electron-updater）
+
+Markora 从 1.12.4 起带自动更新：启动 10 秒后检查，发现新版本提示，用户点「下载更新」才下载，
+下载完成后可「重启并安装」；差的 blockmap 让升级只下变化的块。
+
+接这套东西时踩过三个坑，改打包流程时要留意：
+
+1. **`--prepackaged` 不生成 `resources/app-update.yml`**。electron-updater 在**下载阶段**才会读它
+   （要 `updaterCacheDirName`），缺失报 `ENOENT`，表现为「能检查到新版本，点下载更新就失败」。
+   现在由 `scripts/pack-app.mjs` 生成，`src/main/updater.ts` 运行时也会兜底补写。
+2. **`externalizeDepsPlugin()` 会把生产依赖排除出主进程 bundle**，而 `pack-app.mjs` 只往 asar 里拷
+   `katex` / `highlight.js`。主进程用到的依赖要么用 `exclude` 打进 bundle（`electron-updater` 就是这么做的），
+   要么记得一起拷进 asar，否则安装后启动报 `Cannot find module`。
+3. **Releases 必须同时上传三个文件**：安装包、`.exe.blockmap`、`latest.yml`。
+   少 `latest.yml` 检查不到更新，少 `.blockmap` 只能全量下载。
+
+更新源固定为公开仓库 `1iuzh/Markora-downloads`（源码仓库保持 private），
+`autoUpdater.setFeedURL()` 已显式指定，不依赖包内配置。
+
 判断链接是否可用，不用真下载，发一个 HEAD 请求即可：
 
 ```powershell
