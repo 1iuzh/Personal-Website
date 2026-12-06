@@ -1,5 +1,6 @@
 # 更新记录
 
+- 6.32.0 Markora 页面接入 1.12.1（Markora-downloads），标注支持自动更新
 - 6.31.1 README 补「软件发版的固定流程」：打包 → 发 Release → 算哈希 → 改页面三处
 - 6.31.0 Markora 接入 Releases 下载（113.2 MB）；下载卡样式抽成共用 app-download.css
 - 6.30.0 创意工坊按「在线应用 / 可下载软件」分组，搜索跨组过滤
