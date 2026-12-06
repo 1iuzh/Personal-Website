@@ -42,6 +42,8 @@ const stats = { html: 0, css: 0, js: 0, copied: 0, bytesIn: 0, bytesOut: 0 };
 function shouldSkip(name) {
   if (IGNORE.has(name)) return true;
   if (name.startsWith('.') && !KEEP_DOTFILES.has(name)) return true;
+  // _mock / _test 这类下划线开头的是本地草稿，不进产物
+  if (name.startsWith('_')) return true;
   return false;
 }
 
