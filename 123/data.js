@@ -13,19 +13,14 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://claude.ai/",
       },
       {
-        name: "Grok",
-        url: "https://grok.com/",
-        icon: "https://api.xinac.net/icon/?url=https://grok.com/",
-      },
-      {
         name: "Gemini",
         url: "https://gemini.google.com/",
         icon: "https://api.xinac.net/icon/?url=https://gemini.google.com/",
       },
       {
-        name: "Kimi",
-        url: "https://kimi.moonshot.cn/",
-        icon: "https://api.xinac.net/icon/?url=https://kimi.moonshot.cn/",
+        name: "Grok",
+        url: "https://grok.com/",
+        icon: "https://api.xinac.net/icon/?url=https://grok.com/",
       },
       {
         name: "Deepseek",
@@ -33,19 +28,19 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://chat.deepseek.com/",
       },
       {
-        name: "千问",
-        url: "https://www.qianwen.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.qianwen.com/",
-      },
-      {
-        name: "Qwen.ai",
-        url: "https://chat.qwen.ai/",
-        icon: "https://api.xinac.net/icon/?url=https://chat.qwen.ai/",
-      },
-      {
         name: "豆包",
         url: "https://www.doubao.com/chat/",
         icon: "https://api.xinac.net/icon/?url=https://www.doubao.com/chat/",
+      },
+      {
+        name: "Kimi",
+        url: "https://www.kimi.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.kimi.com/",
+      },
+      {
+        name: "千问",
+        url: "https://www.qianwen.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.qianwen.com/",
       },
       {
         name: "智谱清言",
@@ -58,14 +53,14 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://yuanbao.tencent.com/chat/",
       },
       {
+        name: "WorkBuddy",
+        url: "https://www.workbuddy.cn/",
+        icon: "https://api.xinac.net/icon/?url=https://www.workbuddy.cn/",
+      },
+      {
         name: "蚂蚁阿福",
         url: "https://chat.antafu.com/",
         icon: "https://api.xinac.net/icon/?url=https://chat.antafu.com/",
-      },
-      {
-        name: "全球AI简报",
-        url: "https://ai.xphub.dev/",
-        icon: "https://api.xinac.net/icon/?url=https://ai.xphub.dev/",
       },
     ],
   },
@@ -828,6 +823,11 @@ const navData = [
     title: "软件资源",
     links: [
       {
+        name: "常用软件下载",
+        url: "https://liuzhangbin.com/creative/newbuild/",
+        icon: "https://api.xinac.net/icon/?url=https://liuzhangbin.com/creative/newbuild/",
+      },
+      {
         name: "果核剥壳",
         url: "https://www.ghxi.com/",
         icon: "https://api.xinac.net/icon/?url=https://www.ghxi.com/",
@@ -1031,11 +1031,6 @@ const navData = [
         name: "Steam",
         url: "https://store.steampowered.com/about/",
         icon: "https://api.xinac.net/icon/?url=https://store.steampowered.com/about/",
-      },
-      {
-        name: "常用软件下载",
-        url: "https://liuzhangbin.com/creative/newbuild/",
-        icon: "https://api.xinac.net/icon/?url=https://liuzhangbin.com/creative/newbuild/",
       },
     ],
   },
