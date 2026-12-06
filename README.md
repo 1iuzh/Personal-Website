@@ -99,6 +99,44 @@ pnpm run build    # 生成 dist/
 
 `CNAME` 指向 `liuzhangbin.com`；`.nojekyll` 用于关闭 Jekyll 处理。
 
+### 软件发版的固定流程
+
+站上的「可下载软件」（Hash Checker、Markora）按体积分两条路：
+
+| 体积 | 存放位置 | 页面上的链接 |
+| --- | --- | --- |
+| < 100 MB | 站点仓库的 `creative/<工具>/` | 相对路径，例如 `HashChecker-v2.5.1.exe` |
+| ≥ 100 MB | 公开分发仓库 `1iuzh/downloads` 的 Releases | 资产的完整直链 |
+
+> GitHub 单文件上限 100 MB；Releases 资产可到 2 GB，且分发仓库里不含源码，源码仓库继续 private。
+> 网盘不作为主链接：需要登录、有广告、链接会失效。
+
+新版本按下面四步走：
+
+1. **打包**，产出新的安装包（如 `Setup-Markora-1.12.0.exe`）。
+2. **发 Release**：打开 `https://github.com/1iuzh/downloads/releases/new`，tag 用 `<小写工具名>-v<版本>`
+   （如 `markora-v1.12.0`），标题写 `Markora v1.12.0`，把安装包拖进附件区，勾掉 Pre-release，发布。
+   - 仓库必须先有一次提交，否则空仓库无法打 tag。
+3. **算哈希**，在 Windows 上：
+   ```powershell
+   Get-FileHash .\Setup-Markora-1.12.0.exe -Algorithm SHA256
+   ```
+   也可以对照 GitHub API 返回的 `digest` 字段，两者应一致。
+4. **改页面三处**（以 Markora 为例，文件 `creative/markora/index.html`）：
+   - 下载按钮的 `href` 换成新资产的直链
+     `https://github.com/1iuzh/downloads/releases/download/markora-v1.12.0/Setup-Markora-1.12.0.exe`
+   - `<code id="shaValue">` 里的哈希换成新的
+   - `.app-main span` 里的版本号与体积（如 `v1.12.0 · 113.2 MB`）
+
+最后记得同步升版本号（`<meta name="version">`、首页徽标、`package.json`）、写 `CHANGELOG.md`，
+再跑 `python scripts/gen_changelog.py` 重新生成日志页。
+
+判断链接是否可用，不用真下载，发一个 HEAD 请求即可：
+
+```powershell
+(Invoke-WebRequest -Uri "<资产直链>" -Method Head -MaximumRedirection 5).StatusCode
+```
+
 ## 已知事项
 
 - 仓库体积主要来自首页 14 张轮播图的 168 个切片（约 18 MB）。访客实际只下载其中 1–2 张，按视口与 DPR 自动选择档位。
