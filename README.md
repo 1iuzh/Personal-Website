@@ -59,7 +59,7 @@ python -m http.server 8000
 - **图片**：位图统一出 WebP，另附一张 JPEG 给极端情况兜底；裁切优先保留下半部分（`object-position: 50% 100%`）。favicon 全站共用一个 `/favicon.svg`，并附 `/favicon.ico`（16/32/48 三尺寸）兜底老浏览器。
 - **更新日志**：`/changelog/` 由 `python scripts/gen_changelog.py` 从 `CHANGELOG.md` 生成，不要手改 HTML。发版时先改 CHANGELOG.md，再跑一次脚本；首页右下角的版本标（`.hero-badge`）与 `<meta name="version">` 要手动一起改。
 - **文字页**：`/more/`、`/posts/`（随笔）、`/now/`（此刻）共用 `assets/css/text-page.css`——白底、980 宽、衬线大标题、无页脚，底部只留返回链接。新增条目按 `.row` 结构加一行（编号 / 名称 / 说明 / 状态）；占位段落用 `.note`。
-- **工具卡片**：`creative/index.html` 的卡片是静态 HTML（`.tool-card` + `data-category`），JS 只负责筛选与计数；**卡片顺序即展示顺序，新增工具追加到末尾**。新增工具就在 `#toolsGrid` 末尾加一个 `<a class="tool-card">`，不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。
+- **工具卡片**：`creative/index.html` 的卡片是静态 HTML（`.tool-card`），**没有分类**，页面顶部一个搜索框按名称与说明过滤；JS 只负责搜索、计数与空状态。**卡片顺序即展示顺序，新增工具追加到末尾**。新增工具就在 `#toolsGrid` 末尾加一个 `<a class="tool-card">`（名称写在 `<h3>`、说明写在 `<p>`，搜索会一并匹配），不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
 - **首页入口**：首屏底部四个链接——网址导航 `/123/`、创意工坊 `/creative/`、更多 `/more/`、与我联系 `/contact/`。新增入口加在 `.hero-links` 里即可，样式由 `style.css` 统一控制。
