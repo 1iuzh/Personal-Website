@@ -927,11 +927,6 @@ const navData = [
         url: "https://www.wepe.com.cn/",
         icon: "https://api.xinac.net/icon/?url=https://www.wepe.com.cn/",
       },
-      {
-        name: "Intel ARK",
-        url: "https://www.intel.cn/content/www/cn/zh/ark.html",
-        icon: "https://api.xinac.net/icon/?url=https://www.intel.cn/",
-      },
     ],
   },
   {
@@ -1026,6 +1021,11 @@ const navData = [
         name: "Intel 驱动",
         url: "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
         icon: "https://api.xinac.net/icon/?url=https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      },
+      {
+        name: "Intel ARK",
+        url: "https://www.intel.cn/content/www/cn/zh/ark.html",
+        icon: "https://api.xinac.net/icon/?url=https://www.intel.cn/",
       },
       {
         name: "Steam",
