@@ -3,8 +3,10 @@
  * - 每次打开随机一张作为起始（随机由 index.html 里的内联脚本先定，这里读回来）
  * - 之后按顺序播放（下一张 → 循环回第一张）
  * - 只提前加载"当前 + 下一张"，其余轮到时才加载
- * - 鼠标悬停暂停、标签页切到后台暂停
- * - 系统开启「减少动态效果」时就停在起始那张
+ * - 标签页切到后台时暂停；系统开启「减少动态效果」时只停在起始那张
+ *
+ * 不响应鼠标悬停：首屏是满屏的，指针一进来就暂停、且几乎不会再"移出"，
+ * 等于把轮播永久停住（曾经因此出现"背景不切换"的问题）。
  */
 (function () {
   var carousel = document.querySelector('[data-hero-carousel]');
@@ -16,7 +18,6 @@
   var INTERVAL = 6000;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var timer = null;
-  var paused = false;
 
   var index = slides.findIndex(function (slide) {
     return slide.classList.contains('is-active');
@@ -61,7 +62,7 @@
   }
 
   function start() {
-    if (timer !== null || paused || reduce.matches) return;
+    if (timer !== null || reduce.matches) return;
     timer = window.setInterval(function () {
       show(nextOf(index));
     }, INTERVAL);
@@ -74,21 +75,9 @@
   }
 
   function sync() {
-    if (paused || document.hidden || reduce.matches) stop();
+    if (document.hidden || reduce.matches) stop();
     else start();
   }
-
-  var hero = carousel.closest('.hero-photo') || carousel;
-
-  hero.addEventListener('mouseenter', function () {
-    paused = true;
-    sync();
-  });
-
-  hero.addEventListener('mouseleave', function () {
-    paused = false;
-    sync();
-  });
 
   document.addEventListener('visibilitychange', sync);
 
