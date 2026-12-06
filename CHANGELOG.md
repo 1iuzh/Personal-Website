@@ -1,5 +1,6 @@
 # 更新记录
 
+- 6.26.3 Hash Checker 下载区改为横条 CTA（左标题 + 右按钮，虚线下放校验）
 - 6.26.2 Hash Checker 页下载按钮居中，哈希值点击即复制
 - 6.26.1 Hash Checker 页字号整体上调；拖拽说明去掉源码相关表述
 - 6.26.0 新增 Hash Checker 介绍页（creative/hashchecker/）与下载；修工具页 og 图引用

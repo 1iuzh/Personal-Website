@@ -79,24 +79,30 @@
     <div class="card">
       <h2>下载 <span class="tag">// download</span></h2>
 
-      <div class="download-meta">
-        <span>版本 v2.5.1</span>
-        <span>Windows 64 位</span>
-        <span>14.6 MB</span>
-        <span>MIT 协议</span>
+      <div class="dl-bar">
+        <div class="dl-main">
+          <b>下载 Windows 版</b>
+          <div class="dl-meta">
+            <span>v2.5.1</span>
+            <span>64 位</span>
+            <span>14.6 MB</span>
+            <span>MIT 协议</span>
+          </div>
+        </div>
+        <a class="btn-download" href="HashChecker-v2.5.1.exe" download>下载</a>
       </div>
 
-      <a class="btn-download" href="HashChecker-v2.5.1.exe" download>下载 HashChecker-v2.5.1.exe</a>
+      <div class="dl-foot">
+        <div class="sha">
+          <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
+          <code id="shaValue" role="button" tabindex="0" title="点击复制">45C655217901E53DB3ABB670A6AD5E19657BE9E30D9BBB7CCBD09D68F2F931BD</code>
+        </div>
 
-      <div class="sha">
-        <span class="label">SHA256 <span class="copied" id="shaTip" aria-live="polite"></span></span>
-        <code id="shaValue" role="button" tabindex="0" title="点击复制">45C655217901E53DB3ABB670A6AD5E19657BE9E30D9BBB7CCBD09D68F2F931BD</code>
+        <p class="hint">
+          单文件绿色版，双击即用。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
+          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\HashChecker-v2.5.1.exe -Algorithm SHA256</code>
+        </p>
       </div>
-
-      <p class="hint">
-        单文件绿色版，双击即用。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
-        下载后可用 PowerShell 自行核对：<code>Get-FileHash .\HashChecker-v2.5.1.exe -Algorithm SHA256</code>
-      </p>
     </div>
 
     <div class="card">
