@@ -89,8 +89,8 @@
       <a class="btn-download" href="HashChecker-v2.5.1.exe" download>下载 HashChecker-v2.5.1.exe</a>
 
       <div class="sha">
-        <span class="label">SHA256</span>
-        <code>45C655217901E53DB3ABB670A6AD5E19657BE9E30D9BBB7CCBD09D68F2F931BD</code>
+        <span class="label">SHA256 <span class="copied" id="shaTip" aria-live="polite"></span></span>
+        <code id="shaValue" role="button" tabindex="0" title="点击复制">45C655217901E53DB3ABB670A6AD5E19657BE9E30D9BBB7CCBD09D68F2F931BD</code>
       </div>
 
       <p class="hint">
@@ -141,6 +141,54 @@
       <div class="footer-meta"><span>© 2021–2026 LIUZHANGBIN.</span><span>Made with curiosity.</span></div>
     </div>
   </footer>
+
+  <script>
+    // 点击哈希值复制到剪贴板（附带键盘支持与失败兜底）
+    (function () {
+      var code = document.getElementById('shaValue');
+      var tip = document.getElementById('shaTip');
+      if (!code) return;
+
+      function flash(text) {
+        if (!tip) return;
+        tip.textContent = text;
+        window.setTimeout(function () { tip.textContent = ''; }, 1600);
+      }
+
+      function fallback(text, done) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
+        document.body.removeChild(area);
+      }
+
+      function copy() {
+        var text = code.textContent.trim();
+        var done = function () { flash('已复制'); };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallback(text, done);
+          });
+        } else {
+          fallback(text, done);
+        }
+      }
+
+      code.addEventListener('click', copy);
+      code.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          copy();
+        }
+      });
+    })();
+  </script>
 
 </body>
 
