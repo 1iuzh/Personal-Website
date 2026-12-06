@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6ff" />
+  <meta name="description" content="Hash Checker：Windows 单文件哈希校验工具，一次算完 MD5 / SHA1 / SHA256 / SHA512，支持批量、拖拽与快速校验。">
+  <link rel="canonical" href="https://liuzhangbin.com/creative/hashchecker/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Liuzhangbin" />
+  <meta property="og:title" content="Hash Checker · 文件哈希值校验工具 - Liuzhangbin.com" />
+  <meta property="og:description" content="Windows 单文件哈希校验工具：一次算完 MD5 / SHA1 / SHA256 / SHA512，支持批量、拖拽与快速校验。">
+  <meta property="og:url" content="https://liuzhangbin.com/creative/hashchecker/" />
+  <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hash Checker · 文件哈希值校验工具 - Liuzhangbin.com" />
+  <meta name="twitter:description" content="Windows 单文件哈希校验工具：一次算完 MD5 / SHA1 / SHA256 / SHA512。">
+  <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
+  <title>Hash Checker · 文件哈希值校验工具 - Liuzhangbin.com</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="hashchecker.css" />
+  <link rel="stylesheet" href="/creative/tokens.css" />
+  <link rel="stylesheet" href="/creative/ui.css" />
+  <link rel="stylesheet" href="/assets/css/site-footer.css" />
+</head>
+
+<body>
+
+  <main id="main" class="page">
+
+    <div class="hero">
+      <div class="eyebrow">TOOL · HASH CHECKER</div>
+      <h1>Hash Checker</h1>
+      <p class="subtitle">文件哈希值校验工具：一次算完四种哈希</p>
+    </div>
+
+    <p class="intro">
+      把文件拖进来点一下，MD5 / SHA1 / SHA256 / SHA512 四种哈希一起算出来；
+      把官网给的校验值粘进右侧，立刻告诉你对不对。单文件绿色版，拷到 U 盘就能用。
+    </p>
+
+    <div class="points">
+      <div class="point">
+        <b>四种算法一次算完</b>
+        <p>文件只从磁盘读一遍，同时喂给四个 hasher——不是算四遍。</p>
+      </div>
+      <div class="point">
+        <b>大文件也不卡</b>
+        <p>分块读取，1 KB 和 100 GB 的处理方式完全一样。</p>
+      </div>
+      <div class="point">
+        <b>绿色单文件</b>
+        <p>一个 exe，不写注册表，换台电脑直接跑。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>功能 <span class="tag">// features</span></h2>
+      <ul class="features">
+        <li><b>四种算法</b> · MD5 / SHA1 / SHA256 / SHA512 一次读完文件全算出来</li>
+        <li><b>批量表格</b> · 名称 / 大小 / 状态 / 用时一屏可见</li>
+        <li><b>大文件友好</b> · 每块 1 MB，内存占用恒定</li>
+        <li><b>界面不卡</b> · 哈希计算和文件检查都在后台线程</li>
+        <li><b>拖拽添加</b> · 文件直接拖进列表；未装拖拽库时自动降级为按钮选择</li>
+        <li><b>快速校验</b> · 粘贴校验值，按长度自动识别算法，实时给出一致 / 不一致</li>
+        <li><b>单文件操作</b> · 重算、复制、移除，双击行也能重算</li>
+        <li><b>关键字筛选</b> · 文件多时即时过滤</li>
+        <li><b>点击即复制</b> · 单行复制，也能整块复制（文件名 / 路径 / 大小 / 四种哈希）</li>
+        <li><b>中英切换</b> · 右上角一键切换，表头与统计一起变</li>
+        <li><b>高 DPI 适配</b> · 按系统缩放等比放大</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>下载 <span class="tag">// download</span></h2>
+
+      <div class="download-meta">
+        <span>版本 v2.5.1</span>
+        <span>Windows 64 位</span>
+        <span>14.6 MB</span>
+        <span>MIT 协议</span>
+      </div>
+
+      <a class="btn-download" href="HashChecker-v2.5.1.exe" download>下载 HashChecker-v2.5.1.exe</a>
+
+      <div class="sha">
+        <span class="label">SHA256</span>
+        <code>45C655217901E53DB3ABB670A6AD5E19657BE9E30D9BBB7CCBD09D68F2F931BD</code>
+      </div>
+
+      <p class="hint">
+        单文件绿色版，双击即用。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
+        下载后可用 PowerShell 自行核对：<code>Get-FileHash .\HashChecker-v2.5.1.exe -Algorithm SHA256</code>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>三步上手 <span class="tag">// quick start</span></h2>
+      <ol class="steps">
+        <li><b>添加文件</b> —— 点「+ 添加文件」可 Ctrl 多选，或直接把文件拖进左侧列表</li>
+        <li><b>开始计算</b> —— 点「▶ 开始计算」，状态列实时显示百分比</li>
+        <li><b>核对结果</b> —— 点任意一行哈希即复制；把期望值粘进右侧「快速校验」</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>常见问题 <span class="tag">// faq</span></h2>
+      <dl class="faq">
+        <dt>为什么提示「未知发布者」？</dt>
+        <dd>个人打包、未做代码签名。点「更多信息 → 仍要运行」即可。</dd>
+
+        <dt>拖拽没反应？</dt>
+        <dd>拖拽依赖 tkinterdnd2；exe 版已内置，从源码运行需自行安装，未装时会自动降级为按钮选择。</dd>
+
+        <dt>双击就退出，看不到报错？</dt>
+        <dd>exe 同目录会生成 <code>HashChecker_error.log</code>，把里面的内容发我就能定位。</dd>
+
+        <dt>能拖整个文件夹吗？</dt>
+        <dd>暂不递归：文件夹会被跳过并在状态栏计数，避免大目录扫描把界面卡住。</dd>
+      </dl>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand"><span class="dot"></span><b>LIUZHANGBIN</b><span class="tagline">个人工具集</span></div>
+        <nav class="footer-links" aria-label="站内链接">
+          <a href="/123/">网址导航</a>
+          <a href="/creative/">创意工坊</a>
+          <a href="/">返回首页</a>
+          <a href="/contact/">与我联系</a>
+        </nav>
+      </div>
+      <div class="footer-meta"><span>© 2021–2026 LIUZHANGBIN.</span><span>Made with curiosity.</span></div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
