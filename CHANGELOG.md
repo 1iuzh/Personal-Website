@@ -1,5 +1,6 @@
 # 更新记录
 
+- 6.32.3 Markora 更新到 1.12.4（修复下载更新 ENOENT app-update.yml）
 - 6.32.2 Markora 更新到 1.12.3（手册致谢措辞），用于验证自动更新
 - 6.32.1 Markora 更新到 1.12.2（修复启动缺模块），链接与 SHA256 同步
 - 6.32.0 Markora 页面接入 1.12.1（Markora-downloads），标注支持自动更新
