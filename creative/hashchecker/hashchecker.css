@@ -82,43 +82,50 @@
 }
 
 /* ---------- 下载区 ---------- */
-.dl-bar {
+.app {
     display: flex;
     align-items: center;
     gap: 20px;
 }
 
-.dl-main {
+.app-icon {
+    width: 72px;
+    height: 72px;
+    flex: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px -14px rgba(30, 44, 110, 0.5);
+}
+
+.app-main {
     flex: 1;
     min-width: 0;
 }
 
-.dl-main b {
+.app-main b {
     display: block;
     margin-bottom: 6px;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 600;
     color: var(--ink);
 }
 
-.dl-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
+.app-main span {
     font-size: 14.5px;
+    line-height: 1.7;
     color: var(--muted);
 }
 
 .dl-foot {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px dashed var(--line);
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-soft);
 }
 
 .btn-download {
     display: inline-flex;
     flex: none;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     padding: 13px 28px;
     font-size: 16px;
@@ -283,10 +290,24 @@
 }
 
 @media (max-width: 760px) {
-    .dl-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+    .app {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .app-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+    }
+
+    .app-main b {
+        font-size: 19px;
+    }
+
+    .app .btn-download {
+        width: 100%;
+        margin-top: 4px;
     }
 
     .points {
