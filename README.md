@@ -29,7 +29,7 @@ python -m http.server 8000
 │  ├─ newbuild/               Windows 装机软件清单
 │  ├─ QR/                     二维码 / 条形码（本地打包 qrcode.min.js、JsBarcode code128）
 │  ├─ hashchecker/            Hash Checker 介绍页 + 单文件 exe（14.6 MB）
-│  └─ markora/                Markora 介绍页（暂不提供下载）
+│  └─ markora/                Markora 介绍页 + Releases 下载
 ├─ contact/                   与我联系
 ├─ more/                     更多（随笔与此刻的入口，白底清单页）
 ├─ changelog/                更新日志（由 scripts/gen_changelog.py 从 CHANGELOG.md 生成）
@@ -55,6 +55,7 @@ python -m http.server 8000
 ## 约定
 
 - **字体**：全部自托管 `assets/fonts/*.woff2`（Fraunces 600 用于标题，Noto Sans Mono 可变字重 100–900 用于中文与等宽场景），均为拉丁子集。中文由系统中文字体兜底。不要再引入 Google Fonts——国内访问不到，会整站回退字体并拖慢首屏。
+- **安装包分发**：单文件小于 100 MB 的直接放站点仓库（如 `creative/hashchecker/HashChecker-*.exe`）；超过 100 MB 的走公开分发仓库 `1iuzh/downloads` 的 Releases——GitHub 单文件上限 100 MB，而 Releases 资产可到 2 GB，且源码仓库可以继续保持 private。页面上务必同时给出 SHA256。
 - **首页轮播**：`assets/js/hero-carousel.js`。每次打开随机一张作为起始（随机由 `index.html` 里的内联脚本在解析阶段定好，避免闪图），之后按顺序每 6 秒淡入淡出；悬停、切到后台、系统开启「减少动态效果」时暂停。除当前与下一张外，其余图片在轮到时才加载，不要在 HTML 里直接给 `img` 写 `src`。
 - **图片**：位图统一出 WebP，另附一张 JPEG 给极端情况兜底；裁切优先保留下半部分（`object-position: 50% 100%`）。favicon 全站共用一个 `/favicon.svg`，并附 `/favicon.ico`（16/32/48 三尺寸）兜底老浏览器。
 - **更新日志**：`/changelog/` 由 `python scripts/gen_changelog.py` 从 `CHANGELOG.md` 生成，不要手改 HTML。发版时先改 CHANGELOG.md，再跑一次脚本；首页右下角的版本标（`.hero-badge`）与 `<meta name="version">` 要手动一起改。

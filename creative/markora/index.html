@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="markora.css" />
   <link rel="stylesheet" href="/creative/tokens.css" />
   <link rel="stylesheet" href="/creative/ui.css" />
+  <link rel="stylesheet" href="/assets/css/app-download.css" />
   <link rel="stylesheet" href="/assets/css/site-footer.css" />
 </head>
 
@@ -73,19 +74,32 @@
     </div>
 
     <div class="card">
-      <h2>当前状态 <span class="tag">// status</span></h2>
+      <h2>下载 <span class="tag">// download</span></h2>
 
-      <div class="status">
-        <img class="status-icon" src="icon.png" width="72" height="72" alt="Markora 图标" decoding="async" />
-        <div class="status-main">
+      <div class="app">
+        <img class="app-icon" src="icon.png" width="72" height="72" alt="Markora 图标" decoding="async" />
+        <div class="app-main">
           <b>Markora</b>
-          <span>当前版本 v1.11.7 · Windows 安装版 · MIT 协议</span>
+          <span>Windows 安装版 · v1.11.7 · 113.2 MB · MIT 协议</span>
         </div>
+        <a class="btn-download"
+          href="https://github.com/1iuzh/downloads/releases/download/markora-v1.11.7/Setup-Markora-1.11.7.exe"
+          rel="noopener">下载</a>
       </div>
 
-      <div class="status-foot">
-        <p>暂未公开下载 —— 目前是自用阶段，想试用可以找我。</p>
-        <a class="btn-contact" href="/contact/">与我联系</a>
+      <div class="dl-foot">
+        <div class="sha">
+          <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
+          <code id="shaValue" role="button" tabindex="0"
+            title="点击复制">4A8B6CE8B388AF11A3E7DA330519082ABBB21ACADE4CFE5CF7D2CC29AD387D49</code>
+        </div>
+
+        <p class="hint">
+          安装包托管在 GitHub Releases（113.2 MB），国内下载可能需要一点时间。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
+        </p>
+        <p class="hint">
+          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\Setup-Markora-1.11.7.exe -Algorithm SHA256</code>
+        </p>
       </div>
     </div>
 
@@ -119,6 +133,52 @@
       <div class="footer-meta"><span>© 2021–2026 LIUZHANGBIN.</span><span>Made with curiosity.</span></div>
     </div>
   </footer>
+
+  <script>
+    // 点击哈希值复制到剪贴板
+    (function () {
+      var code = document.getElementById('shaValue');
+      var tip = document.getElementById('shaTip');
+      if (!code) return;
+
+      function flash(text) {
+        if (!tip) return;
+        tip.textContent = text;
+        window.setTimeout(function () { tip.textContent = ''; }, 1600);
+      }
+
+      function fallback(text, done) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
+        document.body.removeChild(area);
+      }
+
+      function copy() {
+        var text = code.textContent.trim();
+        var done = function () { flash('已复制'); };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+        } else {
+          fallback(text, done);
+        }
+      }
+
+      code.addEventListener('click', copy);
+      code.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          copy();
+        }
+      });
+    })();
+  </script>
 
 </body>
 

@@ -77,83 +77,6 @@
     color: var(--ink);
 }
 
-/* ---------- 现状卡 ---------- */
-.status {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.status-icon {
-    width: 72px;
-    height: 72px;
-    flex: none;
-    border-radius: 16px;
-    box-shadow: 0 10px 24px -14px rgba(30, 44, 110, 0.5);
-}
-
-.status-main {
-    flex: 1;
-    min-width: 0;
-}
-
-.status-main b {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--ink);
-}
-
-.status-main span {
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: var(--muted);
-}
-
-.status-foot {
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line-soft);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 20px;
-}
-
-.status-foot p {
-    flex: 1;
-    min-width: 220px;
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.8;
-    color: var(--body);
-}
-
-.btn-contact {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 24px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--accent-ink);
-    text-decoration: none;
-    background: var(--accent-soft);
-    border-radius: var(--radius-pill);
-    transition: background-color 0.16s ease;
-}
-
-.btn-contact:hover {
-    background: #e2e7ff;
-}
-
-.btn-contact:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-}
-
 /* ---------- FAQ ---------- */
 .faq {
     margin: 0;
@@ -199,29 +122,5 @@
         font-size: 16px;
     }
 
-    .status {
-        flex-wrap: wrap;
-        gap: 16px;
-    }
-
-    .status-icon {
-        width: 60px;
-        height: 60px;
-        border-radius: 14px;
-    }
-
-    .status-main b {
-        font-size: 19px;
-    }
-
-    .btn-contact {
-        width: 100%;
-        justify-content: center;
-    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .btn-contact {
-        transition: none;
-    }
-}
