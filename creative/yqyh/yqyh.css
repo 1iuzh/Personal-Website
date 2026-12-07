@@ -42,37 +42,63 @@
     color: var(--muted);
 }
 
-/* ---------- 界面截图 ---------- */
+/* ---------- 界面截图：白底承托 + 双层阴影，避免和页面底色糊在一起 ---------- */
 .shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 18px;
+}
+
+/* 需要整宽的那几张 */
+.shots figure.wide {
+    grid-column: 1 / -1;
 }
 
 .shots figure {
     margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--line-soft);
-    border-radius: 14px;
-    background: var(--panel-soft);
-}
-
-/* 第一张（浏览态）横跨两列，后面两张并排 */
-.shots figure:first-child {
-    grid-column: 1 / -1;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow:
+        0 24px 48px -32px rgba(30, 44, 110, 0.55),
+        0 2px 8px -4px rgba(30, 44, 110, 0.10);
 }
 
 .shots img {
     display: block;
     width: 100%;
     height: auto;
+    border-radius: 10px;
 }
 
-/* ---------- 功能清单 ---------- */
+.shots figcaption {
+    margin-top: 9px;
+    padding: 0 4px 2px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--faint);
+}
+
+/* ---------- 功能清单（分三组） ---------- */
+.feature-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 28px;
+}
+
+.feature-group h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+}
+
 .features {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 28px;
+    grid-template-columns: 1fr;
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -80,18 +106,22 @@
 
 .features li {
     position: relative;
-    padding: 10px 0 10px 20px;
-    font-size: 15.5px;
-    line-height: 1.75;
+    padding: 9px 0 9px 18px;
+    font-size: 15px;
+    line-height: 1.7;
     color: var(--body);
     border-bottom: 1px solid var(--line-soft);
+}
+
+.features li:last-child {
+    border-bottom: none;
 }
 
 .features li::before {
     content: "";
     position: absolute;
     left: 2px;
-    top: 18px;
+    top: 17px;
     width: 5px;
     height: 5px;
     border-radius: 50%;
@@ -101,6 +131,101 @@
 .features b {
     font-weight: 600;
     color: var(--ink);
+}
+
+/* ---------- 备份与数据 ---------- */
+.backup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.backup-item {
+    padding: 18px 18px 16px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+}
+
+.backup-item > b {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.backup-item b {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.backup-item p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.cloud {
+    margin: 0 0 22px;
+    padding: 18px 20px;
+    background: var(--accent-soft);
+    border-radius: 14px;
+}
+
+.cloud h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--accent-ink);
+}
+
+.cloud p {
+    margin: 0 0 8px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--body);
+}
+
+.cloud ol {
+    margin: 0 0 8px;
+    padding-left: 1.25em;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--body);
+}
+
+.cloud li + li {
+    margin-top: 4px;
+}
+
+.cloud .warn {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.data-tree {
+    margin: 0 0 14px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.9;
+    color: var(--body);
+    background: var(--panel-soft);
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+.data-note {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.85;
+    color: var(--muted);
 }
 
 /* ---------- FAQ ---------- */
@@ -140,7 +265,12 @@
         grid-template-columns: 1fr;
     }
 
-    .features {
+    .feature-groups {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .backup-grid {
         grid-template-columns: 1fr;
     }
 

@@ -5,19 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f6ff" />
-  <meta name="description" content="一期一会：本地优先、一天一篇的加密日记本，绿色免安装，解压即用；整库 AES-256-GCM 加密，不联网、不写注册表。">
+  <meta name="description" content="一期一会：本地优先、一天一篇的加密日记本，绿色免安装。整库 AES-256-GCM 加密，自动备份可放进坚果云、OneDrive 等同步盘。">
   <link rel="canonical" href="https://liuzhangbin.com/creative/yqyh/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liuzhangbin" />
   <meta property="og:title" content="一期一会 · 本地优先的加密日记本 - Liuzhangbin.com" />
-  <meta property="og:description" content="一天一篇，整库加密，解压即用；不联网、不写注册表，数据全在程序文件夹里。">
+  <meta property="og:description" content="一天一篇，整库加密，解压即用；不联网、不写注册表，数据全在程序文件夹里，备份可放同步盘。">
   <meta property="og:url" content="https://liuzhangbin.com/creative/yqyh/" />
   <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="一期一会 · 本地优先的加密日记本 - Liuzhangbin.com" />
-  <meta name="twitter:description" content="一天一篇，整库加密，解压即用；不联网、不写注册表，数据全在程序文件夹里。">
+  <meta name="twitter:description" content="一天一篇，整库加密，解压即用；不联网、不写注册表，数据全在程序文件夹里，备份可放同步盘。">
   <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
   <title>一期一会 · 本地优先的加密日记本 - Liuzhangbin.com</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -63,24 +63,110 @@
     <div class="card">
       <h2>界面 <span class="tag">// screenshots</span></h2>
       <div class="shots">
-        <figure><img src="shot-browse.png" width="980" height="637" alt="一期一会主界面：左侧日历，右侧日记正文" decoding="async" loading="lazy" /></figure>
-        <figure><img src="shot-edit.png" width="470" height="306" alt="编辑态：标题、心情、天气与正文" decoding="async" loading="lazy" /></figure>
-        <figure><img src="shot-review.png" width="470" height="306" alt="回顾页：天数、字数、心情分布与一年热力图" decoding="async" loading="lazy" /></figure>
+        <figure class="wide">
+          <img src="shot-unlock.png" width="980" height="418" alt="解锁页：输入密码或恢复码" decoding="async" loading="lazy" />
+          <figcaption>第一次打开：先设一个密码；已有备份可以直接恢复</figcaption>
+        </figure>
+        <figure>
+          <img src="shot-browse.png" width="470" height="306" alt="浏览态：日历与只读正文" decoding="async" loading="lazy" />
+          <figcaption>浏览态：保存后正文只读，界面收得很干净</figcaption>
+        </figure>
+        <figure>
+          <img src="shot-edit.png" width="470" height="306" alt="编辑态：标题、心情、天气与正文" decoding="async" loading="lazy" />
+          <figcaption>编辑态：心情、天气、标签都在正文上方一行</figcaption>
+        </figure>
+        <figure>
+          <img src="shot-dark.png" width="470" height="306" alt="深色主题" decoding="async" loading="lazy" />
+          <figcaption>深色主题：两套配色，选择会被记住</figcaption>
+        </figure>
+        <figure>
+          <img src="shot-timeline.png" width="470" height="306" alt="时间轴视图" decoding="async" loading="lazy" />
+          <figcaption>时间轴：按日期倒序翻旧日记，也能按标签筛</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="shot-review.png" width="980" height="637" alt="回顾页：天数、字数、心情分布与热力图" decoding="async" loading="lazy" />
+          <figcaption>回顾：本周 / 本月 / 今年的天数字数、连续记录、心情分布，以及一年热力图</figcaption>
+        </figure>
       </div>
     </div>
 
     <div class="card">
       <h2>功能 <span class="tag">// features</span></h2>
-      <ul class="features">
-        <li><b>一天一篇</b> · 左日历右内容，点任意一天就能写，日期与正文一一对应</li>
-        <li><b>三态切换</b> · 编辑 / 浏览 / 保存，保存是显式动作，浏览态只读</li>
-        <li><b>整库加密</b> · AES-256-GCM，密码 scrypt 派生，可另设恢复码</li>
-        <li><b>图片</b> · 粘贴、拖拽或选文件，一次可加多张，加密存盘，点开看大图</li>
-        <li><b>心情与天气</b> · 五档心情按颜色区分；天气分阶段、大气现象、风力三块</li>
-        <li><b>找得回</b> · 全文搜索、时间轴、标签筛选、往年今天</li>
-        <li><b>回顾</b> · 本周 / 本月 / 今年小结（天数、字数、连续、心情分布）+ 一年热力图</li>
-        <li><b>备份与导入</b> · 每周自动备份留最近 8 份；可从 Markdown 文件夹导入旧日记</li>
-      </ul>
+      <div class="feature-groups">
+        <div class="feature-group">
+          <h3>写作</h3>
+          <ul class="features">
+            <li><b>一天一篇</b> · 左日历右内容，点任意一天就能写</li>
+            <li><b>三态切换</b> · 编辑 / 浏览 / 保存，保存是显式动作</li>
+            <li><b>写作手感</b> · 列表自动续行、粘贴网址变链接、Ctrl+K、专注模式</li>
+            <li><b>心情与天气</b> · 五档心情按颜色区分；天气分阶段、大气现象、风力三块</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3>找与回顾</h3>
+          <ul class="features">
+            <li><b>全文搜索</b> · 正文与标题一起搜，结果带上下文</li>
+            <li><b>时间轴</b> · 按日期倒序排列，长文也能一眼扫到</li>
+            <li><b>标签与往年今天</b> · 标签筛选；每年同一天自动并列</li>
+            <li><b>回顾</b> · 周 / 月 / 年小结 + 一年热力图</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3>数据与安全</h3>
+          <ul class="features">
+            <li><b>整库加密</b> · AES-256-GCM，密码 scrypt 派生，可另设恢复码</li>
+            <li><b>图片</b> · 粘贴、拖拽或选文件，加密存盘，点开看大图</li>
+            <li><b>备份</b> · 每 7 天自动一份、留 8 份，也可手动导出加密包</li>
+            <li><b>导入导出</b> · 从 Markdown 文件夹导入；导出 Markdown（含图片）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>备份与数据 <span class="tag">// backup</span></h2>
+
+      <p class="intro" style="margin-bottom:22px">
+        日记只存在这台电脑的一个文件夹里，程序不联网、也不上传任何东西。备份安排一次，之后就能一直生效。
+      </p>
+
+      <div class="backup-grid">
+        <div class="backup-item">
+          <b>自动备份</b>
+          <p>默认关闭。开启时选一个文件夹，立刻存第一份，之后每 7 天一份、只留最近 8 份。每次解锁和保存后都会检查，失败不打断写字。</p>
+        </div>
+        <div class="backup-item">
+          <b>手动导出</b>
+          <p>设置 → 数据与备份 → 导出加密备份，把整库（含密钥）打成一个 zip，默认放在 <code>data\backups\</code>，也可以另选位置。</p>
+        </div>
+        <div class="backup-item">
+          <b>恢复</b>
+          <p>从备份恢复前会自动留一份「恢复前备份」，恢复完程序重启。备份和<b>当时</b>的密码绑定，改过密码就要用旧密码打开旧备份。</p>
+        </div>
+      </div>
+
+      <div class="cloud">
+        <h3>加密备份可以直接放网盘</h3>
+        <p>手动和自动备份都是整库加密的，网盘上只能看到密文和文件名（比如 <code>yqyh-auto-20261207-093000.zip</code>），看不到里面写了什么。两种做法：</p>
+        <ol>
+          <li><b>把自动备份目录指到同步盘</b>：坚果云、OneDrive、iCloud Drive 在本机都有一个同步文件夹，设置里「更改位置」选它，之后每份自动备份直接进云端。</li>
+          <li><b>偶尔手动导出</b>：导出加密备份，存到网盘或 U 盘，换电脑时再导回来。</li>
+        </ol>
+        <p class="warn">两条提醒：密码和恢复码不要和备份放在同一个网盘；「导出 Markdown」是明文，别放公开网盘。</p>
+      </div>
+
+      <div class="data-tree">data\
+├─ journal\    加密日记：正文、图片、历史版本
+├─ key.yqyh    密钥：密码与恢复码在这里校验
+├─ backups\    自动 / 手动备份，safety\ 是恢复前的留底
+└─ runtime\    缓存与日志，删掉只丢窗口位置</div>
+
+      <p class="data-note">
+        备份文件名自带类型和时间：自动 <code>yqyh-auto-年月日-时分秒.zip</code>、手动 <code>yqyh-manual-…</code>、
+        安全副本 <code>yqyh-safety-import-*</code> / <code>yqyh-safety-restore-*</code>。
+        不打开程序也能备份文件直接拷走或删除。
+      </p>
+
     </div>
 
     <div class="card">
@@ -122,14 +208,23 @@
         <dt>日记存在哪？</dt>
         <dd>存在程序文件夹的 <code>data</code> 目录里，整库加密。拷贝整个文件夹就能迁移到另一台电脑，删掉文件夹即彻底删除。</dd>
 
+        <dt>备份放网盘安全吗？</dt>
+        <dd>安全。备份包是整库加密的，网盘只能看到文件名和密文；但密码和恢复码不要和备份放在同一个网盘，否则被一起拿走就失去意义。</dd>
+
+        <dt>换电脑怎么迁移？</dt>
+        <dd>两种都行：把整个程序文件夹拷到新电脑；或者新装后打开「从备份恢复」，选之前导出的加密备份包，用当时的密码进入。</dd>
+
         <dt>忘记密码还能找回吗？</dt>
         <dd>不能。AES-256 加密没有后门，密码丢了就打不开；建议在设置里生成恢复码并单独保存。</dd>
 
         <dt>需要联网吗？</dt>
         <dd>不需要，程序本身不发起网络请求。设置里的「检查更新」只是用浏览器打开本页，不会自动下载任何东西。</dd>
 
-        <dt>怎么升级？</dt>
-        <dd>下载新版本的 zip，覆盖解压到原来的文件夹，<code>data</code> 不动；升级前也可以用「导出加密备份」留一份。</dd>
+        <dt>升级会不会丢数据？</dt>
+        <dd>不会。新版覆盖解压不动 <code>data</code>；稳妥一点，升级前先「导出加密备份」留一份。</dd>
+
+        <dt>改过密码，旧备份还能用吗？</dt>
+        <dd>能用，但要用<b>备份当时的密码</b>（或当时的恢复码）。所以改密码之前，建议先导出一份新备份。</dd>
       </dl>
     </div>
 
