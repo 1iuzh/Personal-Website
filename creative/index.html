@@ -91,18 +91,30 @@
   .idx-search {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
     margin: 1.35rem 0 2rem;
-    padding: 0 2px 0.6rem;
-    border-bottom: 1px solid var(--line);
+    padding: 0.72rem 0.95rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 12px 26px -24px rgba(30, 44, 110, 0.65);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .idx-search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.16), 0 12px 26px -24px rgba(67, 97, 238, 0.55);
   }
 
   .idx-search svg {
     flex: none;
-    width: 0.95rem;
-    height: 0.95rem;
-    color: var(--faint);
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted);
+    transition: color 0.15s ease;
   }
+
+  .idx-search:focus-within svg { color: var(--accent); }
 
   .idx-search input {
     flex: 1;
@@ -112,11 +124,11 @@
     outline: 0;
     background: transparent;
     font-family: var(--sans);
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--ink);
   }
 
-  .idx-search input::placeholder { color: var(--faint); }
+  .idx-search input::placeholder { color: var(--muted); }
 
   .idx-search kbd {
     flex: none;
