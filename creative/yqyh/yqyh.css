@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .intro {
-    max-width: 34em;
+    max-width: 46em;
     margin: 0 0 34px;
     font-size: 19px;
     line-height: 1.95;
@@ -107,6 +107,16 @@
 
 .lightbox.is-open {
     display: flex;
+}
+
+.lightbox.is-loading::after {
+    content: "加载大图…";
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.75);
 }
 
 .lightbox img {
@@ -347,6 +357,10 @@
     .intro,
     .backup-lead {
         font-size: 18px;
+    }
+
+    .intro br {
+        display: none;
     }
 
     .backup-lead br {

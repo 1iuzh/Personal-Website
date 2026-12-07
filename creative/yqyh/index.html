@@ -37,11 +37,11 @@
     <div class="hero">
       <div class="eyebrow">TOOL · OFFLINE DIARY</div>
       <h1>一期一会</h1>
-      <p class="subtitle">本地优先、一天一篇的日记本</p>
+      <p class="subtitle">离线、轻量、免安装的个人日记本程序</p>
     </div>
 
     <p class="intro">
-      解压即用。写的时候手动保存，保存后变成一张干净的只读页面；离开电脑自动上锁。
+      解压即用，写的时候手动保存，保存后变成一张干净的只读页面。<br>离开电脑自动上锁，
       整库加密、不联网、不写注册表，整个文件夹拷走就能换一台电脑接着写。
     </p>
 
@@ -64,37 +64,37 @@
       <h2>界面 <span class="tag">// screenshots</span></h2>
       <div class="shots">
         <figure class="wide">
-          <a class="shot-link" href="shot-unlock.png">
+          <a class="shot-link" href="full-unlock.webp">
             <img src="shot-unlock.png" width="980" height="637" alt="解锁页：第一次打开先设一个密码，也可以从备份恢复" decoding="async" loading="lazy" />
           </a>
           <figcaption>第一次打开：先设一个密码；已有备份可以直接恢复</figcaption>
         </figure>
         <figure>
-          <a class="shot-link" href="shot-browse.png">
+          <a class="shot-link" href="full-browse.webp">
             <img src="shot-browse.png" width="470" height="306" alt="浏览态：日历与只读正文" decoding="async" loading="lazy" />
           </a>
           <figcaption>浏览态：保存后正文只读，界面收得很干净</figcaption>
         </figure>
         <figure>
-          <a class="shot-link" href="shot-edit.png">
+          <a class="shot-link" href="full-edit.webp">
             <img src="shot-edit.png" width="470" height="306" alt="编辑态：标题、心情、天气与正文" decoding="async" loading="lazy" />
           </a>
           <figcaption>编辑态：心情、天气、标签都在正文上方一行</figcaption>
         </figure>
         <figure>
-          <a class="shot-link" href="shot-dark.png">
+          <a class="shot-link" href="full-dark.webp">
             <img src="shot-dark.png" width="470" height="306" alt="深色主题" decoding="async" loading="lazy" />
           </a>
           <figcaption>深色主题：两套配色，选择会被记住</figcaption>
         </figure>
         <figure>
-          <a class="shot-link" href="shot-timeline.png">
+          <a class="shot-link" href="full-timeline.webp">
             <img src="shot-timeline.png" width="470" height="306" alt="时间轴视图" decoding="async" loading="lazy" />
           </a>
           <figcaption>时间轴：按日期倒序翻旧日记，也能按标签筛</figcaption>
         </figure>
         <figure class="wide">
-          <a class="shot-link" href="shot-review.png">
+          <a class="shot-link" href="full-review.webp">
             <img src="shot-review.png" width="980" height="637" alt="回顾页：天数、字数、心情分布与热力图" decoding="async" loading="lazy" />
           </a>
           <figcaption>回顾：本周 / 本月 / 今年的天数字数、连续记录、心情分布，以及一年热力图</figcaption>
@@ -141,9 +141,10 @@
         <div class="feature-group">
           <h3>写作</h3>
           <ul class="features">
+            <li><b>Markdown 语法</b> · 标题、引用、加粗、斜体、列表、链接、图片、表格、分割线，工具栏可点也能直接写源码</li>
             <li><b>一天一篇</b> · 左日历右内容，点任意一天就能写</li>
             <li><b>三态切换</b> · 编辑 / 浏览 / 保存，保存是显式动作</li>
-            <li><b>写作手感</b> · 列表自动续行、粘贴网址变链接、Ctrl+K、专注模式</li>
+            <li><b>写作手感</b> · 列表自动续行、粘贴网址变链接、Ctrl+K、专注模式、右侧实时预览</li>
             <li><b>心情与天气</b> · 五档心情按颜色区分；天气分阶段、大气现象、风力三块</li>
           </ul>
         </div>
@@ -273,10 +274,13 @@
       var closeBtn = box.querySelector('.lightbox-close');
 
       function open(src, alt) {
-        big.src = src;
-        big.alt = alt || '';
+        box.classList.add('is-loading');
         box.classList.add('is-open');
         document.body.style.overflow = 'hidden';
+        big.alt = alt || '';
+        big.onload = function () { box.classList.remove('is-loading'); };
+        big.onerror = function () { box.classList.remove('is-loading'); };
+        big.src = src;
         closeBtn.focus();
       }
 
@@ -287,10 +291,18 @@
       }
 
       links.forEach(function (link) {
+        var full = link.getAttribute('href');
+
+        // 悬停就预取大图，点开时基本已经在缓存里
+        link.addEventListener('pointerenter', function () {
+          var pre = new Image();
+          pre.src = full;
+        }, { once: true });
+
         link.addEventListener('click', function (event) {
           event.preventDefault();
           var img = link.querySelector('img');
-          open(link.getAttribute('href'), img ? img.alt : '');
+          open(full, img ? img.alt : '');
         });
       });
 
