@@ -209,6 +209,36 @@ header {
     gap: 12px;
 }
 
+/* 搜索行左侧的站内入口 */
+.panel-links {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.panel-link {
+    padding: 6px 2px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.panel-link:hover {
+    color: var(--color-primary);
+    border-bottom-color: currentColor;
+}
+
+.panel-divider {
+    flex: 0 0 auto;
+    width: 1px;
+    height: 16px;
+    margin: 0 2px;
+    background: var(--color-border);
+}
+
 .search-engine-tabs {
     flex: 0 0 auto;
     display: flex;
@@ -555,6 +585,11 @@ a:focus-visible, button:focus-visible {
     .header-nav-link { padding: 6px 11px; font-size: 12.5px; }
 
     .search-panel-inner { padding: 14px var(--page-padding); gap: 8px; }
+
+/* 窄屏：站内入口跟着缩小一档，避免挤掉搜索引擎标签 */
+.panel-links { gap: 8px; }
+
+.panel-link { font-size: 12px; }
 
     .search-tab { padding: 5px 10px; font-size: 12px; }
 
