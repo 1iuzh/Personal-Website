@@ -214,21 +214,24 @@ header {
     flex: 0 0 auto;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
 }
 
 .panel-link {
-    padding: 6px 2px;
+    padding: 5px 13px;
     font-size: 13px;
     color: var(--color-text-secondary);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    background: var(--color-surface-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .panel-link:hover {
     color: var(--color-primary);
-    border-bottom-color: currentColor;
+    background: var(--color-primary-light);
+    border-color: var(--color-border-hover);
 }
 
 .panel-divider {
@@ -589,7 +592,7 @@ a:focus-visible, button:focus-visible {
 /* 窄屏：站内入口跟着缩小一档，避免挤掉搜索引擎标签 */
 .panel-links { gap: 8px; }
 
-.panel-link { font-size: 12px; }
+.panel-link { padding: 4px 10px; font-size: 12px; }
 
     .search-tab { padding: 5px 10px; font-size: 12px; }
 
