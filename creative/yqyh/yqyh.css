@@ -283,6 +283,8 @@
 }
 
 .data-tree {
+    display: grid;
+    gap: 2px;
     margin: 0 0 14px;
     padding: 16px 18px;
     font-family: var(--mono);
@@ -292,9 +294,20 @@
     background: var(--panel-soft);
     border: 1px solid var(--line-soft);
     border-radius: 12px;
-    overflow-x: auto;
-    white-space: pre;
 }
+
+.tree-line {
+    display: flex;
+    gap: 1.1rem;
+    align-items: baseline;
+}
+
+.tree-name {
+    flex: none;
+    min-width: 8.6rem;
+}
+
+.tree-desc { color: var(--muted); }
 
 .data-note {
     margin: 0;
@@ -357,6 +370,15 @@
     .intro,
     .backup-lead {
         font-size: 18px;
+    }
+
+    .tree-line {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .tree-name {
+        min-width: 0;
     }
 
     .intro br {

@@ -202,11 +202,13 @@
         <p class="warn">两条提醒：密码和恢复码不要和备份放在同一个网盘；「导出 Markdown」是明文，别放公开网盘。</p>
       </div>
 
-      <div class="data-tree">data\
-├─ journal\    加密日记：正文、图片、历史版本
-├─ key.yqyh    密钥：密码与恢复码在这里校验
-├─ backups\    自动 / 手动备份，safety\ 是恢复前的留底
-└─ runtime\    缓存与日志，删掉只丢窗口位置</div>
+      <div class="data-tree">
+        <div class="tree-line"><span class="tree-name">data\</span></div>
+        <div class="tree-line"><span class="tree-name">├─ journal\</span><span class="tree-desc">加密日记：正文、图片、历史版本</span></div>
+        <div class="tree-line"><span class="tree-name">├─ key.yqyh</span><span class="tree-desc">密钥：密码与恢复码在这里校验</span></div>
+        <div class="tree-line"><span class="tree-name">├─ backups\</span><span class="tree-desc">自动 / 手动备份，safety\ 是恢复前的留底</span></div>
+        <div class="tree-line"><span class="tree-name">└─ runtime\</span><span class="tree-desc">缓存与日志，删掉只丢窗口位置</span></div>
+      </div>
 
       <p class="data-note">
         备份文件名自带类型和时间：自动 <code>yqyh-auto-年月日-时分秒.zip</code>、手动 <code>yqyh-manual-…</code>、
