@@ -121,6 +121,8 @@
                         clearResults(false);                                  // 恢复初始提示（用模板重建，避免空白）
                     }
                 // 如果不是加载信息（即已经显示了结果），则中止时不清除已有结果
+                } else if (error.name === 'TimeoutError') {                  // 8 秒超时
+                    showMessage('查询超时（8 秒没有响应），请检查网络或换个 DNS 服务商。', 'error');
                 } else {                                                      // 其他类型的错误
                     console.error('查询错误:', error);                         // 打印详细错误日志
                     showMessage(`查询时发生错误：${error.message || '未知错误'}`, 'error'); // 在结果区域显示错误信息
@@ -744,6 +746,13 @@
             inputHint.className = `input-hint ${hintClass}`;                // 更新提示元素的样式类
             updateButtonStates();                                           // 更新按钮状态（主要是查询按钮是否可用）
         });
+        // 回车直接查询（输入法组合中不触发）
+        queryInput.addEventListener('keydown', (event) => {
+            if (event.key !== 'Enter' || event.isComposing) return;
+            event.preventDefault();
+            if (!queryBtn.disabled) lookup(false);
+        });
+
         // 监听记录类型选择框的变化事件
         typeSelect.addEventListener('change', saveSettings);                // 变化时保存设置到 localStorage
         // 监听服务商选择框的变化事件

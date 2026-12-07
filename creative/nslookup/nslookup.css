@@ -6,6 +6,15 @@
   --shadow-md: 0 10px 30px -22px rgba(30, 41, 59, 0.18);
   --radius-md: 10px;
   --radius-lg: 12px;
+
+  /* 与 creative/tokens.css 对齐的别名：页面里历史引用了这几个名字 */
+  --border: var(--line);
+  --border-soft: var(--line-soft);
+  --text-body: var(--body);
+  --text-dim: var(--muted);
+  --text-muted: var(--muted);
+  --font-mono: var(--mono);
+  --font-sans: var(--sans);
 }
 
 a:focus-visible,
