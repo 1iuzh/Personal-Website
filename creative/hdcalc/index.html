@@ -42,11 +42,12 @@
             <div class="input-group">
                 <input type="number" id="inputValue" min="0" step="1" inputmode="numeric" required
                     placeholder="输入容量（整数）">
-                <select id="unit" class="unit">
-                    <option value="1000000">MB</option>
-                    <option value="1000000000">GB</option>
-                    <option value="1000000000000" selected>TB</option>
-                </select>
+                <div class="unit-switch" role="group" aria-label="标称容量的单位">
+                    <button type="button" class="unit-opt" data-bytes="1000000" aria-pressed="false">MB</button>
+                    <button type="button" class="unit-opt" data-bytes="1000000000" aria-pressed="false">GB</button>
+                    <button type="button" class="unit-opt is-active" data-bytes="1000000000000" aria-pressed="true">TB</button>
+                </div>
+                <input type="hidden" id="unit" value="1000000000000" />
                 <button id="calculateBtn">换算</button>
             </div>
         </div>

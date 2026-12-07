@@ -12,6 +12,24 @@
 
   if (!calculateBtn || !inputValueEl || !unitEl || !resultMB) return;
 
+  /* ---------------- 单位切换（分段按钮） ---------------- */
+  const unitOptions = Array.prototype.slice.call(document.querySelectorAll(".unit-opt"));
+
+  unitOptions.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      unitEl.value = btn.dataset.bytes;
+
+      unitOptions.forEach(function (item) {
+        const active = item === btn;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+
+      // 已经有输入时立刻按新单位重算，不用再点一次换算
+      if (inputValueEl.value.trim() !== "") calculate();
+    });
+  });
+
   /* ---------------- 内联错误提示（取代 alert） ---------------- */
   const errorEl = document.createElement("p");
   errorEl.className = "field-error";
