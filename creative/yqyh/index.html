@@ -64,29 +64,74 @@
       <h2>界面 <span class="tag">// screenshots</span></h2>
       <div class="shots">
         <figure class="wide">
-          <img src="shot-unlock.png" width="980" height="418" alt="解锁页：输入密码或恢复码" decoding="async" loading="lazy" />
+          <a class="shot-link" href="shot-unlock.png">
+            <img src="shot-unlock.png" width="980" height="637" alt="解锁页：第一次打开先设一个密码，也可以从备份恢复" decoding="async" loading="lazy" />
+          </a>
           <figcaption>第一次打开：先设一个密码；已有备份可以直接恢复</figcaption>
         </figure>
         <figure>
-          <img src="shot-browse.png" width="470" height="306" alt="浏览态：日历与只读正文" decoding="async" loading="lazy" />
+          <a class="shot-link" href="shot-browse.png">
+            <img src="shot-browse.png" width="470" height="306" alt="浏览态：日历与只读正文" decoding="async" loading="lazy" />
+          </a>
           <figcaption>浏览态：保存后正文只读，界面收得很干净</figcaption>
         </figure>
         <figure>
-          <img src="shot-edit.png" width="470" height="306" alt="编辑态：标题、心情、天气与正文" decoding="async" loading="lazy" />
+          <a class="shot-link" href="shot-edit.png">
+            <img src="shot-edit.png" width="470" height="306" alt="编辑态：标题、心情、天气与正文" decoding="async" loading="lazy" />
+          </a>
           <figcaption>编辑态：心情、天气、标签都在正文上方一行</figcaption>
         </figure>
         <figure>
-          <img src="shot-dark.png" width="470" height="306" alt="深色主题" decoding="async" loading="lazy" />
+          <a class="shot-link" href="shot-dark.png">
+            <img src="shot-dark.png" width="470" height="306" alt="深色主题" decoding="async" loading="lazy" />
+          </a>
           <figcaption>深色主题：两套配色，选择会被记住</figcaption>
         </figure>
         <figure>
-          <img src="shot-timeline.png" width="470" height="306" alt="时间轴视图" decoding="async" loading="lazy" />
+          <a class="shot-link" href="shot-timeline.png">
+            <img src="shot-timeline.png" width="470" height="306" alt="时间轴视图" decoding="async" loading="lazy" />
+          </a>
           <figcaption>时间轴：按日期倒序翻旧日记，也能按标签筛</figcaption>
         </figure>
         <figure class="wide">
-          <img src="shot-review.png" width="980" height="637" alt="回顾页：天数、字数、心情分布与热力图" decoding="async" loading="lazy" />
+          <a class="shot-link" href="shot-review.png">
+            <img src="shot-review.png" width="980" height="637" alt="回顾页：天数、字数、心情分布与热力图" decoding="async" loading="lazy" />
+          </a>
           <figcaption>回顾：本周 / 本月 / 今年的天数字数、连续记录、心情分布，以及一年热力图</figcaption>
         </figure>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>下载 <span class="tag">// download</span></h2>
+
+      <div class="app">
+        <img class="app-icon" src="icon.png" width="72" height="72" alt="一期一会图标" decoding="async" />
+        <div class="app-main">
+          <b>一期一会</b>
+          <span>Windows 10+ x64 · v5.2.1 · 135.6 MB · 绿色版</span>
+        </div>
+        <a class="btn-download"
+          href="https://github.com/1iuzh/downloads/releases/download/v5.2.1/yqyh-v5.2.1.zip"
+          rel="noopener">下载</a>
+      </div>
+
+      <div class="dl-foot">
+        <div class="sha">
+          <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
+          <code id="shaValue" role="button" tabindex="0"
+            title="点击复制">ECE417A6C1DD5794CC8F44707376D22463B74E148AD55083693DAD31B3D60E03</code>
+        </div>
+
+        <p class="hint">
+          zip 包里是完整的程序文件夹，解压到任意位置、双击 <code>一期一会.exe</code> 即可用，不需要安装。
+        </p>
+        <p class="hint">
+          升级时下载新版覆盖解压到同一文件夹即可，<code>data</code> 目录不受影响；首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
+        </p>
+        <p class="hint">
+          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\yqyh-v5.2.1.zip -Algorithm SHA256</code>
+        </p>
       </div>
     </div>
 
@@ -126,8 +171,9 @@
     <div class="card">
       <h2>备份与数据 <span class="tag">// backup</span></h2>
 
-      <p class="intro" style="margin-bottom:22px">
-        日记只存在这台电脑的一个文件夹里，程序不联网、也不上传任何东西。备份安排一次，之后就能一直生效。
+      <p class="backup-lead">
+        日记只存在这台电脑的一个文件夹里，程序不联网，也不会上传任何东西。<br />
+        备份要自己安排一次，之后就能一直生效。
       </p>
 
       <div class="backup-grid">
@@ -166,40 +212,6 @@
         安全副本 <code>yqyh-safety-import-*</code> / <code>yqyh-safety-restore-*</code>。
         不打开程序也能备份文件直接拷走或删除。
       </p>
-
-    </div>
-
-    <div class="card">
-      <h2>下载 <span class="tag">// download</span></h2>
-
-      <div class="app">
-        <img class="app-icon" src="icon.png" width="72" height="72" alt="一期一会图标" decoding="async" />
-        <div class="app-main">
-          <b>一期一会</b>
-          <span>Windows 10+ x64 · v5.2.1 · 135.6 MB · 绿色版</span>
-        </div>
-        <a class="btn-download"
-          href="https://github.com/1iuzh/downloads/releases/download/v5.2.1/yqyh-v5.2.1.zip"
-          rel="noopener">下载</a>
-      </div>
-
-      <div class="dl-foot">
-        <div class="sha">
-          <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
-          <code id="shaValue" role="button" tabindex="0"
-            title="点击复制">ECE417A6C1DD5794CC8F44707376D22463B74E148AD55083693DAD31B3D60E03</code>
-        </div>
-
-        <p class="hint">
-          zip 包里是完整的程序文件夹，解压到任意位置、双击 <code>一期一会.exe</code> 即可用，不需要安装。
-        </p>
-        <p class="hint">
-          升级时下载新版覆盖解压到同一文件夹即可，<code>data</code> 目录不受影响；首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
-        </p>
-        <p class="hint">
-          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\yqyh-v5.2.1.zip -Algorithm SHA256</code>
-        </p>
-      </div>
     </div>
 
     <div class="card">
@@ -245,7 +257,50 @@
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+    <img alt="" />
+  </div>
+
   <script>
+    // 截图点开看大图
+    (function () {
+      var links = document.querySelectorAll('.shots .shot-link');
+      var box = document.getElementById('lightbox');
+      if (!links.length || !box) return;
+
+      var big = box.querySelector('img');
+      var closeBtn = box.querySelector('.lightbox-close');
+
+      function open(src, alt) {
+        big.src = src;
+        big.alt = alt || '';
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+
+      function close() {
+        box.classList.remove('is-open');
+        big.removeAttribute('src');
+        document.body.style.overflow = '';
+      }
+
+      links.forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          var img = link.querySelector('img');
+          open(link.getAttribute('href'), img ? img.alt : '');
+        });
+      });
+
+      box.addEventListener('click', close);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && box.classList.contains('is-open')) close();
+      });
+    })();
+
     // 点击哈希值复制到剪贴板
     (function () {
       var code = document.getElementById('shaValue');

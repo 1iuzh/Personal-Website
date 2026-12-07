@@ -1,14 +1,16 @@
 /* ==========================================================================
    一期一会介绍页：沿用创意工坊工具页的卡片语言。
    tokens.css 提供变量，ui.css 提供 .page / .hero / .card，这里写页面独有的部分。
+   字号以 18px 为基准：正文 17px、导语 19px、题注 15px。
    ========================================================================== */
 
 .intro {
-    max-width: 40em;
+    max-width: 34em;
     margin: 0 0 34px;
-    font-size: 17px;
+    font-size: 19px;
     line-height: 1.95;
     color: var(--body);
+    text-wrap: pretty;
 }
 
 /* ---------- 三个卖点 ---------- */
@@ -20,7 +22,7 @@
 }
 
 .point {
-    padding: 22px 22px 20px;
+    padding: 24px 24px 22px;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
@@ -30,14 +32,14 @@
 .point b {
     display: block;
     margin-bottom: 8px;
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 600;
     color: var(--ink);
 }
 
 .point p {
     margin: 0;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.8;
     color: var(--muted);
 }
@@ -65,6 +67,17 @@
         0 2px 8px -4px rgba(30, 44, 110, 0.10);
 }
 
+.shot-link {
+    display: block;
+    cursor: zoom-in;
+    border-radius: 10px;
+}
+
+.shot-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 .shots img {
     display: block;
     width: 100%;
@@ -73,11 +86,54 @@
 }
 
 .shots figcaption {
-    margin-top: 9px;
+    margin-top: 10px;
     padding: 0 4px 2px;
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.6;
     color: var(--faint);
+}
+
+/* ---------- 点开看大图 ---------- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4vh 4vw;
+    background: rgba(12, 16, 32, 0.84);
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    font-size: 26px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.26);
 }
 
 /* ---------- 功能清单（分三组） ---------- */
@@ -89,7 +145,7 @@
 
 .feature-group h3 {
     margin: 0 0 6px;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
     letter-spacing: 0.04em;
     color: var(--accent);
@@ -106,8 +162,8 @@
 
 .features li {
     position: relative;
-    padding: 9px 0 9px 18px;
-    font-size: 15px;
+    padding: 10px 0 10px 19px;
+    font-size: 17px;
     line-height: 1.7;
     color: var(--body);
     border-bottom: 1px solid var(--line-soft);
@@ -121,7 +177,7 @@
     content: "";
     position: absolute;
     left: 2px;
-    top: 17px;
+    top: 19px;
     width: 5px;
     height: 5px;
     border-radius: 50%;
@@ -134,6 +190,15 @@
 }
 
 /* ---------- 备份与数据 ---------- */
+.backup-lead {
+    max-width: 35em;
+    margin: 0 0 24px;
+    font-size: 19px;
+    line-height: 1.95;
+    color: var(--body);
+    text-wrap: pretty;
+}
+
 .backup-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -142,7 +207,7 @@
 }
 
 .backup-item {
-    padding: 18px 18px 16px;
+    padding: 20px 20px 18px;
     background: var(--panel-soft);
     border: 1px solid var(--line-soft);
     border-radius: 14px;
@@ -151,7 +216,7 @@
 .backup-item > b {
     display: block;
     margin-bottom: 6px;
-    font-size: 15.5px;
+    font-size: 17.5px;
     font-weight: 600;
     color: var(--ink);
 }
@@ -163,28 +228,28 @@
 
 .backup-item p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16.5px;
     line-height: 1.8;
     color: var(--muted);
 }
 
 .cloud {
     margin: 0 0 22px;
-    padding: 18px 20px;
+    padding: 20px 22px;
     background: var(--accent-soft);
     border-radius: 14px;
 }
 
 .cloud h3 {
     margin: 0 0 8px;
-    font-size: 15.5px;
+    font-size: 17.5px;
     font-weight: 600;
     color: var(--accent-ink);
 }
 
 .cloud p {
     margin: 0 0 8px;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.85;
     color: var(--body);
 }
@@ -192,7 +257,7 @@
 .cloud ol {
     margin: 0 0 8px;
     padding-left: 1.25em;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.85;
     color: var(--body);
 }
@@ -203,15 +268,15 @@
 
 .cloud .warn {
     margin: 0;
-    font-size: 14px;
+    font-size: 15.5px;
     color: var(--muted);
 }
 
 .data-tree {
     margin: 0 0 14px;
-    padding: 14px 16px;
+    padding: 16px 18px;
     font-family: var(--mono);
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.9;
     color: var(--body);
     background: var(--panel-soft);
@@ -223,7 +288,7 @@
 
 .data-note {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 16.5px;
     line-height: 1.85;
     color: var(--muted);
 }
@@ -235,7 +300,7 @@
 
 .faq dt {
     padding: 14px 0 7px;
-    font-size: 15.5px;
+    font-size: 17.5px;
     font-weight: 600;
     color: var(--ink);
 }
@@ -243,10 +308,11 @@
 .faq dd {
     margin: 0 0 10px;
     padding-bottom: 13px;
-    font-size: 15px;
+    font-size: 17px;
     line-height: 1.85;
     color: var(--body);
     border-bottom: 1px solid var(--line-soft);
+    text-wrap: pretty;
 }
 
 .faq dd:last-child {
@@ -255,7 +321,7 @@
 
 .faq code {
     padding: 1px 6px;
-    font-size: 13.5px;
+    font-size: 15px;
     background: var(--accent-soft);
     border-radius: 4px;
 }
@@ -278,7 +344,12 @@
         grid-template-columns: 1fr;
     }
 
-    .intro {
-        font-size: 16px;
+    .intro,
+    .backup-lead {
+        font-size: 18px;
+    }
+
+    .backup-lead br {
+        display: none;
     }
 }
