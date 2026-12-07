@@ -122,10 +122,31 @@
     padding: 0;
     border: 0;
     outline: 0;
+    border-radius: 0;
     background: transparent;
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
     font-family: var(--sans);
     font-size: 1rem;
     color: var(--ink);
+  }
+
+  /* 聚焦状态由外层容器的光圈表示，输入框自身不再画任何框 */
+  .idx-search input:focus,
+  .idx-search input:focus-visible {
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  /* 去掉 type=search 自带的放大镜与清除按钮 */
+  .idx-search input::-webkit-search-decoration,
+  .idx-search input::-webkit-search-cancel-button,
+  .idx-search input::-webkit-search-results-button,
+  .idx-search input::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   .idx-search input::placeholder { color: var(--muted); }
