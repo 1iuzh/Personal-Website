@@ -1,0 +1,154 @@
+/* ==========================================================================
+   一期一会介绍页：沿用创意工坊工具页的卡片语言。
+   tokens.css 提供变量，ui.css 提供 .page / .hero / .card，这里写页面独有的部分。
+   ========================================================================== */
+
+.intro {
+    max-width: 40em;
+    margin: 0 0 34px;
+    font-size: 17px;
+    line-height: 1.95;
+    color: var(--body);
+}
+
+/* ---------- 三个卖点 ---------- */
+.points {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.point {
+    padding: 22px 22px 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.point b {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.point p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* ---------- 界面截图 ---------- */
+.shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.shots figure {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    background: var(--panel-soft);
+}
+
+/* 第一张（浏览态）横跨两列，后面两张并排 */
+.shots figure:first-child {
+    grid-column: 1 / -1;
+}
+
+.shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---------- 功能清单 ---------- */
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.features li {
+    position: relative;
+    padding: 10px 0 10px 20px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--body);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.features li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 18px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.features b {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+    margin: 0;
+}
+
+.faq dt {
+    padding: 14px 0 7px;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.faq dd {
+    margin: 0 0 10px;
+    padding-bottom: 13px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--body);
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.faq dd:last-child {
+    border-bottom: none;
+}
+
+.faq code {
+    padding: 1px 6px;
+    font-size: 13.5px;
+    background: var(--accent-soft);
+    border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+    .points {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .shots {
+        grid-template-columns: 1fr;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+}
