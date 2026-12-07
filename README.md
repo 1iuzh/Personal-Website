@@ -20,7 +20,7 @@ python -m http.server 8000
 ├─ style.css                  首页样式
 ├─ 123/                       网址导航（data.js 驱动，24 分类 / 188 条链接）
 │  └─ about1/                 导航项目说明
-├─ creative/                  创意工坊（7 个工具，分「在线应用」与「可下载软件」两组）
+├─ creative/                  创意工坊（8 个工具，分「在线应用」与「软件项目」两组）
 │  ├─ tokens.css              设计变量（颜色 / 间距 / 圆角 / 阴影）
 │  ├─ ui.css                  统一组件（页头、卡片、表单、按钮、页脚）
 │  ├─ password-generator/     密码生成器
@@ -60,7 +60,7 @@ python -m http.server 8000
 - **图片**：位图统一出 WebP，另附一张 JPEG 给极端情况兜底；裁切优先保留下半部分（`object-position: 50% 100%`）。favicon 全站共用一个 `/favicon.svg`，并附 `/favicon.ico`（16/32/48 三尺寸）兜底老浏览器。
 - **更新日志**：`/changelog/` 由 `python scripts/gen_changelog.py` 从 `CHANGELOG.md` 生成，不要手改 HTML。发版时先改 CHANGELOG.md，再跑一次脚本；首页右下角的版本标（`.hero-badge`）与 `<meta name="version">` 要手动一起改。
 - **文字页**：`/more/`、`/posts/`（随笔）、`/now/`（此刻）共用 `assets/css/text-page.css`——白底、980 宽、衬线大标题、无页脚，底部只留返回链接。新增条目按 `.row` 结构加一行（编号 / 名称 / 说明 / 状态）；占位段落用 `.note`。
-- **工具卡片**：`creative/index.html` 的卡片是静态 HTML（`.tool-card`），分两组——「在线应用」`data-group="apps"` 与「可下载软件」`data-group="downloads"`；页面顶部一个搜索框按名称与说明跨组过滤，JS 只负责搜索、分组计数与空状态。**组内顺序即展示顺序，新增工具追加到对应组的末尾**（名称写 `<h3>`、说明写 `<p>`，搜索会一并匹配）。，不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。
+- **工具卡片**：`creative/index.html` 的卡片是静态 HTML（`.tool-card`），分两组——「在线应用」`data-group="apps"` 与「软件项目」`data-group="downloads"`；页面顶部一个搜索框按名称与说明跨组过滤，JS 只负责搜索、分组计数与空状态。**组内顺序即展示顺序，新增工具追加到对应组的末尾**（名称写 `<h3>`、说明写 `<p>`，搜索会一并匹配）。卡片直接写在 HTML 里，不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。说明末尾不加句号。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
 - **首页入口**：首屏底部四个链接——网址导航 `/123/`、创意工坊 `/creative/`、更多 `/more/`、与我联系 `/contact/`。新增入口加在 `.hero-links` 里即可，样式由 `style.css` 统一控制。
@@ -101,7 +101,7 @@ pnpm run build    # 生成 dist/
 
 ### 软件发版的固定流程
 
-站上的「可下载软件」（Hash Checker、Markora）按体积分两条路：
+站上的「软件项目」（Hash Checker、Markora、一期一会）按体积分两条路：
 
 | 体积 | 存放位置 | 页面上的链接 |
 | --- | --- | --- |
