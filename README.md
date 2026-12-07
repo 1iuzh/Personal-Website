@@ -60,7 +60,7 @@ python -m http.server 8000
 - **图片**：位图统一出 WebP，另附一张 JPEG 给极端情况兜底；裁切优先保留下半部分（`object-position: 50% 100%`）。favicon 全站共用一个 `/favicon.svg`，并附 `/favicon.ico`（16/32/48 三尺寸）兜底老浏览器。
 - **更新日志**：`/changelog/` 由 `python scripts/gen_changelog.py` 从 `CHANGELOG.md` 生成，不要手改 HTML。发版时先改 CHANGELOG.md，再跑一次脚本；首页右下角的版本标（`.hero-badge`）与 `<meta name="version">` 要手动一起改。
 - **文字页**：`/more/`、`/posts/`（随笔）、`/now/`（此刻）共用 `assets/css/text-page.css`——白底、980 宽、衬线大标题、无页脚，底部只留返回链接。新增条目按 `.row` 结构加一行（编号 / 名称 / 说明 / 状态）；占位段落用 `.note`。
-- **工具卡片**：`creative/index.html` 的卡片是静态 HTML（`.tool-card`），分两组——「在线应用」`data-group="apps"` 与「软件项目」`data-group="downloads"`；页面顶部一个搜索框按名称与说明跨组过滤，JS 只负责搜索、分组计数与空状态。**组内顺序即展示顺序，新增工具追加到对应组的末尾**（名称写 `<h3>`、说明写 `<p>`，搜索会一并匹配）。卡片直接写在 HTML 里，不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。说明末尾不加句号。
+- **工具条目**：`creative/index.html` 是索引式列表，一条工具一个 `<a class="tool-row">`，分两组——「在线应用」`data-group="apps"`（浅色列表）与「软件项目」`data-group="downloads"`（深色块，带图标）。每行依次是编号 / 名称 / 说明 / 类型标签 / 箭头；**组内顺序即展示顺序，新增工具追加到对应组的末尾**。页面顶部一个搜索框按名称与说明跨组过滤（按 `/` 可直接聚焦），JS 只负责搜索、分组计数与空状态。条目直接写在 HTML 里，不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。说明末尾不加句号。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
 - **首页入口**：首屏底部四个链接——网址导航 `/123/`、创意工坊 `/creative/`、更多 `/more/`、与我联系 `/contact/`。新增入口加在 `.hero-links` 里即可，样式由 `style.css` 统一控制。

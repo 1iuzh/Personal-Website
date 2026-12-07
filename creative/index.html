@@ -4,14 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>创意工坊 · 个人工具集 - Liuzhangbin.com</title>
-<meta name="description" content="一些自用的小工具记录：密码生成、DNS 查询、硬盘容量换算、二维码生成、常用软件清单。" />
+<meta name="description" content="在线能用的小工具，与我写的几个桌面程序：密码生成、DNS 查询、容量换算、二维码、Markdown 编辑器、加密日记本。" />
 <meta name="theme-color" content="#f4f6ff" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="canonical" href="https://liuzhangbin.com/creative/" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="创意工坊 · 个人工具集 - Liuzhangbin.com" />
-<meta property="og:description" content="一些自用的小工具记录：密码生成、DNS 查询、容量换算、二维码、软件清单等等。" />
+<meta property="og:description" content="在线能用的小工具，与我写的几个桌面程序。" />
 <meta property="og:url" content="https://liuzhangbin.com/creative/" />
 <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -22,250 +22,439 @@
 <link rel="stylesheet" href="/assets/css/site-footer.css" />
 
 <style>
-  /* 目录页独有：筛选条 + 工具卡片 */
-  .hero { margin-bottom: 1.625rem; }
+  /* ==========================================================================
+     目录页：索引式排版 + 软件项目深色块
+     ========================================================================== */
 
-  .tools-search {
-    position: relative;
-    width: min(420px, 100%);
-    margin: 0 auto 1.625rem;
+  body { background: #f7f8fd; }
+
+  .page { padding-top: 3.4rem; padding-bottom: 4.2rem; }
+
+  /* ---------- 页头 ---------- */
+  .idx-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 2px solid var(--ink);
   }
 
-  .tools-search svg {
-    position: absolute;
-    left: 0.9375rem;
-    top: 50%;
-    width: 1rem;
-    height: 1rem;
-    transform: translateY(-50%);
+  .idx-top .eyebrow {
+    display: block;
+    margin: 0 0 0.6rem;
+    padding: 0;
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--faint);
-    pointer-events: none;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  .tools-search input {
-    width: 100%;
-    height: 2.625rem;
-    padding: 0 0.9375rem 0 2.625rem;
-    font-family: var(--sans);
-    font-size: 0.9rem;
+  .idx-top h1 {
+    margin: 0;
+    font-family: "Fraunces", "Noto Serif SC", Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
     color: var(--ink);
+  }
+
+  .idx-top .lead {
+    margin: 0.55rem 0 0;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .idx-stamp {
+    flex: none;
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: var(--faint);
+  }
+
+  .idx-stamp b {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* ---------- 搜索 ---------- */
+  .idx-search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1.35rem 0 2rem;
+    padding: 0 2px 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .idx-search svg {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--faint);
+  }
+
+  .idx-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .idx-search input::placeholder { color: var(--faint); }
+
+  .idx-search kbd {
+    flex: none;
+    padding: 2px 6px;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--faint);
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-card);
-    outline: none;
-    transition: border-color .16s ease, box-shadow .16s ease;
+    border-radius: 5px;
   }
 
-  .tools-search input::placeholder { color: var(--faint); }
-
-  .tools-search input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(67, 97, 238, .12);
-  }
-
-  .tools-group + .tools-group { margin-top: 2rem; }
+  /* ---------- 分组 ---------- */
+  .tools-group { margin-bottom: 1.9rem; }
 
   .tools-group[hidden] { display: none; }
 
-  .section-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 0.875rem;
-  }
-
-  .section-title { margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
-  .section-count { font-family: var(--mono); font-size: 0.66rem; color: var(--muted); }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.875rem;
-  }
-
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 11.625rem;
-    padding: 1.25rem;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-    transition: border-color .18s ease, box-shadow .18s ease;
-  }
-
-  .tool-card.is-hidden { display: none; }
-
-  .tool-card:hover {
-    border-color: var(--accent);
-    box-shadow: var(--shadow-hover);
-  }
-
-  .tool-card .top {
+  .group-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.875rem;
+    gap: 0.55rem;
+    margin-bottom: 0.15rem;
   }
 
-  .tool-icon {
+  .group-head::before {
+    content: "";
+    width: 3px;
+    height: 0.8rem;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .group-head h2 {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+
+  .group-head span {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--faint);
+  }
+
+  /* ---------- 条目 ---------- */
+  .tool-row {
+    position: relative;
     display: grid;
-    place-items: center;
-    width: 2.125rem;
-    height: 2.125rem;
-    color: var(--accent);
+    grid-template-columns: 2.6rem 13rem minmax(0, 1fr) auto 2rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 0.7rem;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 10px;
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .tool-row::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0.95rem;
+    bottom: 0.95rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .tool-row:hover {
+    background: #fff;
+    transform: translateX(2px);
+    box-shadow: 0 10px 24px -18px rgba(30, 44, 110, 0.5);
+  }
+
+  .tool-row:hover::before { opacity: 1; }
+
+  .tool-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .row-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--faint);
+  }
+
+  .row-name {
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .row-desc {
+    overflow: hidden;
+    font-size: 0.86rem;
+    color: var(--muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .pill {
+    padding: 3px 9px;
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--accent-ink);
     background: var(--accent-soft);
-    border-radius: 0.5625rem;
+    border-radius: 20px;
   }
 
-  .tool-icon svg { width: 1.0625rem; height: 1.0625rem; }
+  .row-arrow {
+    justify-self: end;
+    font-size: 0.95rem;
+    color: var(--faint);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
 
-
-  .tool-card h3 { margin: 0 0 0.375rem; font-size: 1rem; font-weight: 700; color: var(--ink); }
-  .tool-card p { margin: 0; font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
-
-  .tool-card .go {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-top: auto;
-    padding-top: 1rem;
-    font-size: 0.78rem;
-    font-weight: 600;
+  .tool-row:hover .row-arrow {
+    transform: translateX(3px);
     color: var(--accent);
   }
 
-  .tool-card .go span { transition: transform .16s ease; }
-  .tool-card:hover .go span { transform: translateX(0.1875rem); }
+  /* ---------- 软件项目：深色块 ---------- */
+  .tools-projects {
+    margin-bottom: 1.4rem;
+    padding: 1.5rem 1.4rem 1rem;
+    background: #101528;
+    border-radius: 22px;
+    box-shadow: 0 40px 80px -60px rgba(10, 16, 40, 0.9);
+  }
+
+  .tools-projects .group-head::before { background: #7c8cff; }
+  .tools-projects .group-head h2 { color: #fff; }
+  .tools-projects .group-head span { color: rgba(255, 255, 255, 0.45); }
+
+  .tools-projects .tool-row {
+    grid-template-columns: 2rem 9rem minmax(0, 1fr) auto 2rem;
+    gap: 0.9rem;
+    padding: 0.9rem 0.6rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .tools-projects .tool-row:last-of-type { border-bottom: 0; }
+
+  .tools-projects .tool-row:hover {
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: none;
+  }
+
+  .tools-projects .tool-row::before { background: #8f9cff; }
+
+  .tools-projects .row-icon {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.55rem;
+    background: #fff;
+    object-fit: contain;
+  }
+
+  .tools-projects .row-name { color: #fff; }
+  .tools-projects .row-desc { color: rgba(255, 255, 255, 0.55); }
+  .tools-projects .row-arrow { color: rgba(255, 255, 255, 0.4); }
+
+  .tools-projects .tool-row:hover .row-arrow { color: #a9b6ff; }
+
+  .pill.dark {
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ---------- 页脚说明 / 空状态 ---------- */
+  .idx-foot {
+    margin: 1.5rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--faint);
+  }
 
   .empty {
-    display: none;
-    padding: 2.75rem 1.5rem;
-    text-align: center;
-    background: var(--panel-soft);
-    border: 1px dashed var(--line);
-    border-radius: var(--radius-box);
+    margin: 2rem 0;
+    font-size: 0.95rem;
     color: var(--muted);
-    font-size: 0.85rem;
   }
 
-  @media (max-width: 860px) {
-    .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
+  /* ---------- 窄屏 ---------- */
+  @media (max-width: 760px) {
+    .page { padding-top: 2.2rem; }
 
-  @media (max-width: 600px) {
-    .tools-grid { grid-template-columns: 1fr; }
-    .tool-card { min-height: 0; }
+    .idx-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .idx-top h1 { font-size: 2.1rem; }
+
+    .idx-stamp {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      text-align: left;
+    }
+
+    .idx-stamp b { font-size: 1.2rem; }
+
+    .tool-row,
+    .tools-projects .tool-row {
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "name arrow"
+        "desc desc";
+      gap: 0.3rem 0.8rem;
+      padding: 0.9rem 0.4rem;
+    }
+
+    .tool-row .row-num,
+    .tool-row .pill { display: none; }
+
+    .row-name { grid-area: name; font-size: 0.98rem; }
+    .row-desc {
+      grid-area: desc;
+      white-space: normal;
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+    .row-arrow { grid-area: arrow; }
+
+    .tools-projects .row-icon { display: none; }
   }
 </style>
 </head>
 
 <body>
 
-  <main class="page">
+  <main id="main" class="page">
 
-    <div class="hero">
-      <div class="eyebrow">PERSONAL TOOLKITS</div>
-      <h1>创意工坊</h1>
-      <p class="subtitle">一些自用的小工具记录</p>
-    </div>
+    <header class="idx-top">
+      <div>
+        <div class="eyebrow">Personal toolkits</div>
+        <h1>创意工坊</h1>
+        <p class="lead">在线能用的小工具，与我写的几个桌面程序。</p>
+      </div>
+      <div class="idx-stamp"><b>08</b>项目 / 更新于 2026-12</div>
+    </header>
 
-    <div class="tools-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="m20 20-3.5-3.5" />
-      </svg>
-      <input type="search" id="toolSearch" placeholder="搜索工具名称或说明" aria-label="搜索工具" autocomplete="off" spellcheck="false" />
+    <div class="idx-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <input id="toolSearch" type="search" placeholder="搜索工具名称或说明" aria-label="搜索工具" autocomplete="off" spellcheck="false" />
+      <kbd>/</kbd>
     </div>
 
     <section class="tools-group" data-group="apps">
-      <div class="section-header">
-        <h2 class="section-title">在线应用</h2>
-        <span class="section-count" data-count>5 个</span>
+      <div class="group-head">
+        <h2>在线应用</h2>
+        <span data-count>5 个</span>
       </div>
 
-      <div class="tools-grid">
-          <a class="tool-card" href="/creative/newbuild/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.8L12 13l8.7-5.2"/><path d="M12 13v8"/></svg></span>
-          </div>
-          <h3>常用软件清单</h3>
-          <p>新装机与重装系统的常用软件，链接直达</p>
-          <span class="go">打开工具 <span>→</span></span>
-        </a>
-          <a class="tool-card" href="/creative/password-generator/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8"/><path d="M16 6l2 2"/><path d="M18 4l2 2"/></svg></span>
-          </div>
-          <h3>密码生成器</h3>
-          <p>按规则生成随机密码，字符集、长度与易混淆字符都可调</p>
-          <span class="go">打开工具 <span>→</span></span>
-        </a>
-          <a class="tool-card" href="/creative/hdcalc/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15h.01"/><path d="M10 15h.01"/><path d="M13 15h4"/></svg></span>
-          </div>
-          <h3>硬盘容量换算器</h3>
-          <p>换算厂商标称容量与系统实际显示容量之间的差异</p>
-          <span class="go">打开工具 <span>→</span></span>
-        </a>
-          <a class="tool-card" href="/creative/nslookup/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 4 6 4 9s-1 6-4 9"/><path d="M12 3c-3 3-4 6-4 9s1 6 4 9"/></svg></span>
-          </div>
-          <h3>高级 DNS 工具</h3>
-          <p>查询 A / AAAA / MX / TXT 等记录，多路 DoH 兜底</p>
-          <span class="go">打开工具 <span>→</span></span>
-        </a>
-          <a class="tool-card" href="/creative/QR/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20.5 14v3"/><path d="M14 20.5h3"/><path d="M20.5 20.5h.01"/></svg></span>
-          </div>
-          <h3>二维码 / 条形码生成器</h3>
-          <p>文字转二维码，编号转 Code 128 条形码，本地生成可下载</p>
-          <span class="go">打开工具 <span>→</span></span>
-        </a>
-      </div>
+      <a class="tool-row" href="/creative/newbuild/">
+        <span class="row-num">01</span>
+        <span class="row-name">常用软件清单</span>
+        <span class="row-desc">新装机与重装系统的常用软件，链接直达</span>
+        <span class="pill">在线</span>
+        <span class="row-arrow">→</span>
+      </a>
+
+      <a class="tool-row" href="/creative/password-generator/">
+        <span class="row-num">02</span>
+        <span class="row-name">密码生成器</span>
+        <span class="row-desc">按规则生成随机密码，字符集、长度与易混淆字符都可调</span>
+        <span class="pill">在线</span>
+        <span class="row-arrow">→</span>
+      </a>
+
+      <a class="tool-row" href="/creative/hdcalc/">
+        <span class="row-num">03</span>
+        <span class="row-name">硬盘容量换算器</span>
+        <span class="row-desc">换算厂商标称容量与系统实际显示容量之间的差异</span>
+        <span class="pill">在线</span>
+        <span class="row-arrow">→</span>
+      </a>
+
+      <a class="tool-row" href="/creative/nslookup/">
+        <span class="row-num">04</span>
+        <span class="row-name">高级 DNS 工具</span>
+        <span class="row-desc">查询 A / AAAA / MX / TXT 等记录，多路 DoH 兜底</span>
+        <span class="pill">在线</span>
+        <span class="row-arrow">→</span>
+      </a>
+
+      <a class="tool-row" href="/creative/QR/">
+        <span class="row-num">05</span>
+        <span class="row-name">二维码 / 条形码生成器</span>
+        <span class="row-desc">文字转二维码，编号转 Code 128 条形码，本地生成可下载</span>
+        <span class="pill">在线</span>
+        <span class="row-arrow">→</span>
+      </a>
     </section>
 
-    <section class="tools-group" data-group="downloads">
-      <div class="section-header">
-        <h2 class="section-title">软件项目</h2>
-        <span class="section-count" data-count>3 个</span>
+    <section class="tools-group tools-projects" data-group="downloads">
+      <div class="group-head">
+        <h2>软件项目</h2>
+        <span data-count>3 个</span>
       </div>
 
-      <div class="tools-grid">
-          <a class="tool-card" href="/creative/hashchecker/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 7 21"/><path d="M17 3 15 21"/><path d="M4 9h16"/><path d="M3 15h16"/></svg></span>
-          </div>
-          <h3>Hash Checker</h3>
-          <p>一次算完四种哈希，粘贴校验值秒判一致与否，Windows 单文件绿色版</p>
-          <span class="go">查看项目 <span>→</span></span>
-        </a>
-          <a class="tool-card" href="/creative/markora/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13l1.6 2 1.6-2 1.6 2"/><path d="M16.5 13v4"/></svg></span>
-          </div>
-          <h3>Markora</h3>
-          <p>Markdown 编辑器，左右对照预览，支持公式、图表与 PDF 导出，自带自动更新</p>
-          <span class="go">查看项目 <span>→</span></span>
-        </a>
-        <a class="tool-card" href="/creative/yqyh/">
-          <div class="top">
-            <span class="tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H10a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 16.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H14a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
-          </div>
-          <h3>一期一会</h3>
-          <p>离线、轻量、免安装的个人日记本程序</p>
-          <span class="go">查看项目 <span>→</span></span>
-        </a>
-      </div>
+      <a class="tool-row" href="/creative/hashchecker/">
+        <img class="row-icon" src="/creative/hashchecker/icon.png" width="30" height="30" alt="" loading="lazy" />
+        <span class="row-name">Hash Checker</span>
+        <span class="row-desc">一次算完四种哈希，粘贴校验值秒判一致与否，Windows 单文件绿色版</span>
+        <span class="pill dark">下载</span>
+        <span class="row-arrow">→</span>
+      </a>
+
+      <a class="tool-row" href="/creative/markora/">
+        <img class="row-icon" src="/creative/markora/icon.png" width="30" height="30" alt="" loading="lazy" />
+        <span class="row-name">Markora</span>
+        <span class="row-desc">Markdown 编辑器，左右对照预览，支持公式、图表与 PDF 导出，自带自动更新</span>
+        <span class="pill dark">下载</span>
+        <span class="row-arrow">→</span>
+      </a>
+
+      <a class="tool-row" href="/creative/yqyh/">
+        <img class="row-icon" src="/creative/yqyh/icon.png" width="30" height="30" alt="" loading="lazy" />
+        <span class="row-name">一期一会</span>
+        <span class="row-desc">离线、轻量、免安装的个人日记本程序</span>
+        <span class="pill dark">下载</span>
+        <span class="row-arrow">→</span>
+      </a>
     </section>
 
-      <div class="empty" id="empty">没有匹配的工具，换个关键词试试。</div>
+    <p class="empty" id="empty" hidden>没有匹配的工具，换个关键词试试。</p>
+
+    <p class="idx-foot">共 8 个项目 · 5 个在线、3 个可下载</p>
 
   </main>
 
@@ -285,38 +474,49 @@
   </footer>
 
 <script>
-  /* 卡片是静态 HTML，这里只负责搜索过滤、分组计数与空状态。 */
-  const groups = Array.from(document.querySelectorAll('.tools-group'));
-  const empty = document.getElementById('empty');
-  const search = document.getElementById('toolSearch');
+  /* 静态列表，这里只负责搜索过滤、分组计数与空状态 */
+  (function () {
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.tools-group'));
+    var empty = document.getElementById('empty');
+    var search = document.getElementById('toolSearch');
 
-  function apply() {
-    const query = search.value.trim().toLowerCase();
-    let total = 0;
+    function apply() {
+      var query = search.value.trim().toLowerCase();
+      var total = 0;
 
-    groups.forEach((group) => {
-      const cards = Array.from(group.querySelectorAll('.tool-card'));
-      let visible = 0;
+      groups.forEach(function (group) {
+        var rows = Array.prototype.slice.call(group.querySelectorAll('.tool-row'));
+        var visible = 0;
 
-      cards.forEach((card) => {
-        const hit = !query || card.textContent.toLowerCase().includes(query);
-        card.classList.toggle('is-hidden', !hit);
-        if (hit) visible += 1;
+        rows.forEach(function (row) {
+          var hit = !query || row.textContent.toLowerCase().indexOf(query) !== -1;
+          row.style.display = hit ? '' : 'none';
+          if (hit) visible += 1;
+        });
+
+        var count = group.querySelector('[data-count]');
+        if (count) count.textContent = visible + ' 个';
+        group.hidden = visible === 0;
+        total += visible;
       });
 
-      const count = group.querySelector('[data-count]');
-      if (count) count.textContent = `${visible} 个`;
-      group.hidden = visible === 0;
-      total += visible;
+      empty.hidden = total !== 0;
+    }
+
+    search.addEventListener('input', apply);
+    search.addEventListener('search', apply);
+
+    // 按 / 直接聚焦搜索
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      event.preventDefault();
+      search.focus();
     });
 
-    empty.style.display = total ? 'none' : 'block';
-  }
-
-  search.addEventListener('input', apply);
-  search.addEventListener('search', apply); // 点输入框自带的清除按钮时也会触发
-
-  apply();
+    apply();
+  })();
 </script>
 
 </body>
