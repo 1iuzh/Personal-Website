@@ -1,81 +1,18 @@
-/* ---------------- Software Data ---------------- */
+/* ---------------- Software Data ----------------
+   数组顺序 = 页面顺序 = 「新装电脑的使用顺序」：装完系统立刻要用的放最前（驱动、浏览器、
+   输入法、安全、解压、检索），接着是通讯办公、影音、效率、连接类，最后是按需安装的重度软件。
+   增删分类时请保持这个优先级，不要按字母或随手插入。
+*/
 const softwareCategories = [
+    /* 01 · 装完系统第一件事 */
     {
-        name: "安全",
+        name: "驱动",
         items: [
-            ["火绒", "https://www.huorong.cn/"],
-            ["360", "https://www.360.cn/"],
-        ],
-    },
-    {
-        name: "输入法",
-        items: [
-            ["微信输入法", "https://z.weixin.qq.com/"],
-            ["豆包输入法", "https://shurufa.doubao.com/"],
-            ["千问输入法", "https://ime.qianwen.com/"],
-            ["搜狗输入法", "https://shurufa.sogou.com/"],
-        ],
-    },
-    {
-        name: "IM软件",
-        items: [
-            ["飞书", "https://www.feishu.cn/download"],
-            ["钉钉", "https://www.dingtalk.com/download"],
-            ["企业微信", "https://work.weixin.qq.com/#indexDownload"],
-            ["QQ", "https://im.qq.com/"],
-            ["微信", "https://weixin.qq.com/"],
-        ],
-    },
-        {
-        name: "视频播放",
-        items: [
-            ["PotPlayer", "https://potplayer.tv/"],
-            ["VLC", "https://www.videolan.org/"],
-            ["MPC-BE", "https://github.com/Aleksoid1978/MPC-BE/releases"],
-        ],
-    },
-    {
-        name: "音乐播放",
-        items: [
-            ["QQ音乐", "https://y.qq.com/"],
-            ["网易云音乐", "https://music.163.com/"],
-        ],
-    },
-    {
-        name: "笔记软件",
-        items: [
-            ["Markora", "https://liuzhangbin.com/creative/markora/"],
-            ["OneNote", "https://www.microsoft.com/zh-cn/microsoft-365/onenote/digital-note-taking-app"],
-            ["Obsidian", "https://obsidian.md/zh/download"],
-            ["Notion", "https://www.notion.com/zh-cn/download"],
-            ["有道云笔记", "https://note.youdao.com/"],
-        ],
-    },
-    {
-        name: "翻译词典",
-        items: [
-            ["有道词典", "https://fanyi.youdao.com/download-Windows/"],
-            ["金山词霸", "https://cp.iciba.com/"],
-        ],
-    },
-    {
-        name: "格式转换",
-        items: [["格式工厂", "https://www.pcfreetime.com/formatfactory/cn/index.html"]],
-    },
-
-    {
-        name: "截图",
-        items: [
-            ["Pixpin", "https://pixpin.cn/"],
-            ["Snipaste", "https://zh.snipaste.com/"],
-            ["ShareX", "https://getsharex.com/"],
-        ],
-    },
-    {
-        name: "看图",
-        items: [
-            ["果核看图", "https://pic.ghxi.com/zh/"],
-            ["Honeyview", "https://www.bandisoft.com/honeyview/"],
+            ["AMD驱动", "https://www.amd.com/zh-cn/support/download/drivers.html"],
+            ["NVIDIA驱动", "https://www.nvidia.cn/geforce/drivers/"],
+            ["360驱动大师", "https://dm.weishi.360.cn/home.html"],
+            ["驱动精灵", "https://www.drivergenius.com/"],
+            ["驱动人生", "https://www.160.com/"],
         ],
     },
     {
@@ -89,8 +26,43 @@ const softwareCategories = [
         ],
     },
     {
-        name: "密码管理",
-        items: [["Bitwarden", "https://bitwarden.com/download/"]],
+        name: "输入法",
+        items: [
+            ["微信输入法", "https://z.weixin.qq.com/"],
+            ["豆包输入法", "https://shurufa.doubao.com/"],
+            ["千问输入法", "https://ime.qianwen.com/"],
+            ["搜狗输入法", "https://shurufa.sogou.com/"],
+        ],
+    },
+    {
+        name: "安全",
+        items: [
+            ["火绒", "https://www.huorong.cn/"],
+            ["360", "https://www.360.cn/"],
+        ],
+    },
+    {
+        name: "文件压缩",
+        items: [
+            ["7-Zip", "https://www.7-zip.org/"],
+            ["WinRAR", "https://www.rarlab.com/"],
+        ],
+    },
+    {
+        name: "文件检索",
+        items: [["Everything", "https://www.voidtools.com/zh-cn/downloads/"]],
+    },
+
+    /* 07 · 通讯与办公文档 */
+    {
+        name: "IM软件",
+        items: [
+            ["飞书", "https://www.feishu.cn/download"],
+            ["钉钉", "https://www.dingtalk.com/download"],
+            ["企业微信", "https://work.weixin.qq.com/#indexDownload"],
+            ["QQ", "https://im.qq.com/"],
+            ["微信", "https://weixin.qq.com/"],
+        ],
     },
     {
         name: "Office",
@@ -109,20 +81,63 @@ const softwareCategories = [
         ],
     },
     {
-        name: "驱动",
+        name: "网盘与下载",
         items: [
-            ["AMD驱动", "https://www.amd.com/zh-cn/support/download/drivers.html"],
-            ["NVIDIA驱动", "https://www.nvidia.cn/geforce/drivers/"],
-            ["360驱动大师", "https://dm.weishi.360.cn/home.html"],
-            ["驱动精灵", "https://www.drivergenius.com/"],
-            ["驱动人生", "https://www.160.com/"],
+            ["坚果云", "https://www.jianguoyun.com/"],
+            ["百度网盘", "https://pan.baidu.com/"],
+            ["夸克网盘", "https://pan.quark.cn/"],
+            ["阿里云盘", "https://www.alipan.com/"],
+            ["OneDrive", "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/online-cloud-storage"],
+            ["迅雷", "https://www.xunlei.com/"],
+            ["IDM", "https://www.internetdownloadmanager.com/"],
         ],
     },
     {
-        name: "视频会议",
+        name: "邮箱客户端",
         items: [
-            ["腾讯会议", "https://meeting.tencent.com/download/"],
-            ["Zoom", "https://zoom.us/zh-cn/download"],
+            ["Foxmail", "https://www.foxmail.com/"],
+            ["Outlook", "https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook"],
+            ["网易邮箱大师", "https://dashi.163.com/"],
+        ],
+    },
+
+    /* 12 · 影音：看片听歌、看图截图 */
+    {
+        name: "视频播放",
+        items: [
+            ["PotPlayer", "https://potplayer.tv/"],
+            ["VLC", "https://www.videolan.org/"],
+            ["MPC-BE", "https://github.com/Aleksoid1978/MPC-BE/releases"],
+        ],
+    },
+    {
+        name: "音乐播放",
+        items: [
+            ["QQ音乐", "https://y.qq.com/"],
+            ["网易云音乐", "https://music.163.com/"],
+        ],
+    },
+    {
+        name: "看图",
+        items: [
+            ["果核看图", "https://pic.ghxi.com/zh/"],
+            ["Honeyview", "https://www.bandisoft.com/honeyview/"],
+        ],
+    },
+    {
+        name: "截图",
+        items: [
+            ["PixPin", "https://pixpin.cn/"],
+            ["Snipaste", "https://zh.snipaste.com/"],
+            ["ShareX", "https://getsharex.com/"],
+        ],
+    },
+    {
+        name: "图片处理",
+        items: [
+            ["Lightroom", "https://lightroom.adobe.com/home"],
+            ["醒图", "https://www.retouchpics.com/"],
+            ["美图秀秀", "https://xiuxiu.meitu.com/"],
         ],
     },
     {
@@ -130,49 +145,25 @@ const softwareCategories = [
         items: [["剪映", "https://www.capcut.cn/"]],
     },
 
+    /* 18 · 效率：密码、笔记、待办、协作、翻译、转换 */
     {
-        name: "思维导图",
+        name: "密码管理",
+        items: [["Bitwarden", "https://bitwarden.com/download/"]],
+    },
+    {
+        name: "笔记软件",
         items: [
-            ["Xmind", "https://www.xmind.cn/"],
-            ["WPS", "https://www.wps.cn/"],
-        ],
-    },
-    {
-        name: "图片处理",
-        items: [["美图秀秀", "https://xiuxiu.meitu.com/"]],
-    },
-    {
-        name: "网盘",
-        items: [
-            ["坚果云", "https://www.jianguoyun.com/"],
-            ["百度网盘", "https://pan.baidu.com/"],
-            ["夸克网盘", "https://pan.quark.cn/"],
-            ["阿里云盘", "https://www.alipan.com/"],
-            ["OneDrive", "https://www.microsoft.com/zh-cn/microsoft-365/onedrive/online-cloud-storage"],
-        ],
-    },
-    {
-        name: "文件检索",
-        items: [["Everything", "https://www.voidtools.com/zh-cn/downloads/"]],
-    },
-    {
-        name: "文件压缩",
-        items: [
-            ["7-Zip", "https://www.7-zip.org/"],
-            ["WinRAR", "https://www.rarlab.com/"],
+            ["Markora", "https://liuzhangbin.com/creative/markora/"],
+            ["OneNote", "https://www.microsoft.com/zh-cn/microsoft-365/onenote/digital-note-taking-app"],
+            ["Obsidian", "https://obsidian.md/zh/download"],
+            ["Notion", "https://www.notion.com/zh-cn/download"],
+            ["有道云笔记", "https://note.youdao.com/"],
         ],
     },
     {
         name: "效率待办",
         items: [
             ["滴答清单", "https://www.dida365.com/"],
-        ],
-    },
-    {
-        name: "下载工具",
-        items: [
-            ["迅雷", "https://www.xunlei.com/"],
-            ["IDM", "https://www.internetdownloadmanager.com/"],
         ],
     },
     {
@@ -184,18 +175,30 @@ const softwareCategories = [
         ],
     },
     {
-        name: "游戏",
+        name: "思维导图",
         items: [
-            ["Steam", "https://store.steampowered.com/about/"],
-            ["WeGame", "https://www.wegame.com.cn/home/"],
+            ["Xmind", "https://www.xmind.cn/"],
+            ["WPS", "https://www.wps.cn/"],
         ],
     },
     {
-        name: "邮箱客户端",
+        name: "翻译词典",
         items: [
-            ["Foxmail", "https://www.foxmail.com/"],
-            ["Outlook", "https://www.microsoft.com/microsoft-365/outlook/email-and-calendar-software-microsoft-outlook"],
-            ["网易邮箱大师", "https://dashi.163.com/"],
+            ["有道词典", "https://fanyi.youdao.com/download-Windows/"],
+            ["金山词霸", "https://cp.iciba.com/"],
+        ],
+    },
+    {
+        name: "格式转换",
+        items: [["格式工厂", "https://www.pcfreetime.com/formatfactory/cn/index.html"]],
+    },
+
+    /* 25 · 连接：开会、远程、互传、录屏 */
+    {
+        name: "视频会议",
+        items: [
+            ["腾讯会议", "https://meeting.tencent.com/download/"],
+            ["Zoom", "https://zoom.us/zh-cn/download"],
         ],
     },
     {
@@ -218,6 +221,15 @@ const softwareCategories = [
             ["OBS", "https://obsproject.com/zh-cn"],
         ],
     },
+
+    /* 29 · 按需安装：游戏与开发 */
+    {
+        name: "游戏",
+        items: [
+            ["Steam", "https://store.steampowered.com/about/"],
+            ["WeGame", "https://www.wegame.com.cn/home/"],
+        ],
+    },
     {
         name: "开发工具",
         items: [
@@ -228,43 +240,34 @@ const softwareCategories = [
     },
 ];
 
-/* ---------------- DOM ---------------- */
-const categoryContainer = document.getElementById("softwareCategories");
+/* ---------------- 渲染 ---------------- */
+const listEl = document.getElementById("softwareList");
 
-/* ---------------- Render ---------------- */
+const pad = (n) => String(n).padStart(2, "0");
+
+const escapeHtml = (value) =>
+    String(value).replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+
 function renderCategories() {
-    if (!categoryContainer) return;
+    if (!listEl) return;
 
-    const frag = document.createDocumentFragment();
+    listEl.innerHTML = softwareCategories
+        .map((category, index) => {
+            const links = category.items
+                .map(
+                    ([name, url], i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><b>${pad(i + 1)}</b>${escapeHtml(name)}</a>`,
+                )
+                .join("");
 
-    softwareCategories.forEach((category) => {
-        const section = document.createElement("section");
-        section.className = "cat";
-
-        const title = document.createElement("h2");
-        title.textContent = category.name;
-
-        const list = document.createElement("ul");
-
-        category.items.forEach(([name, url]) => {
-            const item = document.createElement("li");
-            const link = document.createElement("a");
-
-            link.href = url;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.textContent = name;
-
-            item.appendChild(link);
-            list.appendChild(item);
-        });
-
-        section.appendChild(title);
-        section.appendChild(list);
-        frag.appendChild(section);
-    });
-
-    categoryContainer.replaceChildren(frag);
+            return `<article class="blk">
+                <div class="bhead">
+                    <span class="idx">${pad(index + 1)}</span>
+                    <span class="name">${escapeHtml(category.name)}</span>
+                </div>
+                <div class="rows">${links}</div>
+            </article>`;
+        })
+        .join("");
 }
 
 renderCategories();
