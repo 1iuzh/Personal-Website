@@ -89,7 +89,8 @@
   margin: 0 -0.55rem;
   padding: 0.3rem 0.55rem;
   border-radius: 0.5rem;
-  font-size: 1rem;
+  /* 链接 16px（根字号 18px 时）；用 calc 跟着根字号等比，不写死 px */
+  font-size: calc(16 / 18 * 1rem);
   line-height: 1.5;
   color: var(--body);
   text-decoration: none;
