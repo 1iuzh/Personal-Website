@@ -1002,11 +1002,13 @@ const navData = [
         name: "CrystalDiskInfo",
         url: "https://crystalmark.info/en/download/#CrystalDiskInfo",
         icon: "https://api.xinac.net/icon/?url=https://crystalmark.info/en/download/",
+        desc: "SSD 硬盘信息查看工具",
       },
       {
         name: "CrystalDiskMark",
         url: "https://crystalmark.info/en/download/#CrystalDiskMark",
         icon: "https://api.xinac.net/icon/?url=https://crystalmark.info/en/download/",
+        desc: "SSD 硬盘性能测试工具",
       },
     ],
   },
