@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bindReloadScrollReset();
     buildPixelCat();
     bindBackToTop();
+    bindLinkTips();
 });
 
 function renderCategories(navData) {
@@ -60,6 +61,8 @@ function createLinkBlock(link) {
     anchor.href = link.url;
     anchor.target = '_blank';
     anchor.rel = 'noopener noreferrer';
+    // 说明文字存 dataset，鼠标悬浮时由 bindLinkTips 统一渲染
+    if (link.desc) anchor.dataset.desc = String(link.desc);
 
     // 名字必须包在元素里，否则 flex 容器里的裸文本无法触发 text-overflow: ellipsis
     const name = document.createElement('span');
@@ -539,4 +542,158 @@ function bindBackToTop() {
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+}
+
+/* ---------------- 链接悬浮提示 ----------------
+   两个来源合并进同一个气泡：
+   1) 名字被列宽截断时，显示完整名字；
+   2) data.js 里填了 desc 时，显示这句说明。
+   两者都没有就不弹。只在有 hover 能力的设备上生效（触屏不做），
+   键盘 Tab 到链接时也显示（无延迟）。
+*/
+const TIP_ID = 'link-tip';
+const TIP_SHOW_DELAY = 150;
+const TIP_GAP = 8;
+const TIP_EDGE = 8;
+
+let tipEl = null;
+let tipTimer = 0;
+let tipAnchor = null;
+
+function bindLinkTips() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const container = document.querySelector('.grid-container');
+    if (!container) return;
+
+    container.addEventListener('pointerover', (event) => {
+        const anchor = getLinkFromEvent(event.target, container);
+        if (!anchor) return;
+        if (tipAnchor === anchor && tipEl && tipEl.classList.contains('is-on')) return;
+        showTip(anchor, false);
+    });
+
+    container.addEventListener('pointerout', (event) => {
+        const anchor = getLinkFromEvent(event.target, container);
+        if (!anchor) return;
+        // 从链接内部元素之间移动不隐藏
+        if (event.relatedTarget && anchor.contains(event.relatedTarget)) return;
+        hideTip();
+    });
+
+    container.addEventListener('focusin', (event) => {
+        const anchor = getLinkFromEvent(event.target, container);
+        if (anchor) showTip(anchor, true);
+    });
+
+    container.addEventListener('focusout', hideTip);
+
+    window.addEventListener('scroll', hideTip, { passive: true });
+    window.addEventListener('resize', hideTip, { passive: true });
+    window.addEventListener('pointerdown', hideTip, { passive: true });
+}
+
+function getLinkFromEvent(target, container) {
+    if (!target || !target.closest) return null;
+    const anchor = target.closest('.link-block a');
+    if (!anchor || !container.contains(anchor)) return null;
+    return anchor;
+}
+
+function ensureTipEl() {
+    if (tipEl) return tipEl;
+
+    tipEl = document.createElement('div');
+    tipEl.id = TIP_ID;
+    tipEl.className = 'link-tip';
+    tipEl.setAttribute('role', 'tooltip');
+
+    const name = document.createElement('div');
+    name.className = 'tip-name';
+    const desc = document.createElement('div');
+    desc.className = 'tip-desc';
+
+    tipEl.appendChild(name);
+    tipEl.appendChild(desc);
+    document.body.appendChild(tipEl);
+
+    return tipEl;
+}
+
+// 判断名字是否被列宽截断：量 .link-name，不是 a（a 的 scrollWidth 等于自身宽度）
+function isNameTruncated(anchor) {
+    const nameEl = anchor.querySelector('.link-name');
+    if (!nameEl) return false;
+    return nameEl.scrollWidth > nameEl.clientWidth + 1;
+}
+
+function buildTipContent(anchor) {
+    const nameEl = anchor.querySelector('.link-name');
+    const fullName = (nameEl ? nameEl.textContent : anchor.textContent).trim();
+    const desc = (anchor.dataset.desc || '').trim();
+    const truncated = isNameTruncated(anchor);
+
+    if (!truncated && !desc) return null;
+    return { name: truncated ? fullName : '', desc };
+}
+
+function showTip(anchor, immediate) {
+    const content = buildTipContent(anchor);
+    if (!content) {
+        hideTip();
+        return;
+    }
+
+    window.clearTimeout(tipTimer);
+
+    const run = () => {
+        const tip = ensureTipEl();
+        const nameEl = tip.querySelector('.tip-name');
+        const descEl = tip.querySelector('.tip-desc');
+
+        nameEl.textContent = content.name;
+        nameEl.hidden = !content.name;
+        descEl.textContent = content.desc;
+        descEl.hidden = !content.desc;
+
+        tipAnchor = anchor;
+        anchor.setAttribute('aria-describedby', TIP_ID);
+
+        tip.classList.add('is-on');
+        placeTip(tip, anchor);
+    };
+
+    if (immediate) run();
+    else tipTimer = window.setTimeout(run, TIP_SHOW_DELAY);
+}
+
+function placeTip(tip, anchor) {
+    const rect = anchor.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+
+    // 默认下方左对齐
+    let left = rect.left;
+    if (left + tw > vw - TIP_EDGE) left = rect.left + rect.width - tw;
+    left = Math.max(TIP_EDGE, Math.min(left, vw - TIP_EDGE - tw));
+
+    let top = rect.bottom + TIP_GAP;
+    if (top + th > vh - TIP_EDGE) top = rect.top - TIP_GAP - th;
+    if (top < TIP_EDGE) top = TIP_EDGE;
+
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+}
+
+function hideTip() {
+    window.clearTimeout(tipTimer);
+
+    if (tipAnchor) {
+        tipAnchor.removeAttribute('aria-describedby');
+        tipAnchor = null;
+    }
+
+    if (tipEl) tipEl.classList.remove('is-on');
 }
