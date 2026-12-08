@@ -8,8 +8,43 @@ const softwareCategories = [
         ],
     },
     {
+        name: "输入法",
+        items: [
+            ["微信输入法", "https://z.weixin.qq.com/"],
+            ["豆包输入法", "https://shurufa.doubao.com/"],
+            ["千问输入法", "https://ime.qianwen.com/"],
+            ["搜狗输入法", "https://shurufa.sogou.com/"],
+        ],
+    },
+    {
+        name: "IM软件",
+        items: [
+            ["飞书", "https://www.feishu.cn/download"],
+            ["钉钉", "https://www.dingtalk.com/download"],
+            ["企业微信", "https://work.weixin.qq.com/#indexDownload"],
+            ["QQ", "https://im.qq.com/"],
+            ["微信", "https://weixin.qq.com/"],
+        ],
+    },
+        {
+        name: "视频播放",
+        items: [
+            ["PotPlayer", "https://potplayer.tv/"],
+            ["VLC", "https://www.videolan.org/"],
+            ["MPC-BE", "https://github.com/Aleksoid1978/MPC-BE/releases"],
+        ],
+    },
+    {
+        name: "音乐播放",
+        items: [
+            ["QQ音乐", "https://y.qq.com/"],
+            ["网易云音乐", "https://music.163.com/"],
+        ],
+    },
+    {
         name: "笔记软件",
         items: [
+            ["Markora", "https://liuzhangbin.com/creative/markora/"],
             ["OneNote", "https://www.microsoft.com/zh-cn/microsoft-365/onenote/digital-note-taking-app"],
             ["Obsidian", "https://obsidian.md/zh/download"],
             ["Notion", "https://www.notion.com/zh-cn/download"],
@@ -27,28 +62,20 @@ const softwareCategories = [
         name: "格式转换",
         items: [["格式工厂", "https://www.pcfreetime.com/formatfactory/cn/index.html"]],
     },
-    {
-        name: "IM软件",
-        items: [
-            ["钉钉", "https://www.dingtalk.com/download"],
-            ["飞书", "https://www.feishu.cn/download"],
-            ["企业微信", "https://work.weixin.qq.com/#indexDownload"],
-            ["QQ", "https://im.qq.com/"],
-            ["微信", "https://weixin.qq.com/"],
-        ],
-    },
+
     {
         name: "截图",
         items: [
             ["Pixpin", "https://pixpin.cn/"],
             ["Snipaste", "https://zh.snipaste.com/"],
+            ["ShareX", "https://getsharex.com/"],
         ],
     },
     {
         name: "看图",
         items: [
+            ["果核看图", "https://pic.ghxi.com/zh/"],
             ["Honeyview", "https://www.bandisoft.com/honeyview/"],
-            ["WPS", "https://www.wps.cn/"],
         ],
     },
     {
@@ -57,6 +84,7 @@ const softwareCategories = [
             ["Google Chrome", "https://www.google.com/chrome/?system=true&standalone=1"],
             ["Mozilla Firefox", "https://www.firefox.com/zh-CN/"],
             ["Microsoft Edge", "https://www.microsoft.com/edge"],
+            ["Brave 浏览器", "https://brave.com/zh/"],
             ["夸克浏览器", "https://www.quark.cn/"],
         ],
     },
@@ -72,8 +100,9 @@ const softwareCategories = [
         ],
     },
     {
-        name: "PDF查看编辑",
+        name: "PDF软件",
         items: [
+            ["PDFgear", "https://www.pdfgear.com/zh/"],
             ["WPS", "https://www.wps.cn/"],
             ["迅捷PDF转换器", "https://www.xunjiepdf.com/"],
             ["Adobe Acrobat", "https://helpx.adobe.com/cn/download-install/apps/system-requirements/download-availability.html"],
@@ -90,14 +119,6 @@ const softwareCategories = [
         ],
     },
     {
-        name: "视频播放",
-        items: [
-            ["VLC", "https://www.videolan.org/"],
-            ["PotPlayer", "https://potplayer.tv/"],
-            ["MPC-BE", "https://github.com/Aleksoid1978/MPC-BE/releases"],
-        ],
-    },
-    {
         name: "视频会议",
         items: [
             ["腾讯会议", "https://meeting.tencent.com/download/"],
@@ -108,15 +129,7 @@ const softwareCategories = [
         name: "视频剪辑",
         items: [["剪映", "https://www.capcut.cn/"]],
     },
-    {
-        name: "输入法",
-        items: [
-            ["微信输入法", "https://z.weixin.qq.com/"],
-            ["豆包输入法", "https://shurufa.doubao.com/pc"],
-            ["千问输入法", "https://ime.qianwen.com/"],
-            ["搜狗输入法", "https://shurufa.sogou.com/"],
-        ],
-    },
+
     {
         name: "思维导图",
         items: [
@@ -139,10 +152,6 @@ const softwareCategories = [
         ],
     },
     {
-        name: "文档扫描",
-        items: [["扫描全能王", "https://www.intsig.com/personal-camscanner"]],
-    },
-    {
         name: "文件检索",
         items: [["Everything", "https://www.voidtools.com/zh-cn/downloads/"]],
     },
@@ -154,14 +163,9 @@ const softwareCategories = [
         ],
     },
     {
-        name: "Windows系统下载",
-        items: [["ITELLYOU", "https://next.itellyou.cn/"]],
-    },
-    {
         name: "效率待办",
         items: [
             ["滴答清单", "https://www.dida365.com/"],
-            ["Microsoft To Do", "https://to-do.office.com/tasks/"],
         ],
     },
     {
@@ -177,22 +181,6 @@ const softwareCategories = [
             ["腾讯文档", "https://docs.qq.com/"],
             ["金山文档", "https://www.kdocs.cn/"],
             ["石墨文档", "https://shimo.im/"],
-        ],
-    },
-    {
-        name: "系统维护",
-        items: [
-            ["Dism++", "https://github.com/Chuyu-Team/Dism-Multi-language/releases"],
-            ["CCleaner", "https://www.ccleaner.com/"],
-            ["IObit", "https://www.iobit.com/"],
-            ["鲁大师", "https://www.ludashi.com/"],
-        ],
-    },
-    {
-        name: "音乐播放",
-        items: [
-            ["QQ音乐", "https://y.qq.com/"],
-            ["网易云音乐", "https://music.163.com/"],
         ],
     },
     {
@@ -219,12 +207,23 @@ const softwareCategories = [
         ],
     },
     {
-        name: "待定",
+        name: "局域网互传",
         items: [
-            ["GitHub", "https://github.com/"],
-            ["FileZilla", "https://filezilla-project.org/"],
+            ["LocalSend", "https://localsend.org/zh-CN/download"],
+        ],
+    },
+    {
+        name: "录屏软件",
+        items: [
+            ["OBS", "https://obsproject.com/zh-cn"],
+        ],
+    },
+    {
+        name: "开发工具",
+        items: [
+            ["Visual Studio Code", "https://code.visualstudio.com/"],
             ["Notepad++", "https://notepad-plus-plus.org/downloads/"],
-            ["Xshell", "https://www.xshell.com/zh/xshell/"],
+            ["IntelliJ IDEA", "https://www.jetbrains.com/zh-cn/ides/#choose-your-ide"],
         ],
     },
 ];
@@ -234,38 +233,38 @@ const categoryContainer = document.getElementById("softwareCategories");
 
 /* ---------------- Render ---------------- */
 function renderCategories() {
-  if (!categoryContainer) return;
+    if (!categoryContainer) return;
 
-  const frag = document.createDocumentFragment();
+    const frag = document.createDocumentFragment();
 
-  softwareCategories.forEach((category) => {
-    const section = document.createElement("section");
-    section.className = "cat";
+    softwareCategories.forEach((category) => {
+        const section = document.createElement("section");
+        section.className = "cat";
 
-    const title = document.createElement("h2");
-    title.textContent = category.name;
+        const title = document.createElement("h2");
+        title.textContent = category.name;
 
-    const list = document.createElement("ul");
+        const list = document.createElement("ul");
 
-    category.items.forEach(([name, url]) => {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
+        category.items.forEach(([name, url]) => {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
 
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = name;
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = name;
 
-      item.appendChild(link);
-      list.appendChild(item);
+            item.appendChild(link);
+            list.appendChild(item);
+        });
+
+        section.appendChild(title);
+        section.appendChild(list);
+        frag.appendChild(section);
     });
 
-    section.appendChild(title);
-    section.appendChild(list);
-    frag.appendChild(section);
-  });
-
-  categoryContainer.replaceChildren(frag);
+    categoryContainer.replaceChildren(frag);
 }
 
 renderCategories();
