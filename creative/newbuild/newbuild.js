@@ -2,6 +2,9 @@
    数组顺序 = 页面顺序 = 「新装电脑的使用顺序」：装完系统立刻要用的放最前（驱动、浏览器、
    输入法、安全、解压、检索），接着是通讯办公、影音、效率、连接类，最后是按需安装的重度软件。
    增删分类时请保持这个优先级，不要按字母或随手插入。
+
+   每条链接写成 ["名字", "链接"] 或 ["名字", "链接", "说明"]：
+   第三项是可选说明，鼠标在链接上停一会儿就显示；不写或留空则不显示。
 */
 const softwareCategories = [
     /* 01 · 装完系统第一件事 */
@@ -37,20 +40,22 @@ const softwareCategories = [
     {
         name: "安全",
         items: [
-            ["火绒", "https://www.huorong.cn/"],
+            ["火绒", "https://www.huorong.cn/", "国产轻量杀毒，免费无捆绑弹窗"],
             ["360", "https://www.360.cn/"],
         ],
     },
     {
         name: "文件压缩",
         items: [
-            ["7-Zip", "https://www.7-zip.org/"],
+            ["7-Zip", "https://www.7-zip.org/", "开源解压工具，界面朴素但够用"],
             ["WinRAR", "https://www.rarlab.com/"],
+            ["Bandizip", "https://www.bandisoft.com/bandizip/"],
+            ["NanaZip", "https://nanazip.org/"],
         ],
     },
     {
         name: "文件检索",
-        items: [["Everything", "https://www.voidtools.com/zh-cn/downloads/"]],
+        items: [["Everything", "https://www.voidtools.com/zh-cn/downloads/", "文件名秒搜，比系统搜索快得多"]],
     },
 
     /* 07 · 通讯与办公文档 */
@@ -121,13 +126,14 @@ const softwareCategories = [
         name: "看图",
         items: [
             ["果核看图", "https://pic.ghxi.com/zh/"],
-            ["Honeyview", "https://www.bandisoft.com/honeyview/"],
+            ["Honeyview", "https://www.bandisoft.com/honeyview/", "已停止维护，对新格式支持有限"],
+            ["BandiView", "https://www.bandisoft.com/bandiview/", "收费软件"],
         ],
     },
     {
         name: "截图",
         items: [
-            ["PixPin", "https://pixpin.cn/"],
+            ["PixPin", "https://pixpin.cn/", "推荐"],
             ["Snipaste", "https://zh.snipaste.com/"],
             ["ShareX", "https://getsharex.com/"],
         ],
@@ -255,7 +261,7 @@ function renderCategories() {
         .map((category, index) => {
             const links = category.items
                 .map(
-                    ([name, url], i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><b>${pad(i + 1)}</b>${escapeHtml(name)}</a>`,
+                    ([name, url, desc], i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"${desc ? ` data-desc="${escapeHtml(desc)}"` : ""}><b>${pad(i + 1)}</b>${escapeHtml(name)}</a>`,
                 )
                 .join("");
 
@@ -271,3 +277,118 @@ function renderCategories() {
 }
 
 renderCategories();
+bindLinkTips();
+
+/* ---------------- 链接说明提示 ----------------
+   鼠标在链接上停一会儿，显示该链接第三项里写的说明；没写说明就不弹。
+   触屏设备（无 hover）不启用；键盘 Tab 到链接时立即显示。
+*/
+const TIP_SHOW_DELAY = 300;
+const TIP_GAP = 8;
+const TIP_EDGE = 8;
+
+let tipEl = null;
+let tipTimer = 0;
+let tipOwner = null;
+
+function bindLinkTips() {
+    if (!listEl) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    listEl.addEventListener("pointerover", (event) => {
+        const link = getLinkFromEvent(event.target);
+        if (!link) return;
+        if (tipOwner === link && tipEl && tipEl.classList.contains("is-on")) return;
+        scheduleTip(link);
+    });
+
+    listEl.addEventListener("pointerout", (event) => {
+        const link = getLinkFromEvent(event.target);
+        if (!link) return;
+        // 在链接内部元素之间移动不算移出
+        if (event.relatedTarget && link.contains(event.relatedTarget)) return;
+        hideTip();
+    });
+
+    listEl.addEventListener("focusin", (event) => {
+        const link = getLinkFromEvent(event.target);
+        if (link) showTip(link);
+    });
+
+    listEl.addEventListener("focusout", hideTip);
+
+    // 滚动/缩放后固定定位会失效，直接收起
+    window.addEventListener("scroll", hideTip, { passive: true });
+    window.addEventListener("resize", hideTip, { passive: true });
+}
+
+function getLinkFromEvent(target) {
+    if (!target || !target.closest) return null;
+    return target.closest(".rows a");
+}
+
+function scheduleTip(link) {
+    const desc = (link.dataset.desc || "").trim();
+    if (!desc) {
+        hideTip();
+        return;
+    }
+
+    window.clearTimeout(tipTimer);
+    tipTimer = window.setTimeout(() => showTip(link), TIP_SHOW_DELAY);
+}
+
+function showTip(link) {
+    const desc = (link.dataset.desc || "").trim();
+    if (!desc) {
+        hideTip();
+        return;
+    }
+
+    window.clearTimeout(tipTimer);
+
+    if (!tipEl) {
+        tipEl = document.createElement("div");
+        tipEl.id = "link-tip";
+        tipEl.className = "link-tip";
+        tipEl.setAttribute("role", "tooltip");
+        document.body.appendChild(tipEl);
+    }
+
+    tipOwner = link;
+    tipEl.textContent = desc;
+    link.setAttribute("aria-describedby", "link-tip");
+
+    tipEl.classList.add("is-on");
+    placeTip(tipEl, link);
+}
+
+function placeTip(tip, link) {
+    const rect = link.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const vh = document.documentElement.clientHeight;
+    const tw = tip.offsetWidth;
+    const th = tip.offsetHeight;
+
+    let left = rect.left;
+    if (left + tw > vw - TIP_EDGE) left = rect.left + rect.width - tw;
+    left = Math.max(TIP_EDGE, Math.min(left, vw - TIP_EDGE - tw));
+
+    let top = rect.bottom + TIP_GAP;
+    if (top + th > vh - TIP_EDGE) top = rect.top - TIP_GAP - th;
+    if (top < TIP_EDGE) top = TIP_EDGE;
+
+    tip.style.left = `${Math.round(left)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+}
+
+function hideTip() {
+    window.clearTimeout(tipTimer);
+
+    if (tipOwner) {
+        tipOwner.removeAttribute("aria-describedby");
+        tipOwner = null;
+    }
+
+    if (tipEl) tipEl.classList.remove("is-on");
+}

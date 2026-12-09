@@ -1,7 +1,7 @@
 {
   "name": "personal-website",
   "private": true,
-  "version": "6.35.21",
+  "version": "6.35.22",
   "type": "module",
   "description": "liuzhangbin.com 静态站点：源码 + 构建脚本",
   "scripts": {
