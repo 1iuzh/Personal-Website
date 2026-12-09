@@ -21,7 +21,7 @@ const softwareCategories = [
     {
         name: "浏览器",
         items: [
-            ["Google Chrome", "https://www.google.com/chrome/?system=true&standalone=1"],
+            ["Google Chrome", "https://www.google.com/chrome/?system=true&standalone=1", "该链接为官方离线安装包"],
             ["Mozilla Firefox", "https://www.firefox.com/zh-CN/"],
             ["Microsoft Edge", "https://www.microsoft.com/edge"],
             ["Brave 浏览器", "https://brave.com/zh/"],
@@ -126,7 +126,7 @@ const softwareCategories = [
         name: "看图",
         items: [
             ["果核看图", "https://pic.ghxi.com/zh/"],
-            ["Honeyview", "https://www.bandisoft.com/honeyview/", "已停止维护，对新格式支持有限"],
+            ["Honeyview", "https://www.bandisoft.com/honeyview/", "已停止维护，对heic等新格式支持有限"],
             ["BandiView", "https://www.bandisoft.com/bandiview/", "收费软件"],
         ],
     },
