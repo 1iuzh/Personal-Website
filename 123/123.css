@@ -773,7 +773,8 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 640px) {
 
-    .nav-stats-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .nav-stats-inner { flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.nav-stats-inner p { justify-content: center; text-align: center; }
 }
 
 /* ---------------- 链接悬浮提示 ----------------
