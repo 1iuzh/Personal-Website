@@ -826,17 +826,42 @@ const navData = [
     ],
   },
   {
+    title: "官网直达",
+    links: [
+      {
+        name: "NVIDIA 驱动",
+        url: "https://www.nvidia.cn/drivers/",
+        icon: "https://api.xinac.net/icon/?url=https://www.nvidia.cn/drivers/",
+      },
+      {
+        name: "AMD 驱动",
+        url: "https://www.amd.com/zh-cn/support/download/drivers.html",
+        icon: "https://api.xinac.net/icon/?url=https://www.amd.com/zh-cn/support/download/drivers.html",
+      },
+      {
+        name: "Intel 驱动",
+        url: "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+        icon: "https://api.xinac.net/icon/?url=https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+      },
+      {
+        name: "Intel ARK",
+        url: "https://www.intel.cn/content/www/cn/zh/ark.html",
+        icon: "https://api.xinac.net/icon/?url=https://www.intel.cn/",
+      },
+      {
+        name: "Steam",
+        url: "https://store.steampowered.com/about/",
+        icon: "https://api.xinac.net/icon/?url=https://store.steampowered.com/about/",
+      },
+    ],
+  },
+  {
     title: "软件资源",
     links: [
       {
         name: "常用软件下载",
-        url: "https://liuzhangbin.com/creative/newbuild/",
-        icon: "https://api.xinac.net/icon/?url=https://liuzhangbin.com/creative/newbuild/",
-      },
-      {
-        name: "果核剥壳",
-        url: "https://www.ghxi.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.ghxi.com/",
+        url: "/creative/newbuild/",
+        icon: "https://api.xinac.net/icon/?url=https://liuzhangbin.com/",
       },
       {
         name: "423Down",
@@ -844,9 +869,9 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://www.423down.com/",
       },
       {
-        name: "大眼仔旭",
-        url: "https://www.dayanzai.me/",
-        icon: "https://api.xinac.net/icon/?url=https://www.dayanzai.me/",
+        name: "果核剥壳",
+        url: "https://www.ghxi.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.ghxi.com/",
       },
       {
         name: "异次元软件",
@@ -854,14 +879,14 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://www.iplaysoft.com/",
       },
       {
+        name: "大眼仔旭",
+        url: "https://www.dayanzai.me/",
+        icon: "https://api.xinac.net/icon/?url=https://www.dayanzai.me/",
+      },
+      {
         name: "殁漂遥",
         url: "https://www.mpyit.com/",
         icon: "https://api.xinac.net/icon/?url=https://www.mpyit.com/",
-      },
-      {
-        name: "独孤求软",
-        url: "https://www.dugubest.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.dugubest.com/",
       },
       {
         name: "I Tell You",
@@ -877,26 +902,6 @@ const navData = [
         name: "Geek Uninstaller",
         url: "https://geekuninstaller.com/download",
         icon: "https://api.xinac.net/icon/?url=https://geekuninstaller.com/download",
-      },
-    ],
-  },
-  {
-    title: "在线测试",
-    links: [
-      {
-        name: "在线屏幕检测",
-        url: "https://screen.bmcx.com/#welcome",
-        icon: "https://api.xinac.net/icon/?url=https://screen.bmcx.com/",
-      },
-      {
-        name: "屏幕UFO测试",
-        url: "https://www.testufo.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.testufo.com/",
-      },
-      {
-        name: "鼠标连击测试",
-        url: "https://cps-check.com/cn/double-click-test",
-        icon: "https://api.xinac.net/icon/?url=https://cps-check.com/",
       },
     ],
   },
@@ -936,32 +941,22 @@ const navData = [
     ],
   },
   {
-    title: "车",
+    title: "在线测试",
     links: [
       {
-        name: "懂车帝",
-        url: "https://www.dongchedi.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.dongchedi.com/",
+        name: "在线屏幕检测",
+        url: "https://screen.bmcx.com/#welcome",
+        icon: "https://api.xinac.net/icon/?url=https://screen.bmcx.com/",
       },
       {
-        name: "易车网",
-        url: "https://www.yiche.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.yiche.com/",
+        name: "屏幕UFO测试",
+        url: "https://www.testufo.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.testufo.com/",
       },
       {
-        name: "汽车之家",
-        url: "https://www.autohome.com.cn/",
-        icon: "https://api.xinac.net/icon/?url=https://www.autohome.com.cn/",
-      },
-      {
-        name: "摩托范",
-        url: "https://www.58moto.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.58moto.com/",
-      },
-      {
-        name: "卡车之家",
-        url: "https://www.360che.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.360che.com/",
+        name: "鼠标连击测试",
+        url: "https://cps-check.com/cn/double-click-test",
+        icon: "https://api.xinac.net/icon/?url=https://cps-check.com/",
       },
     ],
   },
@@ -989,14 +984,14 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://www.maxon.net/en/downloads",
       },
       {
-        name: "HWiNFO",
-        url: "https://www.hwinfo.com/download/",
-        icon: "https://api.xinac.net/icon/?url=https://www.hwinfo.com/download/",
-      },
-      {
         name: "AIDA64",
         url: "https://www.aida64.com/downloads",
         icon: "https://api.xinac.net/icon/?url=https://www.aida64.com/downloads",
+      },
+      {
+        name: "HWiNFO",
+        url: "https://www.hwinfo.com/download/",
+        icon: "https://api.xinac.net/icon/?url=https://www.hwinfo.com/download/",
       },
       {
         name: "CrystalDiskInfo",
@@ -1013,32 +1008,32 @@ const navData = [
     ],
   },
   {
-    title: "官网直达",
+    title: "车",
     links: [
       {
-        name: "NVIDIA 驱动",
-        url: "https://www.nvidia.cn/drivers/",
-        icon: "https://api.xinac.net/icon/?url=https://www.nvidia.cn/drivers/",
+        name: "懂车帝",
+        url: "https://www.dongchedi.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.dongchedi.com/",
       },
       {
-        name: "AMD 驱动",
-        url: "https://www.amd.com/zh-cn/support/download/drivers.html",
-        icon: "https://api.xinac.net/icon/?url=https://www.amd.com/zh-cn/support/download/drivers.html",
+        name: "易车网",
+        url: "https://www.yiche.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.yiche.com/",
       },
       {
-        name: "Intel 驱动",
-        url: "https://www.intel.cn/content/www/cn/zh/download-center/home.html",
-        icon: "https://api.xinac.net/icon/?url=https://www.intel.cn/content/www/cn/zh/download-center/home.html",
+        name: "汽车之家",
+        url: "https://www.autohome.com.cn/",
+        icon: "https://api.xinac.net/icon/?url=https://www.autohome.com.cn/",
       },
       {
-        name: "Intel ARK",
-        url: "https://www.intel.cn/content/www/cn/zh/ark.html",
-        icon: "https://api.xinac.net/icon/?url=https://www.intel.cn/",
+        name: "摩托范",
+        url: "https://www.58moto.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.58moto.com/",
       },
       {
-        name: "Steam",
-        url: "https://store.steampowered.com/about/",
-        icon: "https://api.xinac.net/icon/?url=https://store.steampowered.com/about/",
+        name: "卡车之家",
+        url: "https://www.360che.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.360che.com/",
       },
     ],
   },
