@@ -9,13 +9,19 @@
 const softwareCategories = [
     /* 01 · 装完系统第一件事 */
     {
-        name: "驱动",
+        name: "服务与支持",
         items: [
             ["AMD驱动", "https://www.amd.com/zh-cn/support/download/drivers.html"],
             ["NVIDIA驱动", "https://www.nvidia.cn/geforce/drivers/"],
-            ["360驱动大师", "https://dm.weishi.360.cn/home.html"],
-            ["驱动精灵", "https://www.drivergenius.com/"],
-            ["驱动人生", "https://www.160.com/"],
+            ["Intel驱动", "https://www.intel.cn/content/www/cn/zh/download-center/home.html"],
+            ["华硕-支持中心", "https://www.asus.com.cn/support/download-center/"],
+            ["微星-支持中心", "https://www.msi.cn/support/download"],
+            ["铭瑄-支持中心", "https://www.maxsun.com.cn/down/"],
+            ["联想-支持中心", "https://newsupport.lenovo.com.cn/driveDownloads_index.html"],
+            ["Dell-支持中心", "https://www.dell.com/support/home/zh-cn"],
+            ["HP-支持中心", "https://support.hp.com/cn-zh/drivers"],
+            ["ITSK-万能驱动", "https://www.itsk.com/thread/436265"],
+            ["360-驱动大师", "https://dm.weishi.360.cn/home.html"],
         ],
     },
     {

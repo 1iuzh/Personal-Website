@@ -179,14 +179,14 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://www.douban.com/",
       },
       {
-        name: "豆瓣电影",
-        url: "https://movie.douban.com/",
-        icon: "https://api.xinac.net/icon/?url=https://movie.douban.com/",
-      },
-      {
         name: "豆瓣读书",
         url: "https://book.douban.com/",
         icon: "https://api.xinac.net/icon/?url=https://book.douban.com/",
+      },
+      {
+        name: "豆瓣电影",
+        url: "https://movie.douban.com/",
+        icon: "https://api.xinac.net/icon/?url=https://movie.douban.com/",
       },
     ],
   },
@@ -684,9 +684,9 @@ const navData = [
     title: "在线工具",
     links: [
       {
-        name: "在线工具箱",
-        url: "https://tool.lu/",
-        icon: "https://api.xinac.net/icon/?url=https://tool.lu/",
+        name: "创意工坊",
+        url: "/creative/",
+        icon: "https://api.xinac.net/icon/?url=https://liuzhangbin.com/",
       },
       {
         name: "30 工具网",
@@ -694,19 +694,9 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://www.30aitool.com/",
       },
       {
-        name: "在线抠图",
-        url: "https://www.remove.bg/zh",
-        icon: "https://api.xinac.net/icon/?url=https://www.remove.bg/zh",
-      },
-      {
-        name: "Favicon生成",
-        url: "https://www.logosc.cn/favicon-generator",
-        icon: "https://api.xinac.net/icon/?url=https://www.logosc.cn/favicon-generator",
-      },
-      {
-        name: "密码生成器",
-        url: "https://1password.com/zh-cn/password-generator",
-        icon: "https://api.xinac.net/icon/?url=https://1password.com/zh-cn/password-generator",
+        name: "在线工具箱",
+        url: "https://tool.lu/",
+        icon: "https://api.xinac.net/icon/?url=https://tool.lu/",
       },
       {
         name: "在线工具",
@@ -800,32 +790,7 @@ const navData = [
       },
     ],
   },
-  {
-    title: "学习",
-    links: [
-      {
-        name: "极客时间",
-        url: "https://time.geekbang.org/",
-        icon: "https://api.xinac.net/icon/?url=https://time.geekbang.org/",
-      },
-      {
-        name: "慕课网",
-        url: "https://www.imooc.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.imooc.com/",
-      },
-      {
-        name: "51CTO学堂",
-        url: "https://edu.51cto.com/",
-        icon: "https://api.xinac.net/icon/?url=https://edu.51cto.com/",
-      },
-      {
-        name: "网易云课堂",
-        url: "https://study.163.com/",
-        icon: "https://api.xinac.net/icon/?url=https://study.163.com/",
-      },
-    ],
-  },
-  {
+   {
     title: "官网直达",
     links: [
       {
