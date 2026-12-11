@@ -774,6 +774,16 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://www.coloros.com/article/A00000074/",
       },
       {
+        name: "苍耳字体",
+        url: "https://tsanger.cn/",
+        icon: "https://api.xinac.net/icon/?url=https://tsanger.cn/",
+      },
+      {
+        name: "求字体网",
+        url: "https://www.qiuziti.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.qiuziti.com/",
+      },
+      {
         name: "100font",
         url: "https://www.100font.com/",
         icon: "https://api.xinac.net/icon/?url=https://www.100font.com/",
@@ -782,11 +792,6 @@ const navData = [
         name: "字体天下",
         url: "https://www.fonts.net.cn/",
         icon: "https://api.xinac.net/icon/?url=https://www.fonts.net.cn/",
-      },
-      {
-        name: "苍耳字体",
-        url: "https://tsanger.cn/",
-        icon: "https://api.xinac.net/icon/?url=https://tsanger.cn/",
       },
     ],
   },
