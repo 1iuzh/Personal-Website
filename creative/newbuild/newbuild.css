@@ -26,6 +26,7 @@
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 0.9rem;
+  corner-shape: var(--corner-shape);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 
@@ -44,6 +45,7 @@
   padding: 0.78rem 0.95rem 0.55rem;
   border-bottom: 1px solid var(--line-soft);
   border-radius: 0.9rem 0.9rem 0 0;
+  corner-shape: var(--corner-shape);
   background: linear-gradient(180deg, #f5f8ff, #fff);
   transition: background 0.15s ease;
 }

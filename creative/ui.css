@@ -109,6 +109,7 @@ h1,
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
+  corner-shape: var(--corner-shape);
   box-shadow: var(--shadow-card);
 }
 
@@ -148,6 +149,7 @@ h1,
   background: var(--panel-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
   color: var(--ink);
   font-size: 0.95rem;
 }
@@ -159,6 +161,7 @@ h1,
   background: var(--panel-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 1rem;
@@ -197,6 +200,7 @@ textarea {
   background: var(--panel-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
   outline: none;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
@@ -219,6 +223,7 @@ textarea:focus {
   background: var(--panel-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
 }
 
 .number-input-container input {
@@ -423,6 +428,7 @@ textarea:focus {
   background: #f6f7fb;
   border: 1px solid var(--line);
   border-radius: 1.1rem;
+  corner-shape: var(--corner-shape);
 }
 
 #password .pw-block {
@@ -498,6 +504,7 @@ textarea:focus {
   background: var(--panel-soft);
   border: 1px dashed var(--line);
   border-radius: 20.25px;
+  corner-shape: var(--corner-shape);
 }
 
 .empty-state .icon,

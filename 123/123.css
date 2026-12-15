@@ -28,6 +28,8 @@ html { font-size: 18px; }
 
     --radius-card: 12px;
     --radius-item: 8px;
+    /* 曲率圆角：只给卡片与输入框用；圆形、胶囊与小圆角保持普通圆角 */
+    --corner-shape: squircle;
 
     --shadow-card:
         0 1px 3px rgba(15, 23, 42, 0.05),
@@ -297,6 +299,7 @@ header {
     background: var(--color-bg);
     border: 1px solid var(--color-border);
     border-radius: 10px;
+    corner-shape: var(--corner-shape);
     outline: none;
     transition: background-color 0.16s ease, border-color 0.16s ease;
 }
@@ -332,6 +335,7 @@ main {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-card);
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     scroll-margin-top: 68px;

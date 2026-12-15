@@ -30,6 +30,7 @@ button:focus-visible {
     background: var(--panel);
     border: 1px solid var(--line-soft);
     border-radius: 12px;
+    corner-shape: var(--corner-shape);
     box-shadow: 0 10px 30px -22px rgba(30, 41, 59, 0.15);
 }
 
@@ -54,6 +55,7 @@ button:focus-visible {
     font-size: 1.18rem;
     border: 1px solid var(--line);
     border-radius: 8px;
+    corner-shape: var(--corner-shape);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
     font-family: var(--mono);
     text-align: center;
@@ -307,6 +309,7 @@ button:active {
     background: var(--accent-soft);
     border: 1px solid rgba(67, 97, 238, 0.16);
     border-radius: 10px;
+    corner-shape: var(--corner-shape);
 }
 
 .unit-opt {

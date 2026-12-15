@@ -63,6 +63,7 @@ python -m http.server 8000
 - **工具条目**：`creative/index.html` 是索引式列表，一条工具一个 `<a class="tool-row">`，分两组——「在线应用」`data-group="apps"`（浅色列表）与「软件项目」`data-group="downloads"`（深色块，带图标）。每行依次是编号 / 名称 / 说明 / 类型标签 / 箭头；**组内顺序即展示顺序，新增工具追加到对应组的末尾**。页面顶部一个搜索框按名称与说明跨组过滤（按 `/` 可直接聚焦），JS 只负责搜索、分组计数与空状态。条目直接写在 HTML 里，不要在脚本里拼节点——否则禁用 JS 或爬虫抓取时页面不可达。说明末尾不加句号。
 - **构建会折叠空白**：`scripts/build.mjs` 用 `collapseWhitespace: 'conservative'` 压 HTML，**多行文本不要靠 `white-space: pre` 排版**（换行会被压成空格，部署后挤成一行）。目录树、代码块这类内容改成逐行元素（如 `.tree-line` + `display: flex`），或放进 `<pre>` 标签。
 - **工具页样式**：`creative/tokens.css` 定变量，`creative/ui.css` 定组件（页头、卡片、表单、按钮、页脚）。页面自己的 `<link>` 顺序固定为「页面 css → tokens → ui」，`ui.css` 必须最后加载才能覆盖页面级样式。新增工具页只写页内独有的部分，不要再复制卡片与按钮。
+- **曲率圆角**：卡片、面板、输入框、大号图标这类 ≥10px 的圆角统一加 `corner-shape: var(--corner-shape)`（值为 `squircle`）；`50%` 圆形、999/980px 胶囊和 ≤8px 小圆角保持普通圆角。该属性目前只有 Chrome / Edge 139+ 与 Safari 27.3+ 支持，其余浏览器自动回退，不做 JS / SVG 遮罩回退。
 - **创意工坊没有顶部导航**：入口统一放在页脚（创意工坊 / 网址导航 / 返回首页 / 与我联系）。
 - **首页入口**：首屏底部四个链接——网址导航 `/123/`、创意工坊 `/creative/`、更多 `/more/`、与我联系 `/contact/`。新增入口加在 `.hero-links` 里即可，样式由 `style.css` 统一控制。
 - **首页文案**：标题 `Liu Zhangbin`、说明为两句英文 + 一句中文，写在 `index.html` 的 `.hero-photo__body` 里；改文案后注意三行在窄屏（≤760px）不要折行。

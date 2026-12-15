@@ -34,6 +34,8 @@
   --radius-card: 24.75px;
   --radius-control: 15.75px;
   --radius-pill: 1123.88px;
+  /* 曲率圆角：卡片与控件用超椭圆；不支持的浏览器会忽略该属性、回退为普通圆角 */
+  --corner-shape: squircle;
 
   /* 阴影 */
   --shadow-card: 0 27px 56.25px -42px rgba(30, 44, 110, 0.55);
