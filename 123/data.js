@@ -549,6 +549,11 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://www.mgtv.com/",
       },
       {
+        name: "茶杯狐",
+        url: "https://cupfox.love/",
+        icon: "https://api.xinac.net/icon/?url=https://cupfox.love/",
+      },
+      {
         name: "注视影视",
         url: "https://gaze.run/",
         icon: "https://api.xinac.net/icon/?url=https://gaze.run/",
