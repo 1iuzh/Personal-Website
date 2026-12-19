@@ -565,8 +565,8 @@ const navData = [
       },
       {
         name: "厂长资源",
-        url: "https://www.czzymovie.com/",
-        icon: "https://api.xinac.net/icon/?url=https://www.czzymovie.com/",
+        url: "https://www.4kcz.com/",
+        icon: "https://api.xinac.net/icon/?url=https://www.4kcz.com/",
       },
       {
         name: "低端影视",

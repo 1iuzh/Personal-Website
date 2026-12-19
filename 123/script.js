@@ -162,52 +162,56 @@ function bindSearchToggle() {
     const panel = document.getElementById('search-panel');
     if (!toggleBtn || !panel) return;
 
-    // 面板"收起"是高度收缩，hidden 仍为 false，所以按视觉状态判断
-    const isVisuallyOpen = () => {
-        if (panel.hidden) return false;
-        const raw = getComputedStyle(document.documentElement).getPropertyValue('--search-collapse');
-        return (parseFloat(raw) || 0) < 0.5;
-    };
-
     toggleBtn.addEventListener('click', () => {
-        if (isVisuallyOpen()) {
-            manualSearchOpen = false;
+        if (isSearchPanelOpen()) {
             closeSearchPanel();
             return;
         }
 
         // 滚动到页面下方时点开：先完整显示并聚焦，下一次滚动再交给滚动逻辑
-        manualSearchOpen = true;
-        manualOpenScrollY = window.scrollY || window.pageYOffset || 0;
-        panel.hidden = false;
-        panel.classList.remove('is-collapsed');
-        document.documentElement.style.setProperty('--search-collapse', '0');
-        toggleBtn.setAttribute('aria-expanded', 'true');
-        document.documentElement.style.setProperty('--panel-h', panel.scrollHeight + 'px');
-
-        const input = document.getElementById('site-search');
-        if (input) input.focus({ preventScroll: true });
+        openSearchPanel();
     });
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !panel.hidden) {
-            closeSearchPanel();
-        }
+        // 输入法里按 Esc 是取消候选，不应该顺手把搜索框关掉
+        if (event.isComposing || event.keyCode === 229) return;
+        if (event.key !== 'Escape' || !isSearchPanelOpen()) return;
+        closeSearchPanel({ returnFocus: true });
     });
 
+    // 只有从面板外正常按下并松开（click）才算点空白：
+    // 从输入框里拖选文字、在框外松开产生的 click 不算；
+    // 触摸滑动页面不会产生 click，交给滚动收起逻辑，不算主动关闭。
+    let pressedInsideSearch = false;
+    document.addEventListener('pointerdown', (event) => {
+        pressedInsideSearch = panel.contains(event.target) || toggleBtn.contains(event.target);
+    }, true);
+
     document.addEventListener('click', (event) => {
-        if (panel.hidden) return;
-        const clickedInsidePanel = panel.contains(event.target);
-        const clickedToggle = toggleBtn.contains(event.target);
-        if (!clickedInsidePanel && !clickedToggle) {
-            closeSearchPanel();
-        }
+        if (!isSearchPanelOpen()) return;
+        if (panel.contains(event.target) || toggleBtn.contains(event.target)) return;
+        // 键盘或读屏触发的 click 没有 pointerdown，detail 为 0
+        if (event.detail === 0 || !pressedInsideSearch) closeSearchPanel();
     });
 }
 
 /* 手动点开的搜索面板：显示出来，但下一次滚动（超过 24px）仍按位置收起 */
 let manualSearchOpen = false;
 let manualOpenScrollY = 0;
+/* 用户主动关掉后，本次浏览不再随“滚回顶部”自动出现 */
+let searchDismissed = false;
+
+function getSearchCollapse() {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--search-collapse');
+    return parseFloat(raw) || 0;
+}
+
+// 面板“收起”是高度收缩，hidden 仍为 false，所以按视觉状态判断
+function isSearchPanelOpen() {
+    const panel = document.getElementById('search-panel');
+    if (!panel || panel.hidden) return false;
+    return getSearchCollapse() <= 0.98;
+}
 
 /* ---------- 像素奶牛猫 ---------- */
 const CAT_MAP = [
@@ -289,28 +293,45 @@ function buildPixelCat() {
     btn.appendChild(svg);
 }
 
-function openSearchPanel({ focus = true } = {}) {
+function openSearchPanel({ focus = true, manual = true } = {}) {
     const toggleBtn = document.getElementById('search-toggle');
     const panel = document.getElementById('search-panel');
     const searchInput = document.getElementById('site-search');
     if (!panel) return;
 
+    searchDismissed = false;
+    if (manual) {
+        manualSearchOpen = true;
+        manualOpenScrollY = window.scrollY || window.pageYOffset || 0;
+    } else {
+        manualSearchOpen = false;
+    }
+
     panel.hidden = false;
+    panel.inert = false;
+    panel.classList.remove('is-collapsed');
+    document.documentElement.style.setProperty('--search-collapse', '0');
+    const height = panel.scrollHeight;
+    if (height > 0) document.documentElement.style.setProperty('--panel-h', height + 'px');
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
-    if (focus && searchInput) searchInput.focus();
+    if (focus && searchInput) searchInput.focus({ preventScroll: true });
 }
 
-function closeSearchPanel() {
+function closeSearchPanel({ returnFocus = false } = {}) {
     const toggleBtn = document.getElementById('search-toggle');
     const panel = document.getElementById('search-panel');
     if (!panel) return;
 
-    panel.hidden = true;
+    searchDismissed = true;
     manualSearchOpen = false;
+    panel.hidden = true;
+    panel.inert = true;
+    panel.classList.remove('is-collapsed');
     document.documentElement.style.setProperty('--search-collapse', '0');
     if (toggleBtn) {
         toggleBtn.setAttribute('aria-expanded', 'false');
-        toggleBtn.focus();
+        // 只有 Esc 才把焦点还给搜索按钮；点空白的鼠标 / 触摸用户不该被抢焦点
+        if (returnFocus) toggleBtn.focus({ preventScroll: true });
     }
 }
 
@@ -343,17 +364,28 @@ function bindSearchAutoCollapse() {
             manualSearchOpen = false;
         }
 
-        // 回到顶部且此前离开过 → 自动展开（不抢焦点）
+        // 回到顶部且此前离开过 → 自动展开（不抢焦点）；用户主动关过就不再弹出
         if (y <= TOP_THRESHOLD && leftTop) {
             leftTop = false;
-            if (panel.hidden) openSearchPanel({ focus: false });
+            if (!searchDismissed) openSearchPanel({ focus: false, manual: false });
+        }
+
+        if (panel.hidden) {
+            ticking = false;
+            return;
         }
 
         const collapse = manualSearchOpen
             ? 0
             : Math.min(1, Math.max(0, y / COLLAPSE_DISTANCE));
         document.documentElement.style.setProperty('--search-collapse', collapse.toFixed(3));
-        panel.classList.toggle('is-collapsed', collapse > 0.98);
+        const collapsed = collapse > 0.98;
+        panel.classList.toggle('is-collapsed', collapsed);
+        if (collapsed && panel.contains(document.activeElement)) document.activeElement.blur();
+        // 收起到底时移出 Tab 顺序，展开状态也跟视觉同步
+        panel.inert = collapsed;
+        const toggleBtn = document.getElementById('search-toggle');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(!collapsed));
 
         ticking = false;
     };
@@ -367,12 +399,7 @@ function bindSearchAutoCollapse() {
     // 首屏默认展开；仅桌面（精确指针）把光标放进输入框，手机不自动弹键盘
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     if ((window.scrollY || 0) <= TOP_THRESHOLD) {
-        if (panel.hidden) {
-            openSearchPanel({ focus: finePointer });
-        } else if (finePointer) {
-            const input = document.getElementById("site-search");
-            if (input) input.focus({ preventScroll: true });
-        }
+        openSearchPanel({ focus: finePointer, manual: false });
     }
 
     measure();
@@ -425,34 +452,44 @@ function bindSearchTabs() {
 
 let currentEngine = 'google';
 
-function bindSearchInput() {
+const SEARCH_ENGINE_URL_BUILDERS = {
+    google: (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}`,
+    bing: (q) => `https://www.bing.com/search?q=${encodeURIComponent(q)}`,
+    baidu: (q) => `https://www.baidu.com/s?wd=${encodeURIComponent(q)}`
+};
+
+// 回车和“搜索”按钮共用这一份提交逻辑
+function submitSearch() {
     const searchInput = document.getElementById('site-search');
     if (!searchInput) return;
 
-    const engineUrlBuilders = {
-        google: (q) => `https://www.google.com/search?q=${encodeURIComponent(q)}`,
-        bing: (q) => `https://www.bing.com/search?q=${encodeURIComponent(q)}`,
-        baidu: (q) => `https://www.baidu.com/s?wd=${encodeURIComponent(q)}`
-    };
+    const query = searchInput.value.trim();
+    if (!query) return;
+
+    const buildUrl = SEARCH_ENGINE_URL_BUILDERS[currentEngine] || SEARCH_ENGINE_URL_BUILDERS.google;
+    const url = buildUrl(query);
+    // 不用 noopener 参数：它会让 window.open 返回 null，无法区分"被拦截"
+    const opened = window.open(url, '_blank');
+    if (opened) {
+        opened.opener = null;
+    } else {
+        location.href = url;           // 弹窗被拦截时退化为当前页跳转
+    }
+}
+
+function bindSearchInput() {
+    const searchInput = document.getElementById('site-search');
+    if (!searchInput) return;
 
     searchInput.addEventListener('keydown', (event) => {
         // 中文/日文输入法回车上屏时不应触发搜索
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key !== 'Enter') return;
-
-        const query = searchInput.value.trim();
-        if (!query) return;
-
-        const buildUrl = engineUrlBuilders[currentEngine] || engineUrlBuilders.google;
-        const url = buildUrl(query);
-        // 不用 noopener 参数：它会让 window.open 返回 null，无法区分"被拦截"
-        const opened = window.open(url, '_blank');
-        if (opened) {
-            opened.opener = null;
-        } else {
-            location.href = url;           // 弹窗被拦截时退化为当前页跳转
-        }
+        submitSearch();
     });
+
+    const submitBtn = document.getElementById('search-submit');
+    if (submitBtn) submitBtn.addEventListener('click', submitSearch);
 
     document.addEventListener('keydown', (event) => {
         if (event.key !== '/') return;
