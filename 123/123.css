@@ -101,12 +101,14 @@ header {
 
 :root {
     --search-collapse: 0;
+    /* 正文给搜索面板让位的比例：只跟滚动位置走，不随手动开关面板变化 */
+    --search-reserve: 1;
     --panel-h: 0px;
 }
 
-/* 面板展开时下移内容，避免盖住第一排卡片；高度与面板同步收缩 */
+/* 顶部时面板占位，避免盖住第一排卡片；滚离顶部后让位逐渐归零，手动开关面板不再挤动正文 */
 .grid-container {
-    padding-top: calc(var(--panel-h) * (1 - var(--search-collapse)));
+    padding-top: calc(var(--panel-h) * var(--search-reserve, 1));
 }
 
 .header-nav {

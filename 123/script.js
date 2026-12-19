@@ -190,6 +190,8 @@ function bindSearchToggle() {
     document.addEventListener('click', (event) => {
         if (!isSearchPanelOpen()) return;
         if (panel.contains(event.target) || toggleBtn.contains(event.target)) return;
+        // 页面在最顶端时，点空白不收起搜索框；搜索按钮和 Esc 仍可主动关闭
+        if (isPageAtTop()) return;
         // 键盘或读屏触发的 click 没有 pointerdown，detail 为 0
         if (event.detail === 0 || !pressedInsideSearch) closeSearchPanel();
     });
@@ -200,10 +202,16 @@ let manualSearchOpen = false;
 let manualOpenScrollY = 0;
 /* 用户主动关掉后，本次浏览不再随“滚回顶部”自动出现 */
 let searchDismissed = false;
+/* 判定“页面在最顶端”的阈值：点空白是否收起、回顶自动展开共用 */
+const SEARCH_TOP_THRESHOLD = 8;
 
 function getSearchCollapse() {
     const raw = getComputedStyle(document.documentElement).getPropertyValue('--search-collapse');
     return parseFloat(raw) || 0;
+}
+
+function isPageAtTop() {
+    return (window.scrollY || window.pageYOffset || 0) <= SEARCH_TOP_THRESHOLD;
 }
 
 // 面板“收起”是高度收缩，hidden 仍为 false，所以按视觉状态判断
@@ -340,7 +348,6 @@ function bindSearchAutoCollapse() {
     if (!panel) return;
 
     const COLLAPSE_DISTANCE = 160;   // 滚动多少像素收到底
-    const TOP_THRESHOLD = 8;         // 判定"回到顶部"
     const AWAY_THRESHOLD = 200;      // 判定"离开过顶部"
 
     let ticking = false;
@@ -357,6 +364,11 @@ function bindSearchAutoCollapse() {
 
         const y = window.scrollY || window.pageYOffset || 0;
 
+        // 正文让位只跟滚动位置走：顶部占满，滚到 160px 时减到 0。
+        // 独立于 --search-collapse，手动开关面板永远不会改变正文布局。
+        const reserve = Math.min(1, Math.max(0, 1 - y / COLLAPSE_DISTANCE));
+        document.documentElement.style.setProperty('--search-reserve', reserve.toFixed(3));
+
         if (y > AWAY_THRESHOLD) leftTop = true;
 
         // 手动展开期间：只有真正滚动了一段距离才交还给位置逻辑
@@ -365,7 +377,7 @@ function bindSearchAutoCollapse() {
         }
 
         // 回到顶部且此前离开过 → 自动展开（不抢焦点）；用户主动关过就不再弹出
-        if (y <= TOP_THRESHOLD && leftTop) {
+        if (y <= SEARCH_TOP_THRESHOLD && leftTop) {
             leftTop = false;
             if (!searchDismissed) openSearchPanel({ focus: false, manual: false });
         }
@@ -398,7 +410,7 @@ function bindSearchAutoCollapse() {
 
     // 首屏默认展开；仅桌面（精确指针）把光标放进输入框，手机不自动弹键盘
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if ((window.scrollY || 0) <= TOP_THRESHOLD) {
+    if ((window.scrollY || 0) <= SEARCH_TOP_THRESHOLD) {
         openSearchPanel({ focus: finePointer, manual: false });
     }
 
