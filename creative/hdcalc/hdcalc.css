@@ -170,8 +170,13 @@ button:active {
 }
 
 .explanation.active .explanation-content {
-    max-height: 2000px;
+    max-height: 8000px;
     padding-top: 16px;
+}
+
+.explanation-content strong {
+    color: var(--ink);
+    font-weight: 700;
 }
 
 .explanation .formula {
@@ -183,6 +188,364 @@ button:active {
     font-size: 1.02rem;
     line-height: 1.7;
     color: var(--body);
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+
+.explanation .formula strong {
+    color: var(--accent-ink);
+}
+
+.explanation .explain-lead {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #f0f4ff, #f7f3ff);
+    border: 1px solid #dce3ff;
+    border-radius: 12px;
+}
+
+.explanation .explain-lead p {
+    margin: 0;
+}
+
+.explanation .explain-label,
+.explanation .note-label {
+    flex: none;
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.74em;
+    font-weight: 700;
+    line-height: 1.7;
+    white-space: nowrap;
+}
+
+.explanation .explain-label {
+    background: var(--accent);
+}
+
+.explanation .explain-block {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-soft);
+}
+
+.explanation .explain-lead + .explain-block {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.explanation .explain-block h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.explanation .explain-index {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.25em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.explanation .formula-pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.explanation .formula-pair .formula {
+    min-width: 0;
+    margin: 0;
+    border-left: 4px solid var(--accent);
+}
+
+.explanation .formula-pair .formula:last-child {
+    background: #f2efff;
+    border-left-color: var(--accent-2);
+}
+
+.explanation .formula-emphasis {
+    margin: 14px 0;
+    background: #f2efff;
+    border-left: 4px solid var(--accent-2);
+}
+
+.explanation .os-cases {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.explanation .os-cases li {
+    display: grid;
+    grid-template-columns: minmax(155px, 0.8fr) 1.6fr;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 12px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: 0.92em;
+    line-height: 1.65;
+}
+
+.explanation .os-cases li > strong {
+    color: var(--ink);
+}
+
+.explanation .os-cases li span strong {
+    color: var(--accent-ink);
+}
+
+.explanation .capacity-note {
+    margin-top: 22px;
+    padding: 16px 18px;
+    background: #fff8e8;
+    border: 1px solid #f1d9a7;
+    border-left: 4px solid #d98a16;
+    border-radius: 10px;
+}
+
+.explanation .capacity-note .note-label {
+    margin-bottom: 8px;
+    background: #b45309;
+}
+
+.explanation .capacity-note .note-title {
+    margin-bottom: 8px;
+    color: #7c3d08;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.explanation .capacity-note strong {
+    color: #7c3d08;
+}
+
+.explanation .capacity-note ul {
+    margin: 8px 0 0;
+    padding-left: 1.25em;
+}
+
+.explanation .capacity-note li {
+    margin-bottom: 6px;
+}
+
+.explanation .capacity-note li::marker {
+    color: #b45309;
+}
+
+.explanation .unit-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.explanation .unit-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 14px;
+    background: var(--panel-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.explanation .unit-symbol {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: #fff;
+    background: var(--accent);
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.explanation .unit-symbol.is-bit {
+    background: var(--accent-2);
+}
+
+.explanation .unit-card h5 {
+    margin: 0 0 2px;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.explanation .unit-card p {
+    margin: 0;
+    font-size: 0.88em;
+    line-height: 1.6;
+}
+
+.explanation .conversion-rule {
+    margin: 12px 0;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+}
+
+.explanation .conversion-rule strong {
+    color: var(--accent-ink);
+}
+
+.explanation .network-summary {
+    margin: 12px 0;
+    background: #f2efff;
+}
+
+.explanation .network-notes {
+    margin: 10px 0 0;
+    padding-left: 1.25em;
+}
+
+.explanation .network-notes li {
+    margin-bottom: 8px;
+}
+
+.explanation .network-notes li::marker {
+    color: var(--accent);
+}
+
+/* Windows 显示提示：标题、说明、对照卡分层，扫一眼就能看懂单位差异 */
+.result-hint {
+    margin-top: 16px;
+    padding: 14px 16px;
+    color: var(--body);
+    background: linear-gradient(135deg, #f1f5ff, #f8f4ff);
+    border: 1px solid #dce3ff;
+    border-radius: 12px;
+    font-size: 0.93rem;
+    line-height: 1.7;
+}
+
+.result-hint p {
+    margin: 0;
+}
+
+.result-hint strong {
+    color: var(--accent-ink);
+    font-weight: 700;
+}
+
+.result-hint-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.hint-title-tail {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.result-hint-icon {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.result-hint .result-hint-lead {
+    margin-top: 6px;
+}
+
+.result-hint-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
+    margin: 10px 0 8px;
+}
+
+.hint-value {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid #dce3ff;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.hint-value span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+}
+
+.hint-value strong {
+    display: block;
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 1.03rem;
+    line-height: 1.55;
+}
+
+.hint-value.is-windows strong {
+    color: #5b3fd4;
+}
+
+.hint-eq {
+    align-self: center;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.result-hint .result-hint-foot {
+    color: var(--muted);
+    font-size: 0.86em;
+    line-height: 1.6;
 }
 
 /* 页脚（与 Hash Checker 页共用同一套设计） */
@@ -192,11 +555,42 @@ button:active {
     border-top: 1px solid var(--line-soft);
 }
 
+/* 平板与手机：对照公式、单位卡片改为单列，系统对照改为上下排列 */
+@media (max-width: 760px) {
+
+    .explanation .formula-pair,
+    .explanation .unit-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .explanation .os-cases li {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .explanation .explain-lead {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
 /* 响应式：手机屏幕，整体缩小字号与间距 */
 @media (max-width: 600px) {
 
     html {
         font-size: 15px;
+    }
+
+    .explanation .formula {
+        font-size: 0.94rem;
+    }
+
+    .explanation .formula-break {
+        display: block;
+    }
+
+    .explanation .formula-emphasis {
+        font-size: 0.86rem;
     }
 
     .page {
@@ -236,6 +630,61 @@ button:active {
     .input-group input[type="number"] {
         min-width: 100%;
         order: -1;
+    }
+}
+
+/* 结果提示在窄屏改为上下对照，避免两列卡片把数字挤到换行 */
+@media (max-width: 480px) {
+
+    .result-hint-compare {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .hint-eq {
+        justify-self: center;
+    }
+}
+
+/* 超窄屏：收紧公式字号与内边距，避免长串单位在等号、除号中间折断 */
+@media (max-width: 360px) {
+
+    .explanation .formula {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+
+    .explanation .formula-emphasis {
+        font-size: 0.78rem;
+    }
+
+    .result-hint {
+        padding: 10px 12px;
+        font-size: 0.86rem;
+    }
+
+    .result-hint-title {
+        gap: 6px;
+        font-size: 0.88rem;
+    }
+
+    .result-hint-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .result-container h2 .tag {
+        display: none;
+    }
+
+    .result-container .result-item {
+        padding: 10px 12px;
+    }
+
+    .result-container .value {
+        min-width: 0;
+        font-size: 1.1rem;
+        white-space: nowrap;
     }
 }
 

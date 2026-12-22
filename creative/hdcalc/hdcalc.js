@@ -121,9 +121,9 @@
 
     const totalBytes = inputValue * bytesPerUnit;
 
-    resultMB.textContent = formatValue(totalBytes / Math.pow(1024, 2), "MB");
-    if (resultGB) resultGB.textContent = formatValue(totalBytes / Math.pow(1024, 3), "GB");
-    if (resultTB) resultTB.textContent = formatValue(totalBytes / Math.pow(1024, 4), "TB");
+    resultMB.textContent = formatValue(totalBytes / Math.pow(1024, 2), "MiB");
+    if (resultGB) resultGB.textContent = formatValue(totalBytes / Math.pow(1024, 3), "GiB");
+    if (resultTB) resultTB.textContent = formatValue(totalBytes / Math.pow(1024, 4), "TiB");
   }
 
   calculateBtn.addEventListener("click", calculate);
