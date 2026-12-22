@@ -694,6 +694,11 @@ const navData = [
         icon: "https://api.xinac.net/icon/?url=https://liuzhangbin.com/",
       },
       {
+        name: "帮小忙（腾讯工具）",
+        url: "https://tool.browser.qq.com/",
+        icon: "https://api.xinac.net/icon/?url=https://tool.browser.qq.com/",
+      },
+      {
         name: "30 工具网",
         url: "https://www.30aitool.com/",
         icon: "https://api.xinac.net/icon/?url=https://www.30aitool.com/",
