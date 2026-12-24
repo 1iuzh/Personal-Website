@@ -87,6 +87,12 @@
           </a>
           <figcaption>查找与替换：Ctrl+F / Ctrl+H 打开重做后的四区面板，关闭按钮更大，选项和主按钮用淡雾蓝标出</figcaption>
         </figure>
+        <figure class="wide">
+          <a class="shot-link" href="full-unsaved.webp">
+            <img src="shot-unsaved.png" width="980" height="637" alt="未保存确认框：应用内弹窗显示「保存这篇新文档？」，文件卡为「未命名 · 新建文档」并带「未保存」徽标，底部有「不保存 / 取消 / 保存」按钮" decoding="async" loading="lazy" />
+          </a>
+          <figcaption>未保存确认：关闭、新建或打开别的文件前在应用内确认；文件卡显示文件名、目录与「未保存」状态，默认聚焦「保存」</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -103,6 +109,8 @@
         <li><b>导出</b> · 单文件 HTML（图片 base64 内嵌）、PDF（A4/Letter、页边距、页脚页码、一级标题另起页）</li>
         <li><b>外观与设置</b> · 明暗主题、字号、预览行宽 480–1600px 或全屏宽度；中英双语、多窗口，内置用户手册与 Markdown 语法速查</li>
         <li><b>文件习惯</b> · 自动保存、最近打开、外部修改检测、CRLF/LF 行尾保持；设置与最近文件存在 <code>%APPDATA%\Markora</code></li>
+        <li><b>自动更新</b> · 发现新版本时在窗口底部弹出更新条：稍后 / 查看详情 / 下载更新；下载中显示百分比与进度条，完成后重启并安装</li>
+        <li><b>未保存确认</b> · 关闭、新建或打开别的文件前，应用内确认框会显示文件名、目录与「未保存」标记；默认聚焦「保存」，Esc 取消，选「不保存」会明确提示内容将丢失</li>
       </ul>
     </div>
 
@@ -113,10 +121,10 @@
         <img class="app-icon" src="icon.png" width="72" height="72" alt="Markora 图标" decoding="async" />
         <div class="app-main">
           <b>Markora</b>
-          <span>Windows 安装版 · v2.0.5 · 113.3 MB · MIT 协议</span>
+          <span>Windows 安装版 · v2.0.7 · 113.4 MB · MIT 协议</span>
         </div>
         <a class="btn-download"
-          href="https://github.com/1iuzh/Markora-downloads/releases/download/v2.0.5/Setup-Markora-2.0.5.exe"
+          href="https://github.com/1iuzh/Markora-downloads/releases/download/v2.0.7/Setup-Markora-2.0.7.exe"
           rel="noopener">下载</a>
       </div>
 
@@ -124,17 +132,17 @@
         <div class="sha">
           <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
           <code id="shaValue" role="button" tabindex="0"
-            title="点击复制">CD4F2E7C5D6316AACF9C8D217C77647E47637F252C313631AF507AE93A12FD55</code>
+            title="点击复制">CEF65521084D41A4D0C8DA9F309E24F47D4E6ABFE31EC8AF840FAAA74EC3EB8C</code>
         </div>
 
         <p class="hint">
-          支持自动更新：启动后自动检查，发现新版本会提示，由你决定是否下载，下载完成后重启安装。
+          支持自动更新：启动后自动检查，发现新版本时在窗口底部弹出更新条，可稍后、查看详情或直接下载；下载中显示进度，完成后重启并安装。2.0.5 及更早版本没有这套提示，需要先手动安装一次 2.0.7。
         </p>
         <p class="hint">
-          安装包托管在 GitHub Releases（113.3 MB），国内下载可能需要一点时间。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
+          安装包托管在 GitHub Releases（113.4 MB），国内下载可能需要一点时间。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
         </p>
         <p class="hint">
-          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\Setup-Markora-2.0.5.exe -Algorithm SHA256</code>
+          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\Setup-Markora-2.0.7.exe -Algorithm SHA256</code>
         </p>
       </div>
     </div>
