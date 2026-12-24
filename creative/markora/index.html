@@ -5,19 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f4f6ff" />
-  <meta name="description" content="Markora：本地优先的 Markdown 浏览与编辑工具，源码与预览左右对照，支持公式、图表、HTML / PDF 导出与自动更新。">
+  <meta name="description" content="Markora：本地优先的 Markdown 编辑与浏览工具，2.0 三栏工作台，源码与预览左右对照，支持公式、图表、HTML / PDF 导出与自动更新。">
   <link rel="canonical" href="https://liuzhangbin.com/creative/markora/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liuzhangbin" />
   <meta property="og:title" content="Markora · 本地优先的 Markdown 编辑器 - Liuzhangbin.com" />
-  <meta property="og:description" content="源码与预览左右对照，支持公式、图表与 HTML / PDF 导出。">
+  <meta property="og:description" content="2.0 三栏工作台，源码与预览左右对照，支持公式、图表、HTML / PDF 导出与自动更新。">
   <meta property="og:url" content="https://liuzhangbin.com/creative/markora/" />
   <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Markora · 本地优先的 Markdown 编辑器 - Liuzhangbin.com" />
-  <meta name="twitter:description" content="源码与预览左右对照，支持公式、图表与 HTML / PDF 导出。">
+  <meta name="twitter:description" content="2.0 三栏工作台，源码与预览左右对照，支持公式、图表、HTML / PDF 导出与自动更新。">
   <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
   <title>Markora · 本地优先的 Markdown 编辑器 - Liuzhangbin.com</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -42,6 +42,7 @@
 
     <p class="intro">
       轻量、好用、功能克制，不管是写笔记、写技术文档还是做博客，都很顺手。
+      2.0 把编辑界面重做成灰色系三栏工作台：左侧大纲、中间源码、右侧实时预览，顶部工具栏居中切换「编辑 / 分屏 / 预览」。
     </p>
 
     <div class="points">
@@ -50,8 +51,8 @@
         <p>文件只在你自己的磁盘上，不上传。</p>
       </div>
       <div class="point">
-        <b>左右对照</b>
-        <p>源码与预览可拖动分栏、滚动双向同步，也能切仅编辑 / 仅预览。</p>
+        <b>三栏工作台</b>
+        <p>大纲、源码、预览各占一栏；顶栏居中切换「编辑 / 分屏 / 预览」，点击大纲标题即可定位。</p>
       </div>
       <div class="point">
         <b>导出成套</b>
@@ -60,16 +61,48 @@
     </div>
 
     <div class="card">
+      <h2>界面 <span class="tag">// screenshots</span></h2>
+      <div class="shots">
+        <figure class="wide">
+          <a class="shot-link" href="full-workbench.webp">
+            <img src="shot-workbench.png" width="980" height="637" alt="Markora 2.0 浅色工作台：左侧大纲、中间源码编辑区、右侧实时预览，顶部居中切换编辑 / 分屏 / 预览" decoding="async" loading="lazy" />
+          </a>
+          <figcaption>2.0 工作台：左侧大纲、中间源码、右侧实时预览；顶部居中切换编辑 / 分屏 / 预览</figcaption>
+        </figure>
+        <figure>
+          <a class="shot-link" href="full-dark.webp">
+            <img src="shot-dark.png" width="470" height="306" alt="Markora 暗色主题工作台" decoding="async" loading="lazy" />
+          </a>
+          <figcaption>暗色主题：明暗两套配色，顶栏与语法高亮一起切换</figcaption>
+        </figure>
+        <figure>
+          <a class="shot-link" href="full-width.webp">
+            <img src="shot-width.png" width="470" height="306" alt="预览宽度浮层：宽度滑杆在 480–1600px 之间调节，旁边有全屏按钮" decoding="async" loading="lazy" />
+          </a>
+          <figcaption>预览宽度：标签栏右侧随手调 480–1600px，也可以一键切到全屏宽度</figcaption>
+        </figure>
+        <figure class="wide">
+          <a class="shot-link" href="full-search.webp">
+            <img src="shot-search.png" width="980" height="637" alt="查找与替换面板：查找框、上一个 / 下一个 / 全选匹配、区分大小写 / 正则表达式 / 全词匹配三个选项块和替换行" decoding="async" loading="lazy" />
+          </a>
+          <figcaption>查找与替换：Ctrl+F / Ctrl+H 打开重做后的四区面板，关闭按钮更大，选项和主按钮用淡雾蓝标出</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>功能 <span class="tag">// features</span></h2>
       <ul class="features">
-        <li><b>Markdown 编辑</b> · CodeMirror 6，语法高亮、行号、括号配对、列表自动续行与缩进</li>
-        <li><b>实时预览</b> · GFM 表格 / 任务列表 / 删除线，常见内嵌 HTML 按安全规则清洗</li>
+        <li><b>三栏工作台</b> · 左侧大纲、中间源码、右侧预览；顶部工具栏居中切换「编辑 / 分屏 / 预览」，底栏显示路径、字数、行列与保存状态</li>
+        <li><b>Markdown 编辑</b> · CodeMirror 6，语法高亮、行号、括号配对、列表自动续行与缩进；空格、TAB 在编辑区可见，但不会写进文件</li>
+        <li><b>查找替换</b> · Ctrl+F / Ctrl+H 打开底部四区面板：大号关闭按钮，区分大小写、正则表达式、全词匹配，可替换当前项或全部替换</li>
+        <li><b>实时预览</b> · GFM 表格 / 任务列表 / 删除线，常见内嵌 HTML 按安全规则清洗；文首 YAML Front Matter 显示为只读键值卡片</li>
         <li><b>公式与图表</b> · KaTeX 公式、Mermaid 图表、代码高亮，预览里直接渲染</li>
         <li><b>任务清单可点</b> · 预览里勾选复选框会回写源码</li>
-        <li><b>图片落盘</b> · 粘贴或拖入图片自动存到 <code>assets/</code> 并插入相对路径</li>
-        <li><b>导出</b> · 单文件 HTML（图片 base64 内嵌）、PDF（A4/Letter、页边距、页脚页码）</li>
-        <li><b>文件习惯</b> · 自动保存、最近打开、外部修改检测、CRLF/LF 行尾保持</li>
-        <li><b>外观与设置</b> · 明暗主题、字号、预览行宽；中英双语、多窗口</li>
+        <li><b>图片落盘</b> · 粘贴或拖入图片自动存到 <code>assets/</code> 并插入相对路径；只加载文档目录与允许目录内的图片，远程图片默认不加载</li>
+        <li><b>导出</b> · 单文件 HTML（图片 base64 内嵌）、PDF（A4/Letter、页边距、页脚页码、一级标题另起页）</li>
+        <li><b>外观与设置</b> · 明暗主题、字号、预览行宽 480–1600px 或全屏宽度；中英双语、多窗口，内置用户手册与 Markdown 语法速查</li>
+        <li><b>文件习惯</b> · 自动保存、最近打开、外部修改检测、CRLF/LF 行尾保持；设置与最近文件存在 <code>%APPDATA%\Markora</code></li>
       </ul>
     </div>
 
@@ -80,10 +113,10 @@
         <img class="app-icon" src="icon.png" width="72" height="72" alt="Markora 图标" decoding="async" />
         <div class="app-main">
           <b>Markora</b>
-          <span>Windows 安装版 · v1.12.12 · 113.3 MB · MIT 协议</span>
+          <span>Windows 安装版 · v2.0.5 · 113.3 MB · MIT 协议</span>
         </div>
         <a class="btn-download"
-          href="https://github.com/1iuzh/Markora-downloads/releases/download/v1.12.12/Setup-Markora-1.12.12.exe"
+          href="https://github.com/1iuzh/Markora-downloads/releases/download/v2.0.5/Setup-Markora-2.0.5.exe"
           rel="noopener">下载</a>
       </div>
 
@@ -91,17 +124,17 @@
         <div class="sha">
           <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
           <code id="shaValue" role="button" tabindex="0"
-            title="点击复制">53D3AA1C46090574C2900CF17B584DFD65E6AF8AEB3A65601D4B14618271983F</code>
+            title="点击复制">CD4F2E7C5D6316AACF9C8D217C77647E47637F252C313631AF507AE93A12FD55</code>
         </div>
 
         <p class="hint">
-          支持自动更新，已在 1.12.4 → 1.12.5 实测通过：启动后自动检查，发现新版本会提示，由你决定是否下载，下载完成后重启安装。
+          支持自动更新：启动后自动检查，发现新版本会提示，由你决定是否下载，下载完成后重启安装。
         </p>
         <p class="hint">
           安装包托管在 GitHub Releases（113.3 MB），国内下载可能需要一点时间。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
         </p>
         <p class="hint">
-          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\Setup-Markora-1.12.12.exe -Algorithm SHA256</code>
+          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\Setup-Markora-2.0.5.exe -Algorithm SHA256</code>
         </p>
       </div>
     </div>
@@ -137,7 +170,61 @@
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+    <img alt="" />
+  </div>
+
   <script>
+    // 截图点开看大图
+    (function () {
+      var links = document.querySelectorAll('.shots .shot-link');
+      var box = document.getElementById('lightbox');
+      if (!links.length || !box) return;
+
+      var big = box.querySelector('img');
+      var closeBtn = box.querySelector('.lightbox-close');
+
+      function open(src, alt) {
+        box.classList.add('is-loading');
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        big.alt = alt || '';
+        big.onload = function () { box.classList.remove('is-loading'); };
+        big.onerror = function () { box.classList.remove('is-loading'); };
+        big.src = src;
+        closeBtn.focus();
+      }
+
+      function close() {
+        box.classList.remove('is-open');
+        big.removeAttribute('src');
+        document.body.style.overflow = '';
+      }
+
+      links.forEach(function (link) {
+        var full = link.getAttribute('href');
+
+        // 悬停就预取大图，点开时基本已经在缓存里
+        link.addEventListener('pointerenter', function () {
+          var pre = new Image();
+          pre.src = full;
+        }, { once: true });
+
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          var img = link.querySelector('img');
+          open(full, img ? img.alt : '');
+        });
+      });
+
+      box.addEventListener('click', close);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && box.classList.contains('is-open')) close();
+      });
+    })();
+
     // 点击哈希值复制到剪贴板
     (function () {
       var code = document.getElementById('shaValue');

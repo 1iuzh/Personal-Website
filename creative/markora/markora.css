@@ -43,6 +43,112 @@
     color: var(--muted);
 }
 
+/* ---------- 界面截图：白底承托 + 双层阴影，和一期一会页保持一致 ---------- */
+.shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* 需要整宽的那几张 */
+.shots figure.wide {
+    grid-column: 1 / -1;
+}
+
+.shots figure {
+    margin: 0;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    corner-shape: var(--corner-shape);
+    box-shadow:
+        0 24px 48px -32px rgba(30, 44, 110, 0.55),
+        0 2px 8px -4px rgba(30, 44, 110, 0.10);
+}
+
+.shot-link {
+    display: block;
+    cursor: zoom-in;
+    border-radius: 10px;
+    corner-shape: var(--corner-shape);
+}
+
+.shot-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    corner-shape: var(--corner-shape);
+}
+
+.shots figcaption {
+    margin-top: 10px;
+    padding: 0 4px 2px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--faint);
+}
+
+/* ---------- 点开看大图 ---------- */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4vh 4vw;
+    background: rgba(12, 16, 32, 0.84);
+}
+
+.lightbox.is-open {
+    display: flex;
+}
+
+.lightbox.is-loading::after {
+    content: "加载大图…";
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    corner-shape: var(--corner-shape);
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    width: 42px;
+    height: 42px;
+    font-size: 26px;
+    line-height: 1;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.16s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+
 /* ---------- 功能清单 ---------- */
 .features {
     display: grid;
@@ -119,9 +225,12 @@
         grid-template-columns: 1fr;
     }
 
+    .shots {
+        grid-template-columns: 1fr;
+    }
+
     .intro {
         font-size: 16px;
     }
 
 }
-
