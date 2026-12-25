@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6ff" />
+  <meta name="description" content="xMonitor：原生 Rust 编写的 Windows 任务栏实时监控工具，两行监控条显示网速、CPU 与内存，点开即白底仪表盘，附三个月流量账本与确认后自动更新。v1.13.0 便携版下载。">
+  <link rel="canonical" href="https://liuzhangbin.com/creative/xMonitor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Liuzhangbin" />
+  <meta property="og:title" content="xMonitor · 任务栏上的小晴雨表 - Liuzhangbin.com" />
+  <meta property="og:description" content="任务栏里的两行实时监控：↑ 上传 + CPU、↓ 下载 + RAM；点开看仪表盘与三个月流量账本。原生 Rust，Windows 10/11 x64，v1.13.0 便携版。">
+  <meta property="og:url" content="https://liuzhangbin.com/creative/xMonitor/" />
+  <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="xMonitor · 任务栏上的小晴雨表 - Liuzhangbin.com" />
+  <meta name="twitter:description" content="任务栏里的两行实时监控：↑ 上传 + CPU、↓ 下载 + RAM；点开看仪表盘与三个月流量账本。原生 Rust，Windows 10/11 x64，v1.13.0 便携版。">
+  <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
+  <title>xMonitor · 任务栏上的小晴雨表 - Liuzhangbin.com</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="xmonitor.css" />
+  <link rel="stylesheet" href="/creative/tokens.css" />
+  <link rel="stylesheet" href="/creative/ui.css" />
+  <link rel="stylesheet" href="/assets/css/app-download.css" />
+  <link rel="stylesheet" href="/assets/css/site-footer.css" />
+</head>
+
+<body class="xm-body">
+
+  <main id="main" class="page xm">
+
+    <header class="hero xm-hero">
+      <div class="hero-copy">
+        <div class="eyebrow">TOOL · WINDOWS MONITOR</div>
+        <h1>xMonitor</h1>
+        <p class="subtitle">任务栏上的小晴雨表。</p>
+        <p class="intro">
+          原生 Rust 编写的 Windows 实时监控工具。把两行、无背景的监控条嵌进任务栏：<b><span class="arrow-up" aria-hidden="true">↑</span> 上传 + CPU</b>、<b><span class="arrow-down" aria-hidden="true">↓</span> 下载 + RAM</b> 一眼看清；点一下，展开白底仪表盘。
+        </p>
+        <div class="hero-actions">
+          <a class="btn-download" href="https://github.com/1iuzh/xMonitor-downloads/releases/download/v1.13.0/xMonitor-portable-v1.13.0.zip" rel="noopener">下载 v1.13.0</a>
+          <a class="hero-more" href="#shots">先看看界面 <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="hero-facts" aria-label="版本与运行环境">
+          <li class="fact-version">v1.13.0</li>
+          <li>Windows 10/11 x64</li>
+          <li>1.22 MB · 绿色便携</li>
+          <li>MIT</li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-art__glow" aria-hidden="true"></div>
+        <a class="hero-shot shot-link" href="full-dashboard.webp" aria-label="查看 xMonitor 完整仪表盘大图">
+          <img src="shot-dashboard.png" width="1056" height="1400" alt="xMonitor 仪表盘：实时下载、上传速率曲线，CPU 与内存占用，以及近 7 天流量柱状图" decoding="async" fetchpriority="high" />
+        </a>
+      </div>
+    </header>
+
+    <section class="points" aria-label="三个亮点">
+      <div class="point">
+        <span class="point-k">01 · TASKBAR</span>
+        <b>就待在任务栏</b>
+        <p>两行、无背景的小条：上行 ↑ 上传 + CPU，下行 ↓ 下载 + RAM。随任务栏明暗自动换色，不占桌面。</p>
+      </div>
+      <div class="point">
+        <span class="point-k">02 · DASHBOARD</span>
+        <b>点一下，看仔细</b>
+        <p>展开白底仪表盘：实时上下行曲线、CPU 与内存占用、今日和近 7 天流量，一屏看全。</p>
+      </div>
+      <div class="point">
+        <span class="point-k">03 · HISTORY</span>
+        <b>三个月，有账可查</b>
+        <p>逐日、逐接口分别记录上传与下载；日历热图一眼看出哪天用得多，数据只留在本机。</p>
+      </div>
+    </section>
+
+    <section class="card" id="shots">
+      <h2>界面 <span class="tag">// screenshots</span></h2>
+      <div class="shots">
+        <figure class="wide bar-figure">
+          <div class="bar-pair">
+            <a class="shot-link bar-link" href="full-bar-dark.webp" aria-label="查看深色任务栏上的 xMonitor 监控条大图">
+              <img src="shot-bar-dark.png" width="435" height="80" alt="深色任务栏上的 xMonitor 监控条：上行 1.3 MiB/s 与 CPU 20%，下行 8.2 MiB/s 与 RAM 63%" loading="lazy" decoding="async" />
+            </a>
+            <a class="shot-link bar-link" href="full-bar-light.webp" aria-label="查看浅色任务栏上的 xMonitor 监控条大图">
+              <img src="shot-bar-light.png" width="435" height="80" alt="浅色任务栏上的 xMonitor 监控条：上行 1.3 MiB/s 与 CPU 20%，下行 8.2 MiB/s 与 RAM 63%" loading="lazy" decoding="async" />
+            </a>
+          </div>
+          <figcaption>任务栏监控条：深 / 浅任务栏下自动配色，上行 ↑ 上传 + CPU，下行 ↓ 下载 + RAM；整条只有两行等宽小字</figcaption>
+        </figure>
+
+        <figure class="wide compact-figure">
+          <a class="shot-link compact-shot" href="full-compact.webp" aria-label="查看 xMonitor 简洁悬浮卡大图">
+            <img src="shot-compact.png" width="560" height="216" alt="xMonitor 简洁悬浮卡：白底两行等宽数字，上行 1.3 MiB/s、CPU 20%，下行 8.2 MiB/s、RAM 63%" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>简洁悬浮卡：白底、大号等宽数字，单独一个窗口悬浮在桌面；点右上角的展开按钮回到完整界面</figcaption>
+        </figure>
+
+        <figure>
+          <a class="shot-link" href="full-history-total.webp" aria-label="查看 xMonitor 流量统计总计视图大图">
+            <img src="shot-history-total.png" width="470" height="636" alt="xMonitor 流量统计月历（总计视图）：2026 年 12 月，每天分别显示 ↓ 下载与 ↑ 上传流量，按总流量分为五档青绿色阶" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>流量统计（总计）：当前月 + 前两个完整自然月，逐日分记 ↓ 下载与 ↑ 上传；色阶按当天总流量分五档</figcaption>
+        </figure>
+
+        <figure>
+          <a class="shot-link" href="full-history-day-detail.webp" aria-label="查看 xMonitor 日期详情大图">
+            <img src="shot-history-day-detail.png" width="470" height="636" alt="xMonitor 日期详情：2026 年 12 月 21 日总下载 640.0 MiB、总上传 160.0 MiB，并列出 WLAN、以太网与 VMware 虚拟接口的当日明细" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>日期详情：当日总下载 / 总上传与各接口明细。硬件接口计入总计，虚拟接口只单独统计</figcaption>
+        </figure>
+
+        <figure>
+          <a class="shot-link" href="full-settings-units.webp" aria-label="查看 xMonitor 单位与字体设置大图">
+            <img src="shot-settings-units.png" width="470" height="623" alt="xMonitor 设置 → 单位与字体：换挡方式、小数位、单位短写、数字字体、英文与单位字体、监控条字体、简洁界面字体、字号与文字颜色" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>单位与字体：换挡方式、小数位、单位短写、界面与监控条字体、字号、文字颜色都能按自己的习惯调</figcaption>
+        </figure>
+
+        <figure>
+          <a class="shot-link" href="full-settings-behavior.webp" aria-label="查看 xMonitor 行为设置大图">
+            <img src="shot-settings-behavior.png" width="470" height="623" alt="xMonitor 设置 → 行为：网络接口、刷新间隔、开机自动启动、显示托盘图标、显示任务栏监控条，以及本地存储位置" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>行为：网卡自动选择或固定、刷新间隔 1 / 2 秒、开机自启、托盘与任务栏监控条开关</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>功能 <span class="tag">// features</span></h2>
+      <div class="feature-groups">
+        <div class="feature-group">
+          <h3>监控条</h3>
+          <ul class="features">
+            <li><b>两行，刚好</b> · 上行 ↑ 上传速率 + CPU，下行 ↓ 下载速率 + RAM；无背景，直接嵌在任务栏里</li>
+            <li><b>随任务栏换色</b> · 默认跟随任务栏明暗自动换色，也可以固定白色或黑色文字</li>
+            <li><b>等宽更整齐</b> · 默认内置 JetBrains Mono，数字、单位、标签列固定对齐；速率换挡也不跳位</li>
+            <li><b>字号与精度</b> · 字号 12–17 DIP，小数位 0–3 位；单位可去掉 i 短写，仍按 1024 换算</li>
+            <li><b>简洁悬浮卡</b> · 独立的 280×108 白底等宽卡片：大号速率、固定单位列，右上角一点就展开完整界面</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3>仪表盘与账本</h3>
+          <ul class="features">
+            <li><b>实时曲线</b> · 最近 60 秒的上下行速率曲线；CPU、内存占用，以及 CPU 60 秒均值</li>
+            <li><b>今日与近 7 天</b> · 今日下载 / 上传总量，以及最近 7 天的上下行柱状图</li>
+            <li><b>三个月逐日账本</b> · 当前自然月加前两个完整自然月，每天分别记下载与上传</li>
+            <li><b>单个接口可查</b> · 日历可切到某一网卡，点开日期查看每个接口的当日明细</li>
+            <li><b>硬件总计不重复</b> · 总计只加物理网卡；VMware、VPN 等虚拟接口单独记录，不计入总计</li>
+          </ul>
+        </div>
+        <div class="feature-group">
+          <h3>网卡、便携与隐私</h3>
+          <ul class="features">
+            <li><b>选对网卡</b> · 默认自动选择，也可固定某一张；固定网卡断开时明确显示 0，不拿别的网卡充数</li>
+            <li><b>原生 &amp; 绿色</b> · 原生 Rust，Windows 10/11 x64；解压即用，不写 AppData，不装系统字体</li>
+            <li><b>数据在程序目录</b> · 设置、账本、更新缓存都在 <code>data\</code>；拷走整个文件夹就能搬家</li>
+            <li><b>只记流量数字</b> · 不记录网址、进程或窗口内容；没有遥测，不上传任何统计</li>
+            <li><b>按需联网</b> · 只有更新检查会联网，可在设置里关闭；监控与历史统计完全离线</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="update">
+      <h2>更新 <span class="tag">// update</span></h2>
+      <p class="update-lead">
+        确认一次，剩下的交给它。
+        <span>v1.13.0 起，发现新版本后由你点「下载并更新」；之后在后台下载、校验并自动重启，不用开浏览器，也不用自己解压替换。</span>
+      </p>
+
+      <div class="update-grid">
+        <ol class="update-steps">
+          <li>
+            <span class="step-num">01</span>
+            <div>
+              <b>自动检查</b>
+              <p>默认开启：启动约 3 秒后查一次，之后每 24 小时查一次，失败 1 小时重试。只读取公开版本号，不上传设备信息或使用数据。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <div>
+              <b>你确认，才下载</b>
+              <p>点「下载并更新」或页脚「下载更新」后才启动后台下载，界面显示进度百分比，1 Hz 实时监控照常运行。</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <div>
+              <b>校验通过，自动重启</b>
+              <p>依次核对文件大小、SHA-256 摘要、zip CRC 与解压出的 exe；通过后自动退出、换入新版并重新启动。失败会保留旧版，可重试。</p>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="update-shot">
+          <a class="shot-link" href="full-settings-updates.webp" aria-label="查看 xMonitor 更新设置大图">
+            <img src="shot-settings-updates.png" width="470" height="623" alt="xMonitor 设置 → 更新：自动检查更新已开启，当前版本 v1.13.0，已是最新版本，可以立即检查或打开发布页" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>设置 → 更新：当前 v1.13.0 已是最新版本时的界面</figcaption>
+        </figure>
+      </div>
+
+      <p class="update-note">
+        更新只替换 <code>xMonitor.exe</code>，<code>data\</code> 里的设置与流量账本保留；旧版会备份为 <code>xMonitor.exe.old</code>，换入失败或新版本启动失败时会恢复旧版。校验范围与白名单只接受正式发布的便携包。
+      </p>
+      <p class="update-tip"><b>从旧版升级？</b> v1.12.2 及更早版本没有后台下载与自替换，请先手动下载一次 v1.13.0；之后的新版本就能在应用内完成确认、下载和更新。</p>
+    </section>
+
+    <section class="card" id="download">
+      <h2>下载 <span class="tag">// download</span></h2>
+
+      <div class="app">
+        <img class="app-icon" src="icon.png" width="72" height="72" alt="xMonitor 图标：蓝青渐变底上的白色显示器与流量折线" decoding="async" />
+        <div class="app-main">
+          <b>xMonitor</b>
+          <span>Windows 10/11 x64 · v1.13.0 · 1.22 MB · <span class="nowrap">便携版</span></span>
+        </div>
+        <a class="btn-download"
+          href="https://github.com/1iuzh/xMonitor-downloads/releases/download/v1.13.0/xMonitor-portable-v1.13.0.zip"
+          rel="noopener">下载</a>
+      </div>
+
+      <div class="dl-foot">
+        <div class="sha">
+          <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
+          <code id="shaValue" role="button" tabindex="0"
+            title="点击复制">2737973C88E63EDD9059C4547390A3BB407287E048EEBF96B0D73570D5344E15</code>
+        </div>
+
+        <p class="hint">
+          zip 包解压到任意有写入权限的文件夹，双击 <code>xMonitor.exe</code> 即可使用，不需要安装。首次运行会在程序目录创建 <code>data\</code>，保存设置与流量账本。
+        </p>
+        <p class="hint">
+          便携包内含 <code>xMonitor.exe</code>、内置等宽字体与说明 / 许可，约 1.22 MB。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
+        </p>
+        <p class="hint">
+          下载后可用 PowerShell 自行核对：<code class="cmd-block" tabindex="0"><span class="nowrap">Get-FileHash</span> <span class="nowrap">.\xMonitor-portable-v1.13.0.zip</span> <span class="nowrap">-Algorithm SHA256</span></code>
+        </p>
+        <p class="hint">
+          <a class="release-link" href="https://github.com/1iuzh/xMonitor-downloads/releases" rel="noopener">查看全部 Releases <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>数据与隐私 <span class="tag">// local &amp; private</span></h2>
+      <p class="data-lead">不登录、没有账号，也没有云端。设置和流量账本就在程序旁边的 <code>data\</code> 里。</p>
+
+      <div class="data-grid">
+        <div class="data-tree">
+          <div class="tree-line"><span class="tree-name">xMonitor.exe</span><span class="tree-desc">主程序，解压即用</span></div>
+          <div class="tree-line"><span class="tree-name">font\</span><span class="tree-desc">内置等宽字体，只在本进程内加载</span></div>
+          <div class="tree-line"><span class="tree-name">docs\</span><span class="tree-desc">中文说明与许可</span></div>
+          <div class="tree-line"><span class="tree-name">data\</span><span class="tree-desc">首次运行自动创建</span></div>
+          <div class="tree-line"><span class="tree-name">├─ settings.json</span><span class="tree-desc">外观、行为、单位与更新设置</span></div>
+          <div class="tree-line"><span class="tree-name">├─ history.json</span><span class="tree-desc">逐日、逐接口的 3 个月账本</span></div>
+          <div class="tree-line"><span class="tree-name">├─ update.json</span><span class="tree-desc">最近一次更新检查结果与时间</span></div>
+          <div class="tree-line"><span class="tree-name">├─ update\</span><span class="tree-desc">更新包的暂存、校验与更新助手</span></div>
+          <div class="tree-line"><span class="tree-name">└─ xmonitor.log</span><span class="tree-desc">仅出错时出现</span></div>
+        </div>
+
+        <div class="data-notes">
+          <div>
+            <b>严格便携</b>
+            <p>不写 AppData、不装系统字体；只有<span class="nowrap">主动开启</span><span class="nowrap">「开机自动启动」</span>时，才写入当前用户的启动项。</p>
+          </div>
+          <div>
+            <b>只记流量数字</b>
+            <p>只统计每张接口每日上传 / 下载的字节数；不记录网址、进程或窗口内容。</p>
+          </div>
+          <div>
+            <b>联网只为更新</b>
+            <p>除检查更新和经你确认的更新包下载外，不发起网络请求；关闭「自动检查更新」后，监控与历史统计完全离线。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>常见问题 <span class="tag">// faq</span></h2>
+      <dl class="faq">
+        <dt>流量数字为什么和任务管理器 / 其它工具不一样？</dt>
+        <dd>口径不同。xMonitor 默认自动选择当前使用的网卡，速率按 1024 进制显示，并在曲线右上角标出网卡名与链接速率；VPN、虚拟机等虚拟网卡不重复计入总计。也可以在「设置 → 行为」里固定某一张网卡。</dd>
+
+        <dt>会记录我访问了哪些网站吗？</dt>
+        <dd>不会。只记录每张接口的上下行字节数与每日总计，不记录网址、进程或窗口内容；账本只保存在本机程序目录的 <code>data\history.json</code>。</dd>
+
+        <dt>升级会丢设置或流量记录吗？</dt>
+        <dd>不会。应用内更新只替换 <code>xMonitor.exe</code>，<code>data\</code> 里的设置与账本保留，旧程序备份为 <code>xMonitor.exe.old</code>。手动覆盖解压时也请保留原来的 <code>data\</code> 目录。</dd>
+
+        <dt>自动检查更新会不会偷偷下载或安装？</dt>
+        <dd>不会。自动检查只读取公开版本信息；只有你点「下载并更新」后才会在后台下载并校验，随后自动重启完成替换。下载失败、校验不通过或重启失败都会保留或恢复旧版本。</dd>
+
+        <dt>哪些系统能用？需要安装吗？</dt>
+        <dd>Windows 10/11 x64。原生 Rust 编写，绿色便携、无需安装；解压到有写入权限的普通文件夹后运行 <code>xMonitor.exe</code>。首次运行会在程序目录创建 <code>data\</code>。</dd>
+
+        <dt>完全断网还能用吗？</dt>
+        <dd>能。监控、仪表盘和三个月流量账本都在本地工作；只有更新检查需要网络，可在「设置 → 更新」里关闭。</dd>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <div class="footer-brand"><span class="dot"></span><b>LIUZHANGBIN</b><span class="tagline">个人工具集</span></div>
+        <nav class="footer-links" aria-label="站内链接">
+          <a href="/123/">网址导航</a>
+          <a href="/creative/">创意工坊</a>
+          <a href="/">返回首页</a>
+          <a href="/contact/">与我联系</a>
+        </nav>
+      </div>
+      <div class="footer-meta"><span>© 2021–2026 LIUZHANGBIN.</span><span>Made with curiosity.</span></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lightbox-close" type="button" aria-label="关闭">×</button>
+    <img alt="" />
+  </div>
+
+  <script>
+    // 截图点开看大图
+    (function () {
+      var links = document.querySelectorAll('.shot-link');
+      var box = document.getElementById('lightbox');
+      if (!links.length || !box) return;
+
+      var big = box.querySelector('img');
+      var closeBtn = box.querySelector('.lightbox-close');
+
+      function open(src, alt) {
+        box.classList.add('is-loading');
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        big.alt = alt || '';
+        big.onload = function () { box.classList.remove('is-loading'); };
+        big.onerror = function () { box.classList.remove('is-loading'); };
+        big.src = src;
+        closeBtn.focus();
+      }
+
+      function close() {
+        box.classList.remove('is-open');
+        big.removeAttribute('src');
+        document.body.style.overflow = '';
+      }
+
+      links.forEach(function (link) {
+        var full = link.getAttribute('href');
+
+        // 悬停就预取大图，点开时基本已经在缓存里
+        link.addEventListener('pointerenter', function () {
+          var pre = new Image();
+          pre.src = full;
+        }, { once: true });
+
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          var img = link.querySelector('img');
+          open(full, img ? img.alt : '');
+        });
+      });
+
+      box.addEventListener('click', close);
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && box.classList.contains('is-open')) close();
+      });
+    })();
+
+    // 点击哈希值复制到剪贴板
+    (function () {
+      var code = document.getElementById('shaValue');
+      var tip = document.getElementById('shaTip');
+      if (!code) return;
+
+      function flash(text) {
+        if (!tip) return;
+        tip.textContent = text;
+        window.setTimeout(function () { tip.textContent = ''; }, 1600);
+      }
+
+      function fallback(text, done) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
+        document.body.removeChild(area);
+      }
+
+      function copy() {
+        var text = code.textContent.trim();
+        var done = function () { flash('已复制'); };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
+        } else {
+          fallback(text, done);
+        }
+      }
+
+      code.addEventListener('click', copy);
+      code.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          copy();
+        }
+      });
+    })();
+  </script>
+
+</body>
+
+</html>

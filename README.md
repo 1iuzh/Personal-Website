@@ -20,7 +20,7 @@ python -m http.server 8000
 ├─ style.css                  首页样式
 ├─ 123/                       网址导航（data.js 驱动，24 分类 / 188 条链接）
 │  └─ about1/                 导航项目说明
-├─ creative/                  创意工坊（8 个工具，分「在线应用」与「软件项目」两组）
+├─ creative/                  创意工坊（9 个工具，分「在线应用」与「软件项目」两组）
 │  ├─ tokens.css              设计变量（颜色 / 间距 / 圆角 / 阴影）
 │  ├─ ui.css                  统一组件（页头、卡片、表单、按钮、页脚）
 │  ├─ password-generator/     密码生成器
@@ -29,7 +29,9 @@ python -m http.server 8000
 │  ├─ newbuild/               Windows 装机软件清单
 │  ├─ QR/                     二维码 / 条形码（本地打包 qrcode.min.js、JsBarcode code128）
 │  ├─ hashchecker/            Hash Checker 介绍页 + 单文件 exe（14.6 MB）
-│  └─ markora/                Markora 介绍页 + Releases 下载
+│  ├─ markora/                Markora 介绍页 + Releases 下载
+│  ├─ yqyh/                   一期一会介绍页 + Releases 下载
+│  └─ xMonitor/               xMonitor 介绍页 + Releases 下载
 ├─ contact/                   与我联系
 ├─ more/                     更多（随笔与此刻的入口，白底清单页）
 ├─ changelog/                更新日志（由 scripts/gen_changelog.py 从 CHANGELOG.md 生成）
@@ -103,7 +105,7 @@ pnpm run build    # 生成 dist/
 
 ### 软件发版的固定流程
 
-站上的「软件项目」（Hash Checker、Markora、一期一会）按体积分两条路：
+站上的「软件项目」（Hash Checker、Markora、一期一会、xMonitor）按体积分两条路：
 
 | 体积 | 存放位置 | 页面上的链接 |
 | --- | --- | --- |
