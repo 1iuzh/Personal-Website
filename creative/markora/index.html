@@ -4,162 +4,154 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f6ff" />
-  <meta name="description" content="Markora：本地优先的 Markdown 编辑与浏览工具，2.0 三栏工作台，源码与预览左右对照，支持公式、图表、HTML / PDF 导出与自动更新。">
+  <meta name="theme-color" content="#fbf5ef" />
+  <meta name="description" content="Markora：本地优先的 Markdown 编辑器。三栏工作台、实时预览、公式与图表、HTML / PDF 导出。v2.0.7 下载，支持应用内更新。">
   <link rel="canonical" href="https://liuzhangbin.com/creative/markora/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liuzhangbin" />
-  <meta property="og:title" content="Markora · 本地优先的 Markdown 编辑器 - Liuzhangbin.com" />
-  <meta property="og:description" content="2.0 三栏工作台，源码与预览左右对照，支持公式、图表、HTML / PDF 导出与自动更新。">
+  <meta property="og:title" content="Markora · 轻量好用的 Markdown 编辑器 - Liuzhangbin.com" />
+  <meta property="og:description" content="三栏工作台、实时预览、公式与图表、HTML / PDF 导出。本地优先的 Windows Markdown 编辑器，v2.0.7。">
   <meta property="og:url" content="https://liuzhangbin.com/creative/markora/" />
   <meta property="og:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Markora · 本地优先的 Markdown 编辑器 - Liuzhangbin.com" />
-  <meta name="twitter:description" content="2.0 三栏工作台，源码与预览左右对照，支持公式、图表、HTML / PDF 导出与自动更新。">
+  <meta name="twitter:title" content="Markora · 轻量好用的 Markdown 编辑器 - Liuzhangbin.com" />
+  <meta name="twitter:description" content="三栏工作台、实时预览、公式与图表、HTML / PDF 导出。本地优先的 Windows Markdown 编辑器，v2.0.7。">
   <meta name="twitter:image" content="https://liuzhangbin.com/assets/img/og-cover.jpg" />
-  <title>Markora · 本地优先的 Markdown 编辑器 - Liuzhangbin.com</title>
+  <title>Markora · 轻量好用的 Markdown 编辑器 - Liuzhangbin.com</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
-  <link rel="stylesheet" href="markora.css" />
+  <link rel="stylesheet" href="/creative/showcase.css" />
   <link rel="stylesheet" href="/creative/tokens.css" />
   <link rel="stylesheet" href="/creative/ui.css" />
-  <link rel="stylesheet" href="/assets/css/app-download.css" />
   <link rel="stylesheet" href="/assets/css/site-footer.css" />
+  <script src="/assets/js/showcase.js" defer></script>
 </head>
 
-<body>
+<body class="showcase-body showcase--markora">
 
-  <main id="main" class="page">
+  <main id="main" class="page showcase-page">
 
-    <div class="hero">
-      <div class="eyebrow">TOOL · MARKDOWN EDITOR</div>
-      <h1>Markora</h1>
-      <p class="subtitle">轻量、好用的 Markdown 编辑器</p>
-    </div>
-
-    <p class="intro">
-      轻量、好用、功能克制，不管是写笔记、写技术文档还是做博客，都很顺手。
-      2.0 把编辑界面重做成灰色系三栏工作台：左侧大纲、中间源码、右侧实时预览，顶部工具栏居中切换「编辑 / 分屏 / 预览」。
-    </p>
-
-    <div class="points">
-      <div class="point">
-        <b>本地优先</b>
-        <p>文件只在你自己的磁盘上，不上传。</p>
-      </div>
-      <div class="point">
-        <b>三栏工作台</b>
-        <p>大纲、源码、预览各占一栏；顶栏居中切换「编辑 / 分屏 / 预览」，点击大纲标题即可定位。</p>
-      </div>
-      <div class="point">
-        <b>导出成套</b>
-        <p>单文件 HTML（图片内嵌）或 PDF（A4/Letter、页边距、页码可调）。</p>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>界面 <span class="tag">// screenshots</span></h2>
-      <div class="shots">
-        <figure class="wide">
-          <a class="shot-link" href="full-workbench.webp">
-            <img src="shot-workbench.png" width="980" height="637" alt="Markora 2.0 浅色工作台：左侧大纲、中间源码编辑区、右侧实时预览，顶部居中切换编辑 / 分屏 / 预览" decoding="async" loading="lazy" />
-          </a>
-          <figcaption>2.0 工作台：左侧大纲、中间源码、右侧实时预览；顶部居中切换编辑 / 分屏 / 预览</figcaption>
-        </figure>
-        <figure>
-          <a class="shot-link" href="full-dark.webp">
-            <img src="shot-dark.png" width="470" height="306" alt="Markora 暗色主题工作台" decoding="async" loading="lazy" />
-          </a>
-          <figcaption>暗色主题：明暗两套配色，顶栏与语法高亮一起切换</figcaption>
-        </figure>
-        <figure>
-          <a class="shot-link" href="full-width.webp">
-            <img src="shot-width.png" width="470" height="306" alt="预览宽度浮层：宽度滑杆在 480–1600px 之间调节，旁边有全屏按钮" decoding="async" loading="lazy" />
-          </a>
-          <figcaption>预览宽度：标签栏右侧随手调 480–1600px，也可以一键切到全屏宽度</figcaption>
-        </figure>
-        <figure class="wide">
-          <a class="shot-link" href="full-search.webp">
-            <img src="shot-search.png" width="980" height="637" alt="查找与替换面板：查找框、上一个 / 下一个 / 全选匹配、区分大小写 / 正则表达式 / 全词匹配三个选项块和替换行" decoding="async" loading="lazy" />
-          </a>
-          <figcaption>查找与替换：Ctrl+F / Ctrl+H 打开重做后的四区面板，关闭按钮更大，选项和主按钮用淡雾蓝标出</figcaption>
-        </figure>
-        <figure class="wide">
-          <a class="shot-link" href="full-unsaved.webp">
-            <img src="shot-unsaved.png" width="980" height="637" alt="未保存确认框：应用内弹窗显示「保存这篇新文档？」，文件卡为「未命名 · 新建文档」并带「未保存」徽标，底部有「不保存 / 取消 / 保存」按钮" decoding="async" loading="lazy" />
-          </a>
-          <figcaption>未保存确认：关闭、新建或打开别的文件前在应用内确认；文件卡显示文件名、目录与「未保存」状态，默认聚焦「保存」</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>功能 <span class="tag">// features</span></h2>
-      <ul class="features">
-        <li><b>三栏工作台</b> · 左侧大纲、中间源码、右侧预览；顶部工具栏居中切换「编辑 / 分屏 / 预览」，底栏显示路径、字数、行列与保存状态</li>
-        <li><b>Markdown 编辑</b> · CodeMirror 6，语法高亮、行号、括号配对、列表自动续行与缩进；空格、TAB 在编辑区可见，但不会写进文件</li>
-        <li><b>查找替换</b> · Ctrl+F / Ctrl+H 打开底部四区面板：大号关闭按钮，区分大小写、正则表达式、全词匹配，可替换当前项或全部替换</li>
-        <li><b>实时预览</b> · GFM 表格 / 任务列表 / 删除线，常见内嵌 HTML 按安全规则清洗；文首 YAML Front Matter 显示为只读键值卡片</li>
-        <li><b>公式与图表</b> · KaTeX 公式、Mermaid 图表、代码高亮，预览里直接渲染</li>
-        <li><b>任务清单可点</b> · 预览里勾选复选框会回写源码</li>
-        <li><b>图片落盘</b> · 粘贴或拖入图片自动存到 <code>assets/</code> 并插入相对路径；只加载文档目录与允许目录内的图片，远程图片默认不加载</li>
-        <li><b>导出</b> · 单文件 HTML（图片 base64 内嵌）、PDF（A4/Letter、页边距、页脚页码、一级标题另起页）</li>
-        <li><b>外观与设置</b> · 明暗主题、字号、预览行宽 480–1600px 或全屏宽度；中英双语、多窗口，内置用户手册与 Markdown 语法速查</li>
-        <li><b>文件习惯</b> · 自动保存、最近打开、外部修改检测、CRLF/LF 行尾保持；设置与最近文件存在 <code>%APPDATA%\Markora</code></li>
-        <li><b>自动更新</b> · 发现新版本时在窗口底部弹出更新条：稍后 / 查看详情 / 下载更新；下载中显示百分比与进度条，完成后重启并安装</li>
-        <li><b>未保存确认</b> · 关闭、新建或打开别的文件前，应用内确认框会显示文件名、目录与「未保存」标记；默认聚焦「保存」，Esc 取消，选「不保存」会明确提示内容将丢失</li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <h2>下载 <span class="tag">// download</span></h2>
-
-      <div class="app">
-        <img class="app-icon" src="icon.png" width="72" height="72" alt="Markora 图标" decoding="async" />
-        <div class="app-main">
-          <b>Markora</b>
-          <span>Windows 安装版 · v2.0.7 · 113.4 MB · MIT 协议</span>
+    <header class="showcase-hero">
+      <div class="showcase-hero__copy">
+        <div class="showcase-brand">
+          <img class="showcase-appicon" src="icon.png" width="52" height="52" alt="Markora 图标" decoding="async" />
+          <span class="showcase-kicker">TOOL · MARKDOWN EDITOR</span>
         </div>
-        <a class="btn-download"
-          href="https://github.com/1iuzh/Markora-downloads/releases/download/v2.0.7/Setup-Markora-2.0.7.exe"
-          rel="noopener">下载</a>
-      </div>
-
-      <div class="dl-foot">
-        <div class="sha">
-          <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
-          <code id="shaValue" role="button" tabindex="0"
-            title="点击复制">CEF65521084D41A4D0C8DA9F309E24F47D4E6ABFE31EC8AF840FAAA74EC3EB8C</code>
+        <h1>Markora</h1>
+        <p class="showcase-tagline">轻量、好用的 <span class="nowrap">Markdown 编辑器</span></p>
+        <p class="showcase-intro"><span class="nowrap">左边大纲</span>、<span class="nowrap">中间源码</span>、<span class="nowrap">右边实时预览</span>。<span class="nowrap">公式</span>、<span class="nowrap">图表</span>直接渲染，<span class="nowrap">写完可导出</span> <span class="nowrap">HTML 或 PDF</span>；<span class="nowrap">文件只留在本机</span>。</p>
+        <ul class="showcase-chips" aria-label="主要特性">
+          <li>三栏工作台</li>
+          <li>公式 · 图表</li>
+          <li>HTML / PDF 导出</li>
+        </ul>
+        <div class="showcase-actions">
+          <a class="btn-install" href="https://github.com/1iuzh/Markora-downloads/releases/download/v2.0.7/Setup-Markora-2.0.7.exe" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+            下载 v2.0.7
+          </a>
         </div>
-
-        <p class="hint">
-          支持自动更新：启动后自动检查，发现新版本时在窗口底部弹出更新条，可稍后、查看详情或直接下载；下载中显示进度，完成后重启并安装。2.0.5 及更早版本没有这套提示，需要先手动安装一次 2.0.7。
-        </p>
-        <p class="hint">
-          安装包托管在 GitHub Releases（113.4 MB），国内下载可能需要一点时间。首次运行若被 SmartScreen 拦下，点「更多信息 → 仍要运行」。
-        </p>
-        <p class="hint">
-          下载后可用 PowerShell 自行核对：<code>Get-FileHash .\Setup-Markora-2.0.7.exe -Algorithm SHA256</code>
-        </p>
+        <p class="showcase-meta"><span class="nowrap">Windows 10/11 x64 ·</span> <span class="nowrap">安装版 ·</span> <span class="nowrap">113.4 MB ·</span> <span class="nowrap">MIT</span></p>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>常见问题 <span class="tag">// faq</span></h2>
-      <dl class="faq">
-        <dt>我的文件会上传吗？</dt>
-        <dd>不会。只读写本地文件，不需要账号，离线也能正常使用。</dd>
+      <div class="showcase-hero__art">
+        <div class="showcase-hero__glow" aria-hidden="true"></div>
+        <a class="showcase-shot shot-link" href="full-workbench.webp" aria-label="查看 Markora 工作台大图">
+          <img src="shot-workbench.png" width="980" height="637" alt="Markora 2.0 三栏工作台：左侧大纲、中间 Markdown 源码、右侧实时预览" fetchpriority="high" decoding="async" />
+        </a>
+      </div>
+    </header>
 
-        <dt>数据存在哪？</dt>
-        <dd>设置与最近打开在 <code>%APPDATA%\Markora</code>，缓存独立在 <code>session\</code> 子目录；设置里可以一键打开这些位置。</dd>
+    <section class="updates" id="updates" aria-labelledby="updates-title">
+      <div class="updates-head">
+        <h2 id="updates-title">最近更新</h2>
+        <span class="updates-tag">// what's new</span>
+      </div>
 
-        <dt>支持哪些格式？</dt>
-        <dd><code>.md</code> / <code>.markdown</code> / <code>.mdown</code>；正文里的本地 <code>.md</code> 链接会在应用内打开。</dd>
-      </dl>
-    </div>
+      <div class="updates-latest">
+        <div class="updates-latest__head">
+          <div class="updates-meta">
+            <span class="updates-v">v2.0.7</span>
+            <span class="updates-date">2026-12-25</span>
+            <span class="updates-new">最新</span>
+          </div>
+          <h3 class="updates-title">未保存确认框，重新设计</h3>
+        </div>
+        <p class="updates-desc">用<span class="nowrap">应用内弹窗</span>取代<span class="nowrap">系统警告框</span>：显示<span class="nowrap">文件名</span>、<span class="nowrap">目录</span>和「未保存」标记，<span class="nowrap">默认聚焦</span>「保存」，<span class="nowrap">Esc 取消</span>；<span class="nowrap">明暗主题</span>、<span class="nowrap">中英文界面</span>都适配。</p>
+      </div>
+
+      <div class="updates-history">
+        <div class="updates-row">
+          <span class="updates-row__v">v2.0.6</span>
+          <span class="updates-row__date">2026-12-25</span>
+          <p>窗口内更新条：有新版本时可稍后、查看详情或直接下载更新；下载中显示百分比与进度条。</p>
+        </div>
+        <div class="updates-row">
+          <span class="updates-row__v">v2.0.5</span>
+          <span class="updates-row__date">2026-12-24</span>
+          <p>Windows 文件属性语言改为简体中文，应用与安装包的版本资源统一。</p>
+        </div>
+        <div class="updates-row">
+          <span class="updates-row__v">v2.0.4</span>
+          <span class="updates-row__date">2026-12-24</span>
+          <p>重新设计查找替换面板：四区布局、更大的关闭按钮与淡雾蓝配色。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview" id="preview" aria-labelledby="preview-title">
+      <div class="preview-head">
+        <h2 id="preview-title">界面</h2>
+        <span class="preview-tag">// preview</span>
+      </div>
+      <div class="preview-grid">
+        <figure class="preview-item wide">
+          <a class="preview-link shot-link" href="full-unsaved.webp" aria-label="查看 Markora 未保存确认框大图">
+            <img src="shot-unsaved.png" width="980" height="637" alt="Markora 未保存确认框：应用内弹窗显示「保存这篇新文档？」，文件卡显示文件名、目录与未保存标记，底部有「不保存 / 取消 / 保存」" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>未保存确认：文件名、目录和「未保存」标记一目了然，默认聚焦「保存」</figcaption>
+        </figure>
+
+        <figure class="preview-item">
+          <a class="preview-link shot-link" href="full-dark.webp" aria-label="查看 Markora 暗色主题大图">
+            <img src="shot-dark.png" width="470" height="306" alt="Markora 暗色主题三栏工作台" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>暗色主题：顶栏、正文与语法高亮一起切换</figcaption>
+        </figure>
+
+        <figure class="preview-item">
+          <a class="preview-link shot-link" href="full-search.webp" aria-label="查看 Markora 查找与替换面板大图">
+            <img src="shot-search.png" width="470" height="306" alt="Markora 查找与替换面板：查找框、上一个 / 下一个 / 全选匹配、选项与替换行" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>查找与替换：Ctrl+F / Ctrl+H，支持大小写、正则与全词匹配</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="download-panel" id="download" aria-labelledby="download-title">
+      <div class="download-top">
+        <img class="download-icon" src="icon.png" width="60" height="60" alt="" decoding="async" />
+        <div class="download-copy">
+          <h2 id="download-title">下载 Markora</h2>
+          <p><span class="nowrap">Windows 10/11 x64 ·</span> <span class="nowrap">安装版 ·</span> <span class="nowrap">v2.0.7 ·</span> <span class="nowrap">113.4 MB</span></p>
+        </div>
+        <a class="btn-install" href="https://github.com/1iuzh/Markora-downloads/releases/download/v2.0.7/Setup-Markora-2.0.7.exe" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+          下载 v2.0.7
+        </a>
+      </div>
+
+      <div class="download-foot">
+        <div class="download-sha">
+          <span class="download-sha__label">SHA-256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
+          <code id="shaValue" role="button" tabindex="0" title="点击复制">CEF65521084D41A4D0C8DA9F309E24F47D4E6ABFE31EC8AF840FAAA74EC3EB8C</code>
+        </div>
+        <p class="download-note">安装包来自 GitHub Releases。2.0.5 及更早版本请先手动安装一次 v2.0.7；之后发现新版本会在窗口内提示，确认后下载并重启安装。</p>
+      </div>
+    </section>
 
   </main>
 
@@ -182,101 +174,6 @@
     <button class="lightbox-close" type="button" aria-label="关闭">×</button>
     <img alt="" />
   </div>
-
-  <script>
-    // 截图点开看大图
-    (function () {
-      var links = document.querySelectorAll('.shots .shot-link');
-      var box = document.getElementById('lightbox');
-      if (!links.length || !box) return;
-
-      var big = box.querySelector('img');
-      var closeBtn = box.querySelector('.lightbox-close');
-
-      function open(src, alt) {
-        box.classList.add('is-loading');
-        box.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-        big.alt = alt || '';
-        big.onload = function () { box.classList.remove('is-loading'); };
-        big.onerror = function () { box.classList.remove('is-loading'); };
-        big.src = src;
-        closeBtn.focus();
-      }
-
-      function close() {
-        box.classList.remove('is-open');
-        big.removeAttribute('src');
-        document.body.style.overflow = '';
-      }
-
-      links.forEach(function (link) {
-        var full = link.getAttribute('href');
-
-        // 悬停就预取大图，点开时基本已经在缓存里
-        link.addEventListener('pointerenter', function () {
-          var pre = new Image();
-          pre.src = full;
-        }, { once: true });
-
-        link.addEventListener('click', function (event) {
-          event.preventDefault();
-          var img = link.querySelector('img');
-          open(full, img ? img.alt : '');
-        });
-      });
-
-      box.addEventListener('click', close);
-
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && box.classList.contains('is-open')) close();
-      });
-    })();
-
-    // 点击哈希值复制到剪贴板
-    (function () {
-      var code = document.getElementById('shaValue');
-      var tip = document.getElementById('shaTip');
-      if (!code) return;
-
-      function flash(text) {
-        if (!tip) return;
-        tip.textContent = text;
-        window.setTimeout(function () { tip.textContent = ''; }, 1600);
-      }
-
-      function fallback(text, done) {
-        var area = document.createElement('textarea');
-        area.value = text;
-        area.setAttribute('readonly', '');
-        area.style.position = 'fixed';
-        area.style.opacity = '0';
-        document.body.appendChild(area);
-        area.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* 忽略 */ }
-        document.body.removeChild(area);
-      }
-
-      function copy() {
-        var text = code.textContent.trim();
-        var done = function () { flash('已复制'); };
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(function () { fallback(text, done); });
-        } else {
-          fallback(text, done);
-        }
-      }
-
-      code.addEventListener('click', copy);
-      code.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          copy();
-        }
-      });
-    })();
-  </script>
 
 </body>
 
