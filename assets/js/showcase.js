@@ -75,7 +75,7 @@
   }
 
   function copy() {
-    // 校验值分组显示（每 16 个字符一组、可换行），复制时去掉分组空白，只留完整哈希。
+    // 校验值在窄屏会折成两行，复制时去掉折行空白，只写完整原文。
     var text = code.textContent.replace(/\s+/g, '');
     var done = function () { flash('已复制'); };
 
