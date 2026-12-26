@@ -1,6 +1,6 @@
 /* ==========================================================================
    下载卡（应用卡）：图标 + 名称 + 规格 + 下载按钮，下方分隔线放校验信息。
-   目前 /creative/hashchecker/ 与 /creative/markora/ 共用。
+   目前 /creative/hashchecker/ 与 /creative/yqyh/ 共用。
    依赖 tokens.css 的变量，需在 tokens.css / ui.css 之后引入。
    ========================================================================== */
 
@@ -71,54 +71,84 @@
     border-top: 1px solid var(--line-soft);
 }
 
-/* ---------- 校验值 ---------- */
+/* ---------- 校验值：与 xMonitor / Markora 的校验值条同一套设计 ---------- */
 .sha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin: 0;
 }
 
 .sha .label {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    margin-bottom: 6px;
-    font-size: 12.5px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--faint);
+    color: var(--muted);
 }
 
 .copied {
-    font-size: 12px;
-    color: var(--success);
-    text-transform: none;
+    font-size: 11px;
+    line-height: 1.5;
     letter-spacing: 0;
+    text-transform: none;
+    color: var(--success);
+}
+
+.copied:empty {
+    display: none;
+}
+
+.copied:not(:empty) {
+    padding: 1px 8px;
+    background: rgba(13, 122, 100, 0.1);
+    border-radius: var(--radius-pill);
 }
 
 .sha code {
     display: block;
-    padding: 11px 13px;
-    cursor: copy;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
+    width: max-content;
+    max-width: 100%;
+    padding: 12px 22px;
+    cursor: pointer;
+    text-align: center;
     font-family: var(--mono, ui-monospace, monospace);
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 500;
     line-height: 1.7;
-    color: var(--body);
-    background: var(--panel-soft);
-    border: 1px solid var(--line-soft);
-    border-radius: 10px;
+    color: var(--ink);
+    background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.07), rgba(255, 255, 255, 0.86) 58%);
+    border: 1px solid rgba(var(--accent-rgb), 0.16);
+    border-radius: 14px;
     corner-shape: var(--corner-shape);
-    word-break: break-all;
-    user-select: all;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sha code span {
+    display: inline-block;
+    white-space: nowrap;
 }
 
 .sha code:hover {
     background: #fff;
-    border-color: #cfd8f5;
+    border-color: rgba(var(--accent-rgb), 0.32);
+    box-shadow: 0 12px 24px -20px rgba(var(--accent-rgb), 0.55);
 }
 
 .sha code:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: 2px solid rgba(var(--accent-rgb), 0.6);
+    outline-offset: 3px;
 }
 
 /* ---------- 说明文字 ---------- */
@@ -159,6 +189,18 @@
     .app .btn-download {
         width: 100%;
         margin-top: 4px;
+    }
+
+    .sha code {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .sha code {
+        padding: 9px 8px;
+        font-size: 11.5px;
     }
 }
 

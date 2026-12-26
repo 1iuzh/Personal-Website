@@ -124,9 +124,8 @@
 
       <div class="dl-foot">
         <div class="sha">
-          <span class="label">SHA256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
-          <code id="shaValue" role="button" tabindex="0"
-            title="点击复制">5565E17CA3F776FDD15BCEE6C0E9B05225412D1B216F3AD455317A497248A659</code>
+          <span class="label">SHA-256 · 点击复制 <span class="copied" id="shaTip" aria-live="polite"></span></span>
+          <code id="shaValue" role="button" tabindex="0" title="点击复制" aria-label="SHA-256 校验值：5565E17CA3F776FDD15BCEE6C0E9B05225412D1B216F3AD455317A497248A659，点击复制"><span>5565E17CA3F776FDD15BCEE6C0E9B052</span><span>25412D1B216F3AD455317A497248A659</span></code>
         </div>
 
         <p class="hint">
@@ -346,7 +345,8 @@
       }
 
       function copy() {
-        var text = code.textContent.trim();
+        // 校验值在窄屏会折成两行，复制时去掉折行空白，只写完整原文。
+        var text = code.textContent.replace(/\s+/g, '');
         var done = function () { flash('已复制'); };
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
