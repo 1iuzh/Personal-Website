@@ -75,7 +75,8 @@
   }
 
   function copy() {
-    var text = code.textContent.trim();
+    // 校验值分组显示（每 16 个字符一组、可换行），复制时去掉分组空白，只留完整哈希。
+    var text = code.textContent.replace(/\s+/g, '');
     var done = function () { flash('已复制'); };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {

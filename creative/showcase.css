@@ -54,6 +54,8 @@
 }
 
 .page.showcase-page {
+    --page-gutter: 32px;
+    --section-gap: 28px;
     padding-top: 48px;
     padding-bottom: 54px;
 }
@@ -69,8 +71,8 @@
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: center;
     gap: 32px;
-    margin-bottom: 24px;
-    padding: 38px 38px 38px 40px;
+    margin-bottom: var(--section-gap);
+    padding: 38px var(--page-gutter);
     overflow: hidden;
     isolation: isolate;
     background: linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
@@ -294,8 +296,8 @@
 /* ---------- 最近更新：深色版本说明 ---------- */
 .updates {
     position: relative;
-    margin: 0 0 30px;
-    padding: 28px 32px 26px;
+    margin: 0 0 var(--section-gap);
+    padding: 28px var(--page-gutter) 26px;
     overflow: hidden;
     color: var(--panel-text);
     background:
@@ -460,7 +462,8 @@
 
 /* ---------- 界面预览 ---------- */
 .preview {
-    margin: 0 0 30px;
+    margin: 0 0 var(--section-gap);
+    padding: 0 var(--page-gutter);
 }
 
 .preview-head {
@@ -468,7 +471,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
-    margin: 0 2px 14px;
+    margin: 0 0 14px;
 }
 
 .preview-head h2 {
@@ -536,7 +539,7 @@
 
 .preview-item figcaption {
     margin-top: 9px;
-    padding: 0 4px;
+    padding: 0;
     font-size: 13.2px;
     line-height: 1.65;
     color: var(--muted);
@@ -582,7 +585,7 @@
 .download-panel {
     position: relative;
     margin: 0;
-    padding: 27px 30px 23px;
+    padding: 27px var(--page-gutter) 23px;
     overflow: hidden;
     background: linear-gradient(135deg, rgba(var(--brand-rgb), 0.06) 0%, #fff 38%);
     border: 1px solid var(--line);
@@ -637,6 +640,9 @@
 }
 
 .download-sha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin: 0;
 }
 
@@ -644,14 +650,16 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 11px;
+    font-weight: 500;
     line-height: 1.5;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--faint);
+    color: var(--muted);
 }
 
 .copied {
@@ -662,31 +670,54 @@
     color: var(--success);
 }
 
+.copied:empty {
+    display: none;
+}
+
+.copied:not(:empty) {
+    padding: 1px 8px;
+    background: rgba(13, 122, 100, 0.1);
+    border-radius: var(--radius-pill);
+}
+
 .download-sha code {
-    display: block;
-    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    justify-content: center;
+    align-items: center;
+    gap: 0 1.15rem;
+    width: max-content;
+    max-width: 100%;
+    padding: 12px 22px;
     cursor: copy;
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 13.5px;
+    font-weight: 500;
     line-height: 1.7;
-    color: var(--body);
-    background: var(--panel-soft);
-    border: 1px solid var(--line-soft);
-    border-radius: 10px;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    background: linear-gradient(135deg, rgba(var(--brand-rgb), 0.07), rgba(255, 255, 255, 0.86) 58%);
+    border: 1px solid rgba(var(--brand-rgb), 0.16);
+    border-radius: 14px;
     corner-shape: var(--corner-shape);
-    word-break: break-all;
     user-select: all;
-    transition: background-color 0.16s ease, border-color 0.16s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.download-sha code span {
+    display: block;
+    white-space: nowrap;
 }
 
 .download-sha code:hover {
     background: #fff;
-    border-color: rgba(var(--brand-rgb), 0.35);
+    border-color: rgba(var(--brand-rgb), 0.32);
+    box-shadow: 0 12px 24px -20px rgba(var(--brand-rgb), 0.55);
 }
 
 .download-sha code:focus-visible {
     outline: 2px solid rgba(var(--brand-rgb), 0.6);
-    outline-offset: 2px;
+    outline-offset: 3px;
 }
 
 .download-note {
@@ -771,7 +802,7 @@
     .showcase--xmonitor .showcase-hero {
         grid-template-columns: 1fr;
         gap: 26px;
-        padding: 32px;
+        padding: 32px var(--page-gutter);
     }
 
     .showcase-shot {
@@ -792,14 +823,16 @@
 /* ---------- 手机 ---------- */
 @media (max-width: 760px) {
     .page.showcase-page {
+        --page-gutter: 20px;
+        --section-gap: 20px;
         padding-top: 2rem;
         padding-bottom: 2.5rem;
     }
 
     .showcase-hero {
         gap: 24px;
-        margin-bottom: 20px;
-        padding: 24px 22px;
+        margin-bottom: var(--section-gap);
+        padding: 24px var(--page-gutter);
         border-radius: 26px;
     }
 
@@ -834,8 +867,8 @@
     }
 
     .updates {
-        margin-bottom: 24px;
-        padding: 22px 20px 18px;
+        margin-bottom: var(--section-gap);
+        padding: 22px var(--page-gutter) 18px;
         border-radius: 24px;
     }
 
@@ -862,7 +895,7 @@
     }
 
     .preview {
-        margin-bottom: 24px;
+        margin-bottom: var(--section-gap);
     }
 
     .preview-head {
@@ -893,7 +926,7 @@
     }
 
     .download-panel {
-        padding: 22px 20px 20px;
+        padding: 22px var(--page-gutter) 20px;
         border-radius: 24px;
     }
 
@@ -922,8 +955,10 @@
     }
 
     .download-sha code {
+        grid-template-columns: repeat(2, max-content);
+        gap: 2px 16px;
+        padding: 10px 12px;
         font-size: 12px;
-        padding: 9px 10px;
     }
 
     .download-note {
@@ -938,8 +973,12 @@
 }
 
 @media (max-width: 380px) {
+    .page.showcase-page {
+        --page-gutter: 16px;
+    }
+
     .showcase-hero {
-        padding: 21px 18px;
+        padding: 21px var(--page-gutter);
     }
 
     .showcase-hero h1 {
@@ -952,7 +991,7 @@
     }
 
     .updates {
-        padding: 20px 16px 16px;
+        padding: 20px var(--page-gutter) 16px;
     }
 
     .updates-head {
@@ -964,12 +1003,13 @@
     }
 
     .download-panel {
-        padding: 20px 16px 18px;
+        padding: 20px var(--page-gutter) 18px;
     }
 
     .download-sha code {
-        padding-left: 8px;
-        padding-right: 8px;
+        gap: 2px 10px;
+        padding: 9px 8px;
+        font-size: 11.5px;
     }
 }
 
