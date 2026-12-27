@@ -94,66 +94,34 @@
             <div class="explanation-content">
                 <div class="explain-lead">
                     <span class="explain-label">先看结论</span>
-                    <p>硬盘的<strong>字节总数没有变</strong>，变的是计量进制和显示标签。<br>
-                        Windows 里的“GB”很多时候实际表示的是 <strong>GiB</strong>；本页用带 i 的 IEC
-                        二进制单位，把两种口径明确区分开。</p>
+                    <p>硬盘的<strong>字节总数没有变</strong>，变的是计量进制和显示标签。</p>
                 </div>
 
                 <section class="explain-block">
                     <h4><span class="explain-index">01</span>同一块 500 GB 硬盘，两套算法</h4>
-                    <p>硬盘厂商通常按<strong>十进制（SI）</strong>标称容量，倍率是 1000；计算机内部则常按
-                        <strong>二进制（IEC）</strong>处理数据，倍率是 1024。两套单位换算同一块硬盘：</p>
+                    <p>硬盘厂商通常按<strong>十进制（SI）</strong>标称容量，倍率是 1000；<br class="explain-break">
+                        计算机内部则常按<strong>二进制（IEC）</strong>处理数据，倍率是 1024。<br class="explain-break">
+                        两套单位换算同一块硬盘：</p>
                     <div class="formula-pair">
                         <div class="formula">
-                            <strong>厂商标称容量 · 十进制</strong><br>
+                            <strong>厂商标称容量 · 十进制（SI）</strong><br>
                             1 GB = 10<sup>3</sup> MB = 10<sup>6</sup> kB = 10<sup>9</sup> B<br>
                             500 GB = 500 × 10<sup>9</sup> B<span class="formula-break"> = 500,000,000,000 B</span>
                         </div>
                         <div class="formula">
-                            <strong>二进制换算 · IEC 前缀</strong><br>
+                            <strong>二进制（IEC）换算</strong><br>
                             1 KiB = 1024 B = 2<sup>10</sup> B<br>
                             1 MiB = 1024 KiB = 2<sup>20</sup> B<br>
                             1 GiB = 1024 MiB = 2<sup>30</sup> B<br>
                             500,000,000,000 B<span class="formula-break"> ÷ 2<sup>30</sup> B </span><span class="formula-break"> ≈ 465.66 GiB</span>
                         </div>
                     </div>
-                    <p>所以，<strong>500 GB ≈ 465.66 GiB</strong>。硬盘的物理总字节数仍是
+                    <p>所以，<strong>500 GB (SI) ≈ 465.66 GiB (IEC)</strong>。硬盘的物理总字节数仍是
                         500,000,000,000 B，并没有减少；只是同一个总字节数换了一种单位来表达。</p>
                 </section>
 
-                <section class="explain-block">
-                    <h4><span class="explain-index">02</span>Windows 里为什么没有 i？</h4>
-                    <p>Windows 资源管理器长期按 <strong>1024 进制</strong>换算，却一直沿用
-                        <strong>KB / MB / GB / TB</strong> 的旧标签，没有给单位加 i。所以 Windows
-                        界面里的“GB”，在数值上往往对应 IEC 的 <strong>GiB</strong>。</p>
-                    <div class="formula formula-emphasis">
-                        <strong>同一组二进制数值，两种写法</strong><br>
-                        465.66 GiB（IEC 标准符号） ≈ Windows：465 GB（不带 i）
-                    </div>
-                    <ul class="os-cases">
-                        <li><strong>Windows 资源管理器</strong><span>按 1024 换算，沿用旧标签 → 约
-                                <strong>465 GB</strong>（实际对应 GiB 的数值）</span></li>
-                        <li><strong>macOS Finder / 不少 Linux 桌面</strong><span>按 1000 换算 → 数值更接近
-                                <strong>500 GB</strong>，不同桌面环境可能略有差异</span></li>
-                        <li><strong>本页换算结果</strong><span>按 1024 换算，使用 IEC 标准符号 →
-                                <strong>465.66 GiB</strong></span></li>
-                    </ul>
-                    <p>macOS 10.6 及之后的 Finder 和不少 Linux 桌面环境按十进制显示；命令行工具则取决于具体程序和参数。可见同一块硬盘在不同系统里数字不同，是<strong>计量和显示口径不同</strong>，单就这一点不能判断硬盘有质量问题。</p>
-                </section>
-
-                <aside class="capacity-note">
-                    <span class="note-label">重要区分</span>
-                    <p class="note-title">理论换算值 ≠ 格式化容量 ≠ 剩余可用空间</p>
-                    <p>465.66 GiB 只是把标称总字节数换算成二进制单位后的<strong>理论结果</strong>，并不代表格式化后能直接存这么多文件。</p>
-                    <ul>
-                        <li><strong>格式化容量：</strong>分区表、引导区、文件系统元数据，以及部分 SSD 的预留空间等，都会占用一部分容量，系统报告的总容量通常会更小。</li>
-                        <li><strong>剩余可用空间：</strong>还要减去已经写入的系统、软件和个人文件，因此会在格式化容量基础上进一步减少。</li>
-                        <li><strong>具体数值：</strong>取决于硬盘型号、分区方式、文件系统和系统的统计方式；不同设备、不同分区之间不能直接套用同一个差值。</li>
-                    </ul>
-                </aside>
-
                 <section class="explain-block unit-notes">
-                    <h4><span class="explain-index">03</span>单位补充：byte、bit 与网速</h4>
+                    <h4><span class="explain-index">02</span>单位补充：byte、bit 与网速</h4>
                     <div class="unit-cards">
                         <div class="unit-card">
                             <span class="unit-symbol">B</span>
