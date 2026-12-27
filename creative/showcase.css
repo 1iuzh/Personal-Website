@@ -646,11 +646,15 @@
 }
 
 .download-sha__label {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    /* 给「已复制」胶囊预留高度（11px × 1.5 行高 + 上下各 1px 内边距 = 18.5px）：
+       文案出现前就占好这一行，避免撑高标签、把下方校验值顶下去。 */
+    min-height: 18.5px;
     margin-bottom: 8px;
     font-family: var(--mono);
     font-size: 11px;
@@ -674,7 +678,14 @@
 }
 
 .copied:not(:empty) {
+    /* 胶囊脱离文档流，贴在标签右侧：出现 / 消失都不改变标签的宽度和高度。 */
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 8px);
+    transform: translateY(-50%);
     padding: 1px 8px;
+    white-space: nowrap;
+    pointer-events: none;
     background: rgba(13, 122, 100, 0.1);
     border-radius: var(--radius-pill);
 }
